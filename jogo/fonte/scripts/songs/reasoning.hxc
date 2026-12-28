@@ -2,10 +2,12 @@ import flixel.FlxG;
 import flixel.math.FlxRect;
 import flixel.tweens.FlxEase;
 import funkin.Conductor;
+import funkin.FunkinMemory;
 import funkin.Paths;
 import funkin.Preferences;
 import funkin.data.character.CharacterDataParser;
 import funkin.data.notestyle.NoteStyleRegistry;
+import funkin.audio.FunkinSound;
 import funkin.graphics.FunkinSprite;
 import funkin.play.PlayState;
 import funkin.play.components.HealthIcon;
@@ -63,6 +65,33 @@ class ReasoningSong extends Song
   var brilho:Float = 0;
   var textoY:Float = -1;
 
+  // golpes: tiros nossos e ataques deles. e: 0 esperando, 1 acertou, 2 errou; f: em que pe esta
+  var ataques:Array<Dynamic> = [];
+  var tiros:Array<Dynamic> = [];
+  var voa:Dynamic = null;        // o que foi arremessado
+  var rastro:Array<Dynamic> = []; // duas copias atrasadas, ciano e magenta
+  var respingo:Dynamic = null;   // gosma estourando em quem levou
+  var penumbra:Dynamic = null;   // o fundo escurece no tiro; os personagens continuam acesos
+  var tiro0:Float = -9999;
+  var pulos:Array<Dynamic> = [];
+  var trancos:Array<Dynamic> = [];
+  var bfX:Float = 0;
+  var bfY:Float = 0;
+  var dadX:Float = 0;
+  var focoAtual:Int = 2;
+  var desvioCam:Bool = false;
+  var direto:Bool = false;
+  var frente:Float = 0;          // na batalha final: 0 = cada um no seu lugar, 1 = LM trocou de lugar com a Rilley para atirar
+  var solta:Bool = false;
+  var LM_X:Float = 1580;
+  var CHAO:Float = 984;
+
+  // drenagem: quanto cada nota do Miolo tira (a vida vai de 0 a 2). Sozinha nunca mata: para em PISO
+  var DRENO:Float = 0.0095;
+  var PISO:Float = 0.3;
+  var EPICO:Array<Array<Int>> = [[28, 32], [36, 40], [80, 84], [96, 104]]; // compassos em que ela fica 20% mais forte
+  var epico:Bool = false;
+
   // estado da cena
   var silhueta:Bool = false;
   var neg:Bool = false;
@@ -91,6 +120,15 @@ class ReasoningSong extends Song
     // as notas do final em que o LM segura o tiro ficam guardadas ate a escolha
     notasTodas = event.notes.copy();
     event.notes = event.notes.filter(function(n) { return n.kind != 'miolo-s'; });
+    ataques = [];
+    tiros = [];
+    for (n in event.notes)
+    {
+      var k = n.kind;
+      if (k == null) continue;
+      if (k.substr(0, 6) == 'desvia') ataques.push({s: n.time / PASSO, k: k, e: 0, f: 0, am: [false, false, false]});
+      if (k.substr(0, 5) == 'atira') tiros.push({s: n.time / PASSO, k: k, e: 0, f: 0});
+    }
   }
 
   override function onCountdownStart(event):Void
@@ -192,11 +230,57 @@ class ReasoningSong extends Song
     tv.visible = false;
     ps.add(tv);
 
+    montaGolpes(ps);
     montaBarra(ps);
     receptores(ps.opponentStrumline, 'miolo', 'lm');
     st.refresh();
     ps.refresh();
     roteiro();
+  }
+
+  function montaGolpes(ps:Dynamic):Void
+  {
+    var st = ps.currentStage;
+    bfX = st.getBoyfriend().x;
+    bfY = st.getBoyfriend().y;
+    dadX = st.getDad().x;
+    DRENO = ps.currentDifficulty == 'hard' ? 0.0145 : (ps.currentDifficulty == 'easy' ? 0.006 : 0.0095);
+    penumbra = new FunkinSprite(-900, -700).makeSolidColor(4200, 2700, 0xFF16050C);
+    penumbra.zIndex = 97;
+    penumbra.visible = false;
+    st.add(penumbra);
+    rastro = [];
+    for (i in 0...3)
+    {
+      var q = new FunkinSprite(0, 0);
+      q.frames = Paths.getSparrowAtlas('golpes/golpes', 'shared');
+      for (a in ['pao', 'rolo', 'onda']) q.animation.addByPrefix(a, a, 24, true);
+      q.animation.play('pao');
+      q.antialiasing = false;
+      q.scale.set(8 / 3, 8 / 3);
+      q.updateHitbox();
+      q.zIndex = 118 - i;
+      q.visible = false;
+      if (i == 1) q.setColorTransform(0, 0, 0, 0.55, 0, 220, 255, 0);
+      if (i == 2) q.setColorTransform(0, 0, 0, 0.4, 255, 40, 190, 0);
+      st.add(q);
+      if (i == 0) voa = q;
+      else rastro.push(q);
+    }
+    respingo = new FunkinSprite(0, 0);
+    respingo.frames = Paths.getSparrowAtlas('golpes/golpes', 'shared');
+    respingo.animation.addByPrefix('estouro', 'estouro', 24, false);
+    respingo.animation.play('estouro');
+    respingo.antialiasing = false;
+    respingo.zIndex = 120;
+    respingo.visible = false;
+    st.add(respingo);
+    for (n in ['tiro', 'tiro-chaz', 'joga', 'desvia', 'estouro', 'leva']) FunkinMemory.cacheSound(Paths.sound('golpes/' + n, 'shared'));
+  }
+
+  function som(nome:String, vol:Float):Void
+  {
+    FunkinSound.playOnce(Paths.sound('golpes/' + nome, 'shared'), vol);
   }
 
   function peca(ps:Dynamic, z:Int):Dynamic
@@ -273,6 +357,9 @@ class ReasoningSong extends Song
     gosma.clipRect = corte;
     borda.setPosition(trilho.x + x - 102, trilho.y - 36);
     for (q in [gosma, borda, ps.iconP1, ps.iconP2, ps.scoreText]) q.alpha = vidaAlfa;
+    // drenagem mais forte: a gosma da barra ferve em vermelho
+    var v = epico ? Math.round(70 + 50 * Math.sin(t / 60)) : 0;
+    for (q in [gosma, borda]) q.setColorTransform(1, 1, 1, vidaAlfa, v, 0, 0, 0);
     var c = brilho * 50;
     trilho.setColorTransform(COR[0], COR[1], COR[2], vidaAlfa, Math.round(c), Math.round(c), Math.round(c), 0);
     ps.scoreText.y = textoY + 16;
@@ -309,6 +396,20 @@ class ReasoningSong extends Song
       r.playStatic();
       r.x = cx - r.width / 2;
       r.y = cy - r.height / 2;
+    }
+  }
+
+  // o alvo fica exatamente onde a nota passa. O jogo monta os dois por contas diferentes, e no celular o tamanho muda tambem
+  function alinha(ps:Dynamic):Void
+  {
+    for (l in [ps.playerStrumline, ps.opponentStrumline])
+    {
+      var k = l.strumlineScale.y - (l.inArrowControlSchemeMode ? 0.1125 : 0);
+      for (r in l.strumlineNotes.members)
+      {
+        r.x = l.x + l.getXPos(r.direction) + 50 - r.width / 2;
+        r.y = l.y + 28.6 + 52 * k - r.height / 2;
+      }
     }
   }
 
@@ -366,7 +467,7 @@ class ReasoningSong extends Song
 
   function foco(b:Float, quem:Int):Void
   {
-    em(B(b) - 2, function() { olha(quem, 0.9); });
+    em(B(b) - 2, function() { focoAtual = quem; olha(quem, 0.9); });
   }
 
   // 0 = Miolo, 1 = lado do LM, 2 = os dois
@@ -399,6 +500,7 @@ class ReasoningSong extends Song
     branco.alpha = 0;
     preto.alpha = 1;
     for (c in [bf, st.getDad(), chaz, rilley, urso]) limpa(c);
+    zeraGolpes(bf, st.getDad());
     bf.visible = true;
     bf.zIndex = 110;
     bf.idleSuffix = '-arma';
@@ -435,7 +537,7 @@ class ReasoningSong extends Song
   function cam(x:Float, y:Float, z:Float, dur:Float):Void
   {
     var ps = PlayState.instance;
-    if (prox > 0 && prox <= deixas.length && s - deixas[prox - 1].s > 12) dur = 0;
+    if (!direto && prox > 0 && prox <= deixas.length && s - deixas[prox - 1].s > 12) dur = 0;
     ps.tweenCameraToPosition(x, y, dur, FlxEase.cubeOut);
     ps.tweenCameraZoom(z, dur, true, FlxEase.cubeOut);
   }
@@ -542,6 +644,7 @@ class ReasoningSong extends Song
     cenario(true, true);
     preto.alpha = 0;
     ps.currentStage.getDad().visible = false;
+    somem();
     ps.currentStage.getBoyfriend().visible = false;
     if (chaz != null) chaz.visible = false;
     if (rilley != null) rilley.visible = false;
@@ -623,6 +726,7 @@ class ReasoningSong extends Song
     vida(1);
     ritmo(1, 1.022);
     st.refresh();
+    focoAtual = 0;
     olha(0, 0.9);
   }
 
@@ -642,6 +746,257 @@ class ReasoningSong extends Song
     poe(c, c == sonho ? 205 : 800, c == sonho ? 996 : 976);
     c.playSingAnimation(c == sonho ? 1 : 2, false, '');
     c.holdTimer = 0;
+  }
+
+  // ---------------------------------------------------------------- golpes
+
+  function somem():Void
+  {
+    if (voa == null) return;
+    for (q in [voa, rastro[0], rastro[1], respingo, penumbra]) q.visible = false;
+  }
+
+  function zeraGolpes(bf:Dynamic, dad:Dynamic):Void
+  {
+    for (a in ataques)
+    {
+      a.e = 0;
+      a.f = 0;
+      a.am = [false, false, false];
+    }
+    for (a in tiros)
+    {
+      a.e = 0;
+      a.f = 0;
+    }
+    pulos = [];
+    trancos = [];
+    tiro0 = -9999;
+    desvioCam = false;
+    epico = false;
+    frente = 0;
+    focoAtual = 2;
+    somem();
+    bf.x = bfX;
+    bf.y = bfY;
+    dad.x = dadX;
+    dad.canPlayOtherAnims = true;
+  }
+
+  // a camera abre para caber quem ataca e quem se defende, depois volta para onde estava
+  function abre():Void
+  {
+    desvioCam = true;
+    direto = true;
+    olha(2, 0.4);
+    direto = false;
+  }
+
+  function fecha():Void
+  {
+    if (!desvioCam) return;
+    desvioCam = false;
+    direto = true;
+    olha(focoAtual, 0.6);
+    direto = false;
+  }
+
+  function faz(c:Dynamic, nome:String, trava:Bool):Void
+  {
+    if (c == null) return;
+    c.canPlayOtherAnims = true;
+    c.playAnimation(nome, true, trava);
+  }
+
+  function desvia(c:Dynamic, kind:String):Void
+  {
+    if (c == null || !c.visible) return;
+    if (kind == 'desvia-alto')
+    {
+      faz(c, 'desvia-baixo', true);
+      return;
+    }
+    faz(c, 'desvia-cima', true);
+    pulos.push({c: c, t: t});
+  }
+
+  function espirra(x:Float, y:Float, esc:Float):Void
+  {
+    respingo.scale.set(esc, esc);
+    respingo.updateHitbox();
+    respingo.setPosition(x - respingo.width / 2, y - respingo.height / 2);
+    respingo.visible = true;
+    respingo.animation.play('estouro', true);
+  }
+
+  function dispara(chazAtira:Bool):Void
+  {
+    var ps = PlayState.instance;
+    var dad = ps.currentStage.getDad();
+    faz(chazAtira ? chaz : ps.currentStage.getBoyfriend(), 'tiro', true);
+    som(chazAtira ? 'tiro-chaz' : 'tiro', 0.95);
+    som('leva', 0.5);
+    faz(dad, 'leva', true);
+    trancos.push({c: dad, t: t, x: dadX, d: -70});
+    espirra(dadX + dad.width / 2 - 20, CHAO - 400, 2);
+    FlxG.camera.shake(0.012, 0.22);
+    ps.cameraBopMultiplier = 1.05;
+    tiro0 = t;
+    ps.health += 0.06;
+  }
+
+  function apanha(a:Dynamic):Void
+  {
+    var ps = PlayState.instance;
+    var bf = ps.currentStage.getBoyfriend();
+    faz(bf, 'apanha', true);
+    trancos.push({c: bf, t: t, x: bfX, d: 90});
+    espirra(LM_X, a.k == 'desvia-alto' ? CHAO - 330 : CHAO - 150, 8 / 3);
+    som('estouro', 0.8);
+    FlxG.camera.shake(0.02, 0.3);
+    ps.health -= 0.42;
+  }
+
+  function golpes(ps:Dynamic, st:Dynamic):Void
+  {
+    var bf = st.getBoyfriend();
+    var dad = st.getDad();
+    var ocupa = false;
+    var voando = false;
+    if (bf.ignoreExclusionPref.length == 0) bf.ignoreExclusionPref = ['sing'];
+    if (solta) bf.canPlayOtherAnims = true;
+    solta = false;
+
+    var vai = 0.0;
+    for (a in tiros)
+    {
+      var d = s - a.s;
+      if (d < -5) break;
+      if (juntos && d < 10)
+      {
+        if (a.k == 'atira-lm') vai = d < -4.2 ? 0 : (d < -1.2 ? (d + 4.2) / 3 : (d < 7 ? 1 : Math.max(0, 1 - (d - 7) / 2.5)));
+        // o Chaz esta la atras: pula e atira por cima de todo mundo
+        else if (chaz != null && d > -3)
+        {
+          var u = Math.min(1, (d + 3) / 8);
+          chaz.x = 1835 - chaz.characterOrigin.x - 250 * Math.sin(Math.PI * u);
+          chaz.y = CHAO - chaz.characterOrigin.y - 1320 * u * (1 - u);
+        }
+      }
+      if (d > 6) continue;
+      ocupa = true;
+      var c = a.k == 'atira-chaz' ? chaz : bf;
+      if (a.f == 0)
+      {
+        a.f = 1;
+        abre();
+      }
+      if (a.f == 1 && d >= -4.2)
+      {
+        a.f = 2;
+        if (d < 0) faz(c, 'mira', false);
+      }
+    }
+
+    for (a in ataques)
+    {
+      var d = s - a.s;
+      if (d < -9) break;
+      if (d > 10) continue;
+      if (d < 6) ocupa = true;
+      var alto = a.k == 'desvia-alto';
+      var rolo = a.k == 'desvia-rolo';
+      if (a.f == 0)
+      {
+        a.f = 1;
+        abre();
+        faz(rolo ? broa : dad, rolo ? 'singRIGHT' : 'joga', true);
+        if (d < -6) som('joga', 0.5);
+      }
+      // sai da mao 6 passos antes e cruza o LM 1,8 passo depois da nota: da tempo de ver, apertar e ja estar abaixado
+      var x0 = rolo ? 960 : (alto ? 770 : 700);
+      var u = (d + 6) / 7.8;
+      if (d >= -6 && a.f < 3)
+      {
+        if (a.f == 1)
+        {
+          a.f = 2;
+          var n = rolo ? 'rolo' : (alto ? 'pao' : 'onda');
+          for (q in [voa, rastro[0], rastro[1]])
+          {
+            q.animation.play(n, true);
+            q.updateHitbox();
+          }
+        }
+        voando = u < 2;
+        if (a.e == 0 && u > 1) u = 1;
+        arremesso(voa, u, x0, alto, rolo);
+        arremesso(rastro[0], u - 0.05, x0, alto, rolo);
+        arremesso(rastro[1], u - 0.10, x0, alto, rolo);
+      }
+      // os amigos desviam sozinhos, cada um quando chega nele (se o LM levou a pancada, nao chega em quem esta atras)
+      if (juntos)
+      {
+        var am = [rilley, chaz, urso];
+        var ax = [1395, 1835, 2040];
+        for (i in 0...3)
+        {
+          if (a.am[i] || am[i] == null) continue;
+          var quando = -6 + 7.8 * (ax[i] - x0) / (LM_X - x0) - 1.8;
+          if (d < quando) continue;
+          a.am[i] = true;
+          if (i == 0 || a.e == 1) desvia(am[i], a.k);
+        }
+      }
+    }
+    for (q in [voa, rastro[0], rastro[1]]) q.visible = voando;
+    if (respingo.visible && respingo.animation.finished) respingo.visible = false;
+    if (desvioCam && !ocupa) fecha();
+
+    // LM passa para a frente da Rilley, atira e volta, cada troca com um pulinho
+    if (juntos && (vai > 0 || frente > 0))
+    {
+      frente = vai;
+      var e = vai * vai * (3 - 2 * vai);
+      var pulinho = 46 * Math.sin(Math.PI * vai);
+      bf.x = bfX - 225 * e;
+      bf.y = bfY - pulinho;
+      if (rilley != null)
+      {
+        rilley.x = 1395 - rilley.characterOrigin.x + 190 * e;
+        rilley.y = CHAO - rilley.characterOrigin.y - pulinho;
+      }
+    }
+
+    // pulo e tranco
+    for (p in pulos)
+    {
+      var u = Math.max(0, (t - p.t) / 430);
+      var base = p.c == bf ? bfY : CHAO - p.c.characterOrigin.y;
+      p.c.y = u >= 1 ? base : base - 1000 * u * (1 - u);
+    }
+    pulos = pulos.filter(function(p) { return t - p.t < 430 && t >= p.t; });
+    for (p in trancos)
+    {
+      var u = Math.max(0, Math.min(1, (t - p.t) / 420));
+      p.c.x = p.x + p.d * (1 - u) * (1 - u);
+    }
+    trancos = trancos.filter(function(p) { return t - p.t < 420 && t >= p.t; });
+
+    // no tiro o fundo apaga e quem esta na briga continua aceso
+    var k = (t - tiro0) / 520;
+    penumbra.visible = k >= 0 && k < 1;
+    if (penumbra.visible) penumbra.alpha = (Preferences.flashingLights ? 0.78 : 0.35) * Math.min(1, 1.6 * (1 - k));
+  }
+
+  function arremesso(q:Dynamic, u:Float, x0:Float, alto:Bool, rolo:Bool):Void
+  {
+    if (u < 0) u = 0;
+    var x = x0 + (LM_X - x0) * u;
+    var y = CHAO + 12 - q.height / 2;
+    if (alto) y = 660 - 115 * Math.min(1, u) - 60 * Math.sin(Math.PI * Math.min(1, u));
+    if (rolo) y = CHAO - 100 - 40 * Math.abs(Math.sin(u * 9));
+    q.setPosition(x - q.width * 0.58, y - q.height / 2);
   }
 
   // ---------------------------------------------------------------- quadro a quadro
@@ -738,6 +1093,10 @@ class ReasoningSong extends Song
       if (s - n[0] < 4) canta(2, n[1], (n[2] - 2) * PASSO);
     }
 
+    golpes(ps, st);
+    alinha(ps);
+    epico = false;
+    for (q in EPICO) if (s >= B(q[0]) && s < B(q[1])) epico = true;
     barra(ps, event.elapsed);
     vozes(ps);
   }
@@ -785,6 +1144,17 @@ class ReasoningSong extends Song
     {
       brilho = 1;
       if (k == 'tiro') escolhe(true);
+      else if (k.substr(0, 5) == 'atira' || k.substr(0, 6) == 'desvia')
+      {
+        var a = acha(k, d.time);
+        if (a != null) a.e = 1;
+        if (k.substr(0, 5) == 'atira') dispara(k == 'atira-chaz');
+        else
+        {
+          desvia(PlayState.instance.currentStage.getBoyfriend(), k);
+          som('desvia', 0.7);
+        }
+      }
       else if (k == 'chaz') canta(0, dir, d.length);
       else if (k == 'rilley') canta(1, dir, d.length);
       else if (k == 'urso') canta(2, dir, d.length);
@@ -796,7 +1166,9 @@ class ReasoningSong extends Song
     }
     else
     {
-      pulso = 1;
+      pulso = epico ? 1.8 : 1;
+      var ps = PlayState.instance;
+      if (ps.health > PISO) ps.health = Math.max(PISO, ps.health - DRENO * (epico ? 1.2 : 1));
       var dad = PlayState.instance.currentStage.getDad();
       if (k.substr(0, 6) == 'miolo-' && k != 'miolo-s') dad.voz = k.substr(6);
       else dad.voz = silhueta ? 'miolo' : '';
@@ -810,10 +1182,38 @@ class ReasoningSong extends Song
     }
   }
 
+  function acha(k:String, tempo:Float):Dynamic
+  {
+    for (a in (k.substr(0, 5) == 'atira' ? tiros : ataques)) if (a.k == k && Math.abs(a.s - tempo / PASSO) < 0.5) return a;
+    return null;
+  }
+
   override function onNoteMiss(event):Void
   {
     super.onNoteMiss(event);
     if (!ativo) return;
+    var kg = event.note.noteData.kind;
+    if (kg != null && (kg.substr(0, 5) == 'atira' || kg.substr(0, 6) == 'desvia'))
+    {
+      var a = acha(kg, event.note.noteData.time);
+      if (a == null || a.e != 0) return;
+      a.e = 2;
+      a.f = 3;
+      // logo depois daqui o jogo poe no LM a pose de quem errou cantando, e ela fura qualquer trava: fecha essa porta ate o proximo quadro
+      var bf = PlayState.instance.currentStage.getBoyfriend();
+      bf.ignoreExclusionPref = [];
+      if (kg.substr(0, 6) == 'desvia') apanha(a);
+      else
+      {
+        faz(kg == 'atira-chaz' ? chaz : bf, 'abaixa', true);
+        if (bf.canPlayOtherAnims)
+        {
+          solta = true;
+          bf.canPlayOtherAnims = false;
+        }
+      }
+      return;
+    }
     if (event.note.noteData.kind == 'tiro')
     {
       // deixar passar e uma escolha, nao um erro
@@ -844,7 +1244,10 @@ class ReasoningSong extends Song
       bf.visible = true;
       bf.idleSuffix = '';
       bf.canPlayOtherAnims = true;
+      bf.x = bfX;
+      bf.y = bfY;
     }
+    somem();
     for (q in [preto, branco, barraCima, barraBaixo]) if (q != null) q.alpha = 0;
     if (tv != null) tv.visible = false;
     if (ps.vocals != null) ps.vocals.stop();

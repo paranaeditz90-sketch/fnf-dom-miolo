@@ -30,32 +30,38 @@ G('data/stages/padaria.json',J(f'{AR}/data/stages/padaria.json'))
 PX=J(os.environ.get('FNF_ASSETS','/home/user/funkincrew/assets')+'/preload/data/notestyles/pixel.json')['assets']   # o jogo NAO procura a cobertura da nota comprida no fallback (fecha na 1a nota comprida), entao vai copiada
 # ---- notas; 'pixel' do jogo cobre o que o estilo nao tem (contagem, julgamentos, faiscas)
 for n in('lm','miolo'):
-    d=J(f'{AR}/data/notestyles/{n}.json');d['fallback']='pixel';d['assets']['noteStrumline'].setdefault('offsets',[0,0]);d['assets']['note'].setdefault('offsets',[0,0]);d['assets']['holdNote'].setdefault('offsets',[0,0]);[d['assets'].setdefault(k,PX[k]) for k in('holdNoteCover','noteSplash')];G(f'data/notestyles/{n}.json',d)
-# ---- a seta da escolha: a seta de cima do LM em dourado, com mira pulsando em volta
-def quadro_nota():
-    im=Image.open(f'{AR}/images/notas/lm-notas.png').convert('RGBA');s=[q for q in ET.parse(f'{AR}/images/notas/lm-notas.xml').getroot() if q.get('name').startswith('noteUp')][0];g=lambda k:int(s.get(k))
-    return np.array(im.crop((g('x'),g('y'),g('x')+g('width'),g('y')+g('height'))))
-b=quadro_nota();h,w=b.shape[:2];L=30;fo=Image.new('RGBA',(8*(L+2),L+2));xm=[]
-lum=b[...,:3].mean(-1);v=sorted(set(lum[b[...,3]>0].round().astype(int)));rampa=[(38,10,8),(150,58,14),(232,150,28),(255,206,74),(255,244,196)]
-for q in range(8):
-    o=np.zeros((L,L,4),np.uint8);y0,x0=(L-h)//2,(L-w)//2
-    for y in range(h):
-        for x in range(w):
-            if b[y,x,3]:o[y0+y,x0+x]=rampa[min(4,round(v.index(int(round(lum[y,x])))/max(1,len(v)-1)*4))]+(255,)
-    r=[13,13,12.5,12,11.6,12,12.5,13][q];cor=(255,60,48,255) if q%4<2 else (255,120,90,255);c=(L-1)/2
-    for y in range(L):
-        for x in range(L):
-            if abs(np.hypot(x-c,y-c)-r)<.55 and abs(abs(x-c)-abs(y-c))<r*.95 and o[y,x,3]==0:o[y,x]=cor
-    for k in range(4):
-        for z in range(3):
-            y,x=[(int(c-r-1+z),int(c)),(int(c+r+2-z),int(c)),(int(c),int(c-r-1+z)),(int(c),int(c+r+2-z))][k]
-            for e in(0,1):
-                yy,xx=(y,x+e) if k<2 else(y+e,x)
-                if 0<=yy<L and 0<=xx<L:o[yy,xx]=cor
-    fo.paste(Image.fromarray(o),(q*(L+2)+1,1));xm.append(f'\t<SubTexture name="tiro{q:04d}" x="{q*(L+2)+1}" y="1" width="{L}" height="{L}" frameX="0" frameY="0" frameWidth="{L}" frameHeight="{L}"/>')
-G('shared/images/notas/tiro-notas.png',fo);G('shared/images/notas/tiro-notas.xml','<?xml version="1.0" encoding="utf-8"?>\n<TextureAtlas imagePath="tiro-notas.png">\n'+'\n'.join(xm)+'\n</TextureAtlas>\n')
+    d=J(f'{AR}/data/notestyles/{n}.json');d['fallback']='pixel';d['assets']['noteStrumline']['offsets']=[26.6,28.6];d['assets']['note'].setdefault('offsets',[0,0]);d['assets']['holdNote']['offsets']=[2,0];[d['assets'].setdefault(k,PX[k]) for k in('holdNoteCover','noteSplash')];G(f'data/notestyles/{n}.json',d)
+# ---- setas de golpe: a seta normal do jogo, na direcao dela, so com um detalhe. Dourada com mira = atirar (a da escolha tambem); vermelha com "!" = desviar
+import notas_px as npx
+def seta_golpe(tipo,i,q):
+    velha=npx.COR[i],npx.MARCA;T=24;o=np.zeros((T,T,4),np.uint8);D_=[tuple(c)+(255,) for c in((22,13,28),(255,255,255),(255,70,52),(255,196,60))]
+    npx.COR[i]=['#ffb92e','#b86f10','#fff0b4'] if tipo=='tiro' else [['#f5281e','#96101c','#ffb3a4'],['#ff5a2a','#b01c1c','#fff0dc']][q%2]
+    if tipo=='desvia':npx.MARCA=[]
+    try:a=npx.seta(i,'nota')
+    finally:npx.COR[i],npx.MARCA=velha
+    o[2:22,2:22]=a
+    if tipo=='tiro':                                                       # quatro risquinhos de mira, que fecham e abrem
+        g=[0,0,1,1][q];c=D_[2]
+        for k in(0,1):
+            for a_,b_ in((g+k,11),(g+k,12),(23-g-k,11),(23-g-k,12)):
+                for y,x in((a_,b_),(b_,a_)):
+                    if o[y,x,3]==0:o[y,x]=c
+    else:                                                                  # "!" em pe, sempre legivel
+        for y,x in[(y,x) for y in(7,8,9,10,11,14,15) for x in(11,12)]:
+            for dy in(-1,0,1):
+                for dx in(-1,0,1):
+                    if o[y+dy,x+dx,3]:o[y+dy,x+dx]=D_[0]
+        for y,x in[(y,x) for y in(7,8,9,10,11,14,15) for x in(11,12)]:o[y,x]=D_[1]
+    return o
 esc=J(f'{AR}/data/notestyles/lm.json')['assets']['note']['scale']
-G('data/notestyles/tiro.json',dict(version='1.1.0',name='A escolha (Reasoning)',author='LM',fallback='lm',assets=dict(note=dict(assetPath='shared:notas/tiro-notas',scale=esc,offsets=[0,0],isPixel=True,animated=True,data={k:dict(prefix='tiro',frameRate=16,looped=True) for k in('left','down','up','right')}),holdNoteCover=PX['holdNoteCover'],noteSplash=PX['noteSplash'])))
+for tipo,nome in(('tiro','Atirar (Reasoning)'),('desvia','Desviar (Reasoning)')):   # o quadro vale 20x20 como as outras notas (senao o jogo centraliza errado); o desenho passa 2 px para cada lado
+    fo=Image.new('RGBA',(26*4,26*4));xm=[]
+    for i,dr in enumerate(('Left','Down','Up','Right')):
+        for q in range(4):fo.paste(Image.fromarray(seta_golpe(tipo,i,q)),(q*26+1,i*26+1));xm.append(f'\t<SubTexture name="{tipo}{dr}{q:04d}" x="{q*26+1}" y="{i*26+1}" width="24" height="24" frameX="2" frameY="2" frameWidth="20" frameHeight="20"/>')
+    G(f'shared/images/notas/{tipo}-notas.png',fo);G(f'shared/images/notas/{tipo}-notas.xml',f'<?xml version="1.0" encoding="utf-8"?>\n<TextureAtlas imagePath="{tipo}-notas.png">\n'+'\n'.join(xm)+'\n</TextureAtlas>\n')
+    G(f'data/notestyles/{tipo}.json',dict(version='1.1.0',name=nome,author='LM',fallback='lm',assets=dict(note=dict(assetPath=f'shared:notas/{tipo}-notas',scale=esc,offsets=[0,0],isPixel=True,animated=True,data={k.lower():dict(prefix=tipo+k,frameRate=12,looped=True) for k in('Left','Down','Up','Right')}),holdNoteCover=PX['holdNoteCover'],noteSplash=PX['noteSplash'])))
+copia(f'{AR}/images/golpes','shared/images/golpes')
+import sons;sons.main(os.path.join(D,'shared/sounds/golpes'))
 # ---- setas e musica
 chart.main(os.path.join(D,'data/songs',ID))
 sc=os.path.join(D,'scripts/songs',ID+'.hxc');t=open(sc).read();ur=[[s,l,d] for s,m,d,v,l in chart.faixas([(s,m,d,'urso') for s,m,d in pt.URS])];t=t.replace('/*URSO_CANTA*/[]',json.dumps(ur));assert 'URSO_CANTA*/' not in t;open(sc,'w').write(t)

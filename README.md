@@ -2,11 +2,17 @@
 
 Mod de fã, tema Pibby, para o V-Slice (0.8.x), pensado para jogar no celular. Música: **Reasoning**. Semana: DOM MIOLO.
 
-**Baixar e jogar:** [`jogo/dom-miolo-v0.2.0.zip`](jogo/dom-miolo-v0.2.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
+**Baixar e jogar:** [`jogo/dom-miolo-v0.3.0.zip`](jogo/dom-miolo-v0.3.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
 
-Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço, morte, tela 16:9 e 20:9). Ainda não testado num celular de verdade.
+Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço no meio de um golpe, erros de propósito, tela 16:9 e layout de celular em 20:9). Ainda não testado num celular de verdade.
 
 - `jogo/fonte`: o que transforma arte e música em mod: `chart.py` (as setas), `scripts` (cenas, notas, barra de vida) e `empacota.py` (monta a pasta e o zip).
+
+Setas especiais (são as setas normais, só com um detalhe):
+
+- **Dourada com mira**: atirar. Na esquerda atira o LM, na direita o Chaz, as duas juntas são os dois. Errar só perde o tiro.
+- **Vermelha com "!"**: desviar. Para baixo abaixa (pão voando), para cima pula (onda de gosma ou o rolo da Dona Broa). Errar custa uns 25% da barra.
+- Cada nota do Miolo drena vida (mais no difícil), 20% a mais nos dois drops, na abertura da batalha final e no trecho com todos. A drenagem sozinha para em 15% da barra: nunca mata.
 
 - `musica/atirou` e `musica/segurou`: Inst, uma faixa por voz e o efeito da escolha, para cada final. Os dois são idênticos até o tiro (1:51,5).
 - `musica/mapa.json`: tempo de cada glitch, clarão, tiro e recarga, para a tela acompanhar o som.

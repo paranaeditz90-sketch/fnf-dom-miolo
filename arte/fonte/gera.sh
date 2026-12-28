@@ -10,5 +10,5 @@ python3 cenario_px.py $T/cen; python3 cenario_gosma.py $T/cen; python3 palco.py 
 python3 notas_px.py $T/px/nt; python3 notas.py $T/px/nt
 node icones_px.js $T/px/ic; python3 icones_px.py $T/px/ic; python3 caras.py $T/px/ic $T/caras.png
 python3 junta.py $T lm,chaz,rilley,urso; python3 junta.py $T miolo; python3 junta.py $T vozes; python3 junta.py $T casal
-python3 barra.py; python3 efeitos.py; python3 efeitos_gosma.py
+python3 barra.py; python3 efeitos.py; python3 efeitos_gosma.py; python3 golpes.py
 python3 verifica.py

@@ -18,6 +18,7 @@ Chaz = cantor "male4"; Rilley = cantora "female8"; Urso = cantor "male2" (canto 
 
 ## Tiro, recarga e cartucho
 lensflare8642 (Freesound 145209), CC0.
+Usado na música e nos tiros durante o jogo. Os outros sons dos golpes (arremesso, desvio, estouro, interferência) são sintetizados neste mod.
 
 ## Música
 Composição original deste mod.

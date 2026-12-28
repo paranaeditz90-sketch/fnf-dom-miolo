@@ -10,8 +10,8 @@ const soma=(B,d)=>{const q=mistura(B,B,0);const f=(a,b)=>{for(const k in b)if(ty
 const CLM={cfg:LM,base:null,dir:DIR_LM};CLM.base=base_(LM);
 CLM.idle=(b,l)=>{const q=soma(CLM.base,idleBicho(b,l));q.bN.m=V.add(q.bN.m,[2*l,3*b]);q.bL.m=V.add(q.bL.m,[2*l,3*b]);return q};CLM.miss=missLM;
 // ---- cena da escopeta: mira 9 q, atira 14 q (clarao nos 2 primeiros), recarrega 16 q (ferrolho atras no q0-1, frente no q8), abaixa 8 q
-CLM.extra=({A,B,quad,monta})=>{
-  const G={x:34,y:-128,a:-3,s:0},cara={olho:{...B.olho,abre:.62,ang:1.1,ix:-.1},boca:{tipo:'fechada',o:0,w:1,canto:-.6}};
+const comArma=(CX,G0={})=>({A,B,quad,monta})=>{
+  const G={x:34,y:-128,a:-3,s:0,...G0},cara={olho:{...B.olho,abre:.62,ang:1.1,ix:-.1},boca:{tipo:'fechada',o:0,w:1,canto:-.6}};
   const MIRA=sobre(mistura(B,B,0),{sx:1.02,sy:.965,curva:-12,corpo:[-4,3],cab:{...B.cab,x:-2,y:8,r:-5,yaw:.35,pit:.15},bN:{b:16,t:'punho',cima:false},bL:{b:14,t:'punho'},...cara,rabo:-6,tufo:0});
   const P=(e,o={},g={})=>{const q=sobre(mistura(MIRA,MIRA,0),o);for(const k of['sx','sy'])if(o[k])q[k]=o[k];q.arma={...G,...g};return q};
   // mira: tira de tras do corpo, sobe girando e assenta
@@ -24,19 +24,23 @@ CLM.extra=({A,B,quad,monta})=>{
     q.fx=(Q,p)=>{const g=p.arma,b=boca_(g);if(f===0)clarao(Q,g,1.0,5);if(f===1)clarao(Q,g,.72,8);if(f>=2&&f<9){const u=(f-2)/7;fumaca(Q,V.add(b,[-34-30*u,-14-46*u]),26+22*u,.85*(1-u),11+(f>>1))}};return q}),[1,1,1,1,1,1,2,2,4],P(0));
   // recarrega: q0 puxa atras (passo 8), cartucho voa; q8 empurra a frente (passo 12). A arma fica na frente do peito, com as duas maos nela
   const sl=[.62,1.06,1,1,1,1,1,1,.12,-.05,0,0,0,0,0,0];
-  const recarga=(R0,g0,ini)=>monta(sl.map((s,f)=>{const t=f<8?Math.min(1,[.7,1.15,1,.95,1,1,1,.9][f]):[-.35,-.15,.06,0,0,0,0,0][f-8],g={x:g0.x+8*t,y:g0.y+8*t,a:g0.a+4*t,s};
+  const recarga=(R0,g0,ini)=>monta(sl.map((s,f)=>{const t=f<8?Math.min(1,[.7,1.15,1,.95,1,1,1,.9][f]):[-.35,-.15,.06,0,0,0,0,0][f-8],g={...g0,x:g0.x+8*t,y:g0.y+8*t,a:g0.a+4*t,s};
     const q=sobre(mistura(R0,R0,0),{sx:R0.sx+.025*t,sy:R0.sy-.05*t,curva:R0.curva+18*t,corpo:[R0.corpo[0]+4*t,R0.corpo[1]+3*t],cab:{...R0.cab,x:R0.cab.x+3*t,y:R0.cab.y+5*t,r:R0.cab.r+4*t,pit:(R0.cab.pit||0)+.35*t},olho:{...cara.olho,abre:f<8?.55:.72,iy:f<8?.35:0},boca:f===8||f===9?{tipo:'dentes',o:.45,w:.95,canto:.2}:cara.boca});q.arma=g;
     q.fx=(Q,p)=>{if(f>=1&&f<=9){const u=(f-1)/8.,c=armaPt(p.arma,[-20,-16]),X=c[0]+96*u+8,Y=c[1]-150*u+250*u*u;cartucho(Q,[X,Y],-.4+7.5*u)}};return q}),[1,1,1,1,1,1,2,1,1,2,4],ini);
   A.recarrega=recarga(MIRA,{...G,y:-116},P(0));
   A['recarrega-hold']=A['mira-hold'];
+  A.abaixa=monta([mk(1.05,{y:-132,a:-8},.02),mk(.8,{x:48,y:-122,a:22,solta:1},-.02),mk(.5,{x:58,y:-132,a:46,solta:1},-.03),mk(.22,{x:60,y:-146,a:56,solta:1},-.02),quad(4),quad(5),quad(6),quad(7)],[1,1,1,1,2,2],P(0));
+  // tiro no meio da musica (setas de tiro): coice, ferrolho, guarda
+  A.tiro=[...A.atira.slice(0,7),...A.recarrega.filter((_,i)=>[0,1,3,5,7,8,9].includes(i)).map(q=>({...q,d:1})),...A.abaixa];
+  if(CX!==CLM){delete A.recarrega;delete A['recarrega-hold'];return{}}
   // abertura do mod: ele ja esta em cena com a escopeta nas maos, respira na batida, recarrega e guarda
   const GA={x:18,y:-96,a:19,s:0},maos=q=>{q.bN={...q.bN,b:16,t:'punho',cima:false};q.bL={...q.bL,b:14,t:'punho'};return q};
   const AR=(b,l)=>{const q=maos(CLM.idle(b,l));q.cab=sobre(q.cab,{r:q.cab.r-2,yaw:.25,pit:(q.cab.pit||0)+.12});q.olho={...q.olho,abre:.7,ang:.5};q.boca={tipo:'fechada',o:0,w:1,canto:-.4};q.arma={...GA,x:GA.x+1.5*l,y:GA.y+7*b,a:GA.a+2*l};return q};
   A['idle-arma']=monta(Array.from({length:17},(_,f)=>{const u=(f%BATIDA)/BATIDA;return AR(Math.pow(.5+.5*Math.cos(2*Math.PI*(u-.16)),1.25),Math.sin(f/(2*BATIDA)*Math.PI*2))}),[2,2,2,2,2,2,2,2,1],null,3,.42);
   A['abertura-recarrega']=recarga(sobre(maos(mistura(B,B,0)),{sx:1.02,sy:.965,curva:-6,corpo:[-2,3],cab:{...B.cab,x:-1,y:6,r:-3,yaw:.25,pit:.15}}),GA,AR(0,0));
   A['abertura-guarda']=monta([.9,.55,.2].map((t,i)=>{const q=maos(mistura(B,AR(0,0),t));q.arma=[{x:44,y:-112,a:30,solta:1},{x:56,y:-130,a:50,solta:1},{x:60,y:-146,a:58,solta:1}][i];q.sy+=[-.03,.02,-.02][i];q.olho.abre=.8;return q}).concat([quad(3),quad(4),quad(5),quad(6),quad(7)]),[1,1,1,1,2,2],AR(0,0));
-  A.abaixa=monta([mk(1.05,{y:-132,a:-8},.02),mk(.8,{x:48,y:-122,a:22,solta:1},-.02),mk(.5,{x:58,y:-132,a:46,solta:1},-.03),mk(.22,{x:60,y:-146,a:56,solta:1},-.02),quad(4),quad(5),quad(6),quad(7)],[1,1,1,1,2,2],P(0));
   return{}};
+CLM.extra=comArma(CLM);
 // ---- Chaz (cao azul, animado) e Rilley (gata vinho, ironica)
 const CCH={cfg:CHAZ,base:base_(CHAZ),dir:{
  LEFT:{sx:1.03,sy:.98,curva:-42,corpo:[-18,3],peito:-1,cab:{x:-12,y:8,r:-8,yaw:.5,pit:0},bN:{m:[-112,-96],b:-16,t:'aberta',g:190,cima:true},bL:{m:[-40,-64],b:-10,t:'punho'},olho:{abre:1,ang:.2},boca:{tipo:'A',o:.7,w:1.1},orN:-20,orL:-18,rabo:18,tufo:.7},
@@ -44,6 +48,7 @@ const CCH={cfg:CHAZ,base:base_(CHAZ),dir:{
  UP:{sx:.95,sy:1.1,curva:12,corpo:[2,-4],peito:.4,cab:{x:4,y:-8,r:14,yaw:-.1,pit:-1.1},bN:{m:[62,-66],b:22,t:'punho'},bL:{m:[-132,-214],b:-24,t:'aberta',g:240},olho:{abre:1,ang:.1,iy:-.4},boca:{tipo:'A',o:1,w:1.15},orN:-16,orL:16,rabo:8,tufo:.5},
  RIGHT:{sy:.99,curva:42,corpo:[14,2],peito:1,cab:{x:10,y:2,r:12,yaw:-.6,pit:-.2},bN:{m:[118,-104],b:14,t:'aberta',g:-20,cima:true},bL:{m:[-14,-96],b:14,t:'aberta',g:20,frente:true},olho:{abre:.95,ang:.1,ix:-.3},boca:{tipo:'E',o:.75,w:1.05},orN:-10,orL:-20,rabo:-14,tufo:-.8}}};
 CCH.idle=(b,l)=>{const q=soma(CCH.base,idleBicho(b*1.15,l));q.bN.m=V.add(q.bN.m,[2*l,3*b]);q.bL.m=V.add(q.bL.m,[2*l,3*b]);return q};
+CCH.extra=comArma(CCH,{serrada:1});
 const CRI={cfg:RIL,base:base_(RIL),dir:{
  LEFT:{sx:1.02,sy:.99,curva:-36,corpo:[-16,3],peito:-1,cab:{x:-12,y:6,r:-10,yaw:.5,pit:.1},bN:{m:[58,-70],b:26,t:'punho'},bL:{m:[-118,-132],b:-12,t:'aberta',g:170},olho:{abre:.75,ang:.7},boca:{tipo:'E',o:.7,w:1.1},orN:-14,orL:-12,rabo:-26},
  DOWN:{sx:1.09,sy:.81,curva:-16,corpo:[-4,12],cab:{x:-8,y:20,r:-7,pit:.9,sx:1.03,sy:.97},bN:{m:[-34,-56],b:-16,t:'solta',g:110},bL:{m:[-88,-60],b:-12,t:'solta',g:120},olho:{abre:.6,ang:1,iy:.4},boca:{tipo:'O',o:.7,w:1.1},orN:-16,orL:-14,rabo:-14},
@@ -73,6 +78,14 @@ const CMI={cfg:'miolo',base:MB,dir:{
  UP:{sx:.94,sy:1.10,curva:-6,quad:[-4,0],peito:[-4,0],cab:{x:0,y:-14,r:-7},fenda:1.15,bojo:.15,bN:{m:[-268,-548],b:-70,t:'garra',g:-118},bL:{m:[262,-540],b:70,t:'garra',g:-62},pN:{x:-62,y:0,j:6,r:0},pL:{x:52,y:0,j:-6,r:0},bib:-12,avental:[0,-6]},
  RIGHT:{sx:1.03,sy:.97,curva:104,quad:[-30,0],peito:[14,0],cab:{x:26,y:12,r:19},fenda:.95,bojo:.05,bN:{m:[-150,-300],b:40,t:'punho',g:150},bL:{m:[258,-352],b:-22,t:'aberta',g:-6},bib:4,avental:[-14,0]}}};
 CMI.idle=(b,l,u,f)=>{const q=soma(MB,{sy:1-.035*b+.008,sx:1+.025*b,curva:8*l,quad:[-3*l,0],cab:{x:3*l,y:8*b,r:2.6*l+1.5*b},fenda:.05*b,avental:[2*l,0]});q.bN.m=V.add(q.bN.m,[-3*l,5*b]);q.bL.m=V.add(q.bL.m,[4*l,6*b]);q.bN.g+=4*b;q.bL.g-=5*b;return q};
+CMI.extra=({A,B,quad,monta})=>{
+  const PX=sobre(mistura(B,B,0),{sx:1.0,sy:1.02,curva:-84,quad:[18,0],peito:[-18,0],cab:{x:-24,y:2,r:-20},fenda:.5,bojo:.2,bN:{m:[-60,-300],b:-30,t:'garra',g:150},bL:{m:[-236,-452],b:60,t:'garra',g:-120},bib:-8,avental:[-14,0]});
+  const SO=sobre(mistura(B,B,0),{sx:1.05,sy:.94,curva:122,quad:[-34,0],peito:[20,0],cab:{x:34,y:16,r:24},fenda:1.1,bojo:.05,bN:{m:[-176,-250],b:44,t:'garra',g:160},bL:{m:[272,-300],b:-26,t:'aberta',g:10},bib:8,avental:[-18,0]});
+  const est=(P,e)=>{const q=mistura(B,P,e);for(const k of['bN','bL'])for(const z of['t','frente'])if(P[k][z]!==undefined)q[k][z]=P[k][z];q.fenda=P.fenda;q.bojo=P.bojo;return q};
+  A.joga=monta([est(PX,.6),est(PX,1.06),est(PX,1.1),est(PX,1.0),est(PX,1.04),est(SO,1.16),est(SO,1.1),est(SO,.98),est(SO,1),est(SO,.96),est(SO,.92),est(SO,.5),est(SO,.2)],[1,2,2,1,1,3,1,2],quad(0));
+  const LV=sobre(mistura(B,B,0),{sx:.98,sy:.97,curva:-108,quad:[26,0],peito:[-24,0],cab:{x:-38,y:14,r:-30},fenda:1.25,bojo:.5,bN:{m:[-236,-392],b:-50,t:'garra',g:-150},bL:{m:[150,-420],b:-40,t:'garra',g:-40},bib:-14,avental:[-22,0]});
+  A.leva=monta([est(LV,1.2),est(LV,1.12),est(LV,.96),est(LV,1.0),est(LV,1.03),est(LV,.98),est(LV,.9),est(LV,.86),est(LV,.55),est(LV,.5),est(LV,.2),est(LV,.1)],[1,1,2,2,2,2,2],quad(0));
+  return{}};
 const xMiolo=x=>({bib:(x.orL||0)*-.55,av:(x.rabo||0)*-.8,cab:(x.rabo2||0)*-.05,fenda:0,...x.extra});
 function desenha(Q,C,p,x_={}){if(C.cfg==='miolo')return miolo(Q,p,xMiolo(x_));const x={...x_};if(p.arma){const g=p.arma,fx=p.fx;p=sobre({...p,fx:null},{});p.fx=fx;p.bN={...p.bN,m:armaPt(g,[34,10])};if(!g.solta)p.bL={...p.bL,m:armaPt(g,[-128+(g.s||0)*40,16]),frente:true};if(g.a>40){x.antes=()=>escopeta(Q,g)}else if(Q.px){p.bN={...p.bN,t:'nada'};if(!g.solta)p.bL={...p.bL,t:'nada'};x.entre=(_,k)=>empunha(Q,g,C.cfg.cor,k)}else x.entre=()=>escopeta(Q,g)}
   if(p.tomba!==undefined){                                                                          // Urso caindo: roda em torno do calcanhar; sacola e paes caem a parte

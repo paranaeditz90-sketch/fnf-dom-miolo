@@ -11,7 +11,7 @@ for x in sorted(glob.glob(M+'images/**/*.xml',recursive=True)):
         if '/characters/' in b and (a[0].any() or a[-1].any() or a[:,0].any() or a[:,-1].any()):corte.append((os.path.basename(b),n,[k for k,v in zip(('topo','baixo','esq','dir'),(a[0].sum(),a[-1].sum(),a[:,0].sum(),a[:,-1].sum())) if v]))
         if not n[-4:].isdigit():er.append(('nome',n))
     fw={(q['frameWidth'],q['frameHeight']) for _,q in o.values()}
-    if len(fw)>1 and not any(q in b for q in('receptores','/barra/','/efeitos/')):er.append(('tela varia',b,fw))
+    if len(fw)>1 and not any(q in b for q in('receptores','/barra/','/efeitos/','/golpes/')):er.append(('tela varia',b,fw))
 for p in glob.glob(M+'images/**/*.png',recursive=True):
     im=Image.open(p)
     if im.mode!='RGBA':er.append(('modo',p,im.mode))

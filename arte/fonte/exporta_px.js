@@ -1,6 +1,6 @@
 // node exporta_px.js CLM pasta [parte] -> um PNG por desenho, na resolucao do pixel. Miolo: C, F (tracos do rosto) e Vz (vazio) lado a lado, na mesma grade
 const abre=require('./pagina.js'),fs=require('fs');const[,,quem,pasta,parte='0/1']=process.argv;const[pi,pn]=parte.split('/').map(Number);
-const T={CLM:[132,90],CCH:[96,90],CRI:[96,90],CUR:[180,96],CMI:[140,131]}[quem];
+const T={CLM:[132,90],CCH:[132,90],CRI:[96,90],CUR:[180,96],CMI:[140,131]}[quem];
 (async()=>{fs.mkdirSync(pasta,{recursive:true});const{b,p,png}=await abre(['motor.js','bicho.js','elenco.js','miolo.js','arma.js','anima.js','poses.js','roubo.js','pixel.js']);
 const l=await p.evaluate(q=>{const A=anima(eval(q)),l=[];for(const n in A)A[n].forEach((d,i)=>l.push({n,i,d:d.d}));return l},quem);
 if(pi===0)fs.writeFileSync(pasta+'/lista.json',JSON.stringify({w:T[0],h:T[1],esc:1,l}));

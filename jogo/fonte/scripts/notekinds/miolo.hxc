@@ -15,3 +15,10 @@ class NotaUrso extends NoteKind { public function new() { super('urso', 'Urso ca
 
 // A nota da escolha: apertar atira, deixar passar poupa o Urso. Nao vale ponto e errar nao tira vida.
 class NotaTiro extends NoteKind { public function new() { super('tiro', 'Escolha: atirar ou nao', 'tiro', [], true); scoreable = false; } }
+
+// Golpes: a seta normal com um detalhe. Dourada = atirar; vermelha com "!" = desviar (baixo abaixa, cima pula). Quem anima e o script da musica.
+class NotaAtiraLM extends NoteKind { public function new() { super('atira-lm', 'LM atira', 'tiro', [], true); } }
+class NotaAtiraChaz extends NoteKind { public function new() { super('atira-chaz', 'Chaz atira', 'tiro', [], true); } }
+class NotaDesviaAlto extends NoteKind { public function new() { super('desvia-alto', 'Pao voando: abaixar', 'desvia', [], true); } }
+class NotaDesviaRasteiro extends NoteKind { public function new() { super('desvia-rasteiro', 'Onda de gosma: pular', 'desvia', [], true); } }
+class NotaDesviaRolo extends NoteKind { public function new() { super('desvia-rolo', 'Rolo da Dona Broa: pular', 'desvia', [], true); } }

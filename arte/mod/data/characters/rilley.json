@@ -157,6 +157,26 @@
       ],
       "frameRate": 24,
       "looped": false
+    },
+    {
+      "name": "desvia-baixo",
+      "prefix": "Rilley desvia-baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "desvia-cima",
+      "prefix": "Rilley desvia-cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
     }
   ]
 }

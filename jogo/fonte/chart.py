@@ -40,6 +40,16 @@ def notas(ns,base,kind,mn=0,dobra=False):
         o.append(n)
         if dobra and s%16==0 and d>=3 and prox-s>=3 and L==0:o.append({**n,'d':base+(l+2)%4})
     return o
+# golpes: [compasso, passo, tipo, dificuldades]. Tiro: LM = seta da esquerda, Chaz = da direita, dupla = as duas. Ataque do Miolo: alto (abaixar, seta de baixo) ou rasteiro (pular, seta de cima)
+GOLPES=[(18,8,'alto','enh'),(29,8,'lm','enh'),(30,12,'rasteiro','enh'),(37,8,'lm','enh'),(38,8,'alto','enh'),
+        (81,8,'dupla','enh'),(83,0,'rasteiro','nh'),(88,8,'chaz','enh'),(89,8,'rolo','enh'),(92,8,'dupla','nh'),(93,8,'alto','enh'),(104,12,'chaz','enh'),(105,8,'alto','enh'),(106,8,'dupla','enh')]
+def golpes(dif):
+    o=[]
+    for b,p,k,q in GOLPES:
+        if dif[0] not in q:continue
+        t=round((pt.B(b)+p)*ST,3)
+        for l,n in {'lm':[(0,'atira-lm')],'chaz':[(3,'atira-chaz')],'dupla':[(0,'atira-lm'),(3,'atira-chaz')],'alto':[(1,'desvia-alto')],'rasteiro':[(2,'desvia-rasteiro')],'rolo':[(2,'desvia-rolo')]}[k]:o.append(dict(t=t,d=l,k=n))
+    return o
 def main(pasta):
     os.makedirs(pasta,exist_ok=True);B=pt.B
     MI=[(s,m,d,v) for (s,m,d),v in pt.MI+pt.FA]
@@ -49,7 +59,7 @@ def main(pasta):
     tiro=dict(t=round((B(78)+8)*ST,3),d=2,k='tiro')
     N={}
     for dif,mn,db in(('easy',4,False),('normal',2,False),('hard',0,True)):
-        N[dif]=sorted(notas(J,0,kj,mn,db)+[tiro]+notas(MI,4,lambda v:VOZ[v])+notas(FS,4,lambda v:VOZ[v]),key=lambda n:(n['t'],n['d']))
+        N[dif]=sorted(notas(J,0,kj,mn,db)+[tiro]+golpes(dif)+notas(MI,4,lambda v:VOZ[v])+notas(FS,4,lambda v:VOZ[v]),key=lambda n:(n['t'],n['d']))
     ch=dict(version='2.0.0',scrollSpeed=dict(easy=1.5,normal=1.9,hard=2.4),events=[],notes=N,generatedBy='reasoning/chart.py')
     json.dump(ch,open(f'{pasta}/{ID}-chart.json','w'),separators=(',',':'))
     md=dict(version='2.2.4',songName='Reasoning',artist='LM',charter='LM',offsets={},
@@ -58,6 +68,10 @@ def main(pasta):
       generatedBy='reasoning/chart.py',timeFormat='ms',timeChanges=[dict(t=0,b=0,bpm=170,n=4,d=4,bt=[4,4,4,4])])
     json.dump(md,open(f'{pasta}/{ID}-metadata.json','w'),indent=1,ensure_ascii=False)
     for k,v in N.items():
+        esp=[n for n in v if n.get('k','')[:5] in('atira','desvi')]                                                     # em volta de um golpe nao pode haver nota do jogador a menos de 4 passos
+        for g in esp:
+            for n in v:
+                if n['d']<4 and n not in esp and n['t']-4*ST+1<g['t']<n['t']+n.get('l',0)+4*ST-1:raise SystemExit(f'golpe colado em nota: {k} {g} {n}')
         j=[n for n in v if n['d']<4];t=sorted({n['t'] for n in j});mx=max(sum(1 for x in t if a<=x<a+1000) for a in t);g=min(b-a for a,b in zip(t,t[1:]))
         lanes=[sum(n['d']==i for n in j) for i in range(4)]
         jack=sum(1 for a,b in zip(j,j[1:]) if a['d']==b['d'] and 0<b['t']-a['t']<100)

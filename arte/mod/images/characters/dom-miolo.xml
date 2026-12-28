@@ -17,76 +17,101 @@
 	<SubTexture name="Miolo parado0014" x="2" y="2" width="159" height="347" frameX="-123" frameY="-39" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo parado0015" x="2" y="2" width="159" height="347" frameX="-123" frameY="-39" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo parado0016" x="1711" y="2" width="165" height="323" frameX="-123" frameY="-63" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0000" x="955" y="1537" width="192" height="273" frameX="-69" frameY="-113" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0001" x="1581" y="1537" width="194" height="267" frameX="-67" frameY="-119" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0002" x="1396" y="1537" width="183" height="269" frameX="-78" frameY="-117" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0003" x="1777" y="1537" width="183" height="266" frameX="-78" frameY="-120" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0004" x="1777" y="1537" width="183" height="266" frameX="-78" frameY="-120" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0005" x="208" y="1538" width="188" height="264" frameX="-73" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0006" x="208" y="1538" width="188" height="264" frameX="-73" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0007" x="1149" y="1538" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0008" x="1149" y="1538" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta esquerda0009" x="1149" y="1538" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura esquerda0000" x="2" y="1539" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura esquerda0001" x="2" y="1539" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura esquerda0002" x="398" y="1539" width="186" height="262" frameX="-75" frameY="-124" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura esquerda0003" x="398" y="1539" width="186" height="262" frameX="-75" frameY="-124" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura esquerda0004" x="758" y="1244" width="186" height="287" frameX="-75" frameY="-99" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura esquerda0005" x="758" y="1244" width="186" height="287" frameX="-75" frameY="-99" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo volta esquerda0000" x="1229" y="1250" width="165" height="286" frameX="-108" frameY="-100" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0000" x="1582" y="1830" width="192" height="273" frameX="-69" frameY="-113" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0001" x="453" y="1832" width="194" height="267" frameX="-67" frameY="-119" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0002" x="1776" y="1830" width="183" height="269" frameX="-78" frameY="-117" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0003" x="1201" y="1832" width="183" height="266" frameX="-78" frameY="-120" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0004" x="1201" y="1832" width="183" height="266" frameX="-78" frameY="-120" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0005" x="1386" y="1832" width="188" height="264" frameX="-73" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0006" x="1386" y="1832" width="188" height="264" frameX="-73" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0007" x="2" y="1835" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0008" x="2" y="1835" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta esquerda0009" x="2" y="1835" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura esquerda0000" x="649" y="1835" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura esquerda0001" x="649" y="1835" width="186" height="264" frameX="-75" frameY="-122" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura esquerda0002" x="1386" y="2098" width="186" height="262" frameX="-75" frameY="-124" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura esquerda0003" x="1386" y="2098" width="186" height="262" frameX="-75" frameY="-124" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura esquerda0004" x="1827" y="1259" width="186" height="287" frameX="-75" frameY="-99" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura esquerda0005" x="1827" y="1259" width="186" height="287" frameX="-75" frameY="-99" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo volta esquerda0000" x="2" y="1260" width="165" height="286" frameX="-108" frameY="-100" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo volta esquerda0001" x="855" y="2" width="168" height="333" frameX="-114" frameY="-53" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0000" x="1149" y="1804" width="207" height="249" frameX="-117" frameY="-137" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0001" x="398" y="1803" width="207" height="258" frameX="-117" frameY="-128" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0002" x="1396" y="1250" width="192" height="285" frameX="-123" frameY="-101" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0003" x="758" y="955" width="195" height="287" frameX="-120" frameY="-99" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0004" x="758" y="955" width="195" height="287" frameX="-120" frameY="-99" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0005" x="1590" y="1255" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0006" x="1590" y="1255" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0007" x="946" y="1256" width="201" height="279" frameX="-120" frameY="-107" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0008" x="946" y="1256" width="201" height="279" frameX="-120" frameY="-107" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta baixo0009" x="946" y="1256" width="201" height="279" frameX="-120" frameY="-107" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura baixo0000" x="1793" y="1255" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura baixo0001" x="1793" y="1255" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura baixo0002" x="752" y="1537" width="201" height="274" frameX="-120" frameY="-112" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura baixo0003" x="752" y="1537" width="201" height="274" frameX="-120" frameY="-112" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura baixo0004" x="2" y="1255" width="204" height="282" frameX="-120" frameY="-104" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura baixo0005" x="2" y="1255" width="204" height="282" frameX="-120" frameY="-104" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo volta baixo0000" x="1456" y="650" width="183" height="304" frameX="-123" frameY="-82" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0000" x="225" y="2106" width="207" height="249" frameX="-117" frameY="-137" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0001" x="1162" y="2106" width="207" height="258" frameX="-117" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0002" x="809" y="1548" width="192" height="285" frameX="-123" frameY="-101" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0003" x="1630" y="1259" width="195" height="287" frameX="-120" frameY="-99" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0004" x="1630" y="1259" width="195" height="287" frameX="-120" frameY="-99" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0005" x="1582" y="1548" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0006" x="1582" y="1548" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0007" x="552" y="1551" width="201" height="279" frameX="-120" frameY="-107" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0008" x="552" y="1551" width="201" height="279" frameX="-120" frameY="-107" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta baixo0009" x="552" y="1551" width="201" height="279" frameX="-120" frameY="-107" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura baixo0000" x="1785" y="1548" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura baixo0001" x="1785" y="1548" width="201" height="280" frameX="-120" frameY="-106" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura baixo0002" x="250" y="1830" width="201" height="274" frameX="-120" frameY="-112" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura baixo0003" x="250" y="1830" width="201" height="274" frameX="-120" frameY="-112" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura baixo0004" x="1376" y="1548" width="204" height="282" frameX="-120" frameY="-104" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura baixo0005" x="1376" y="1548" width="204" height="282" frameX="-120" frameY="-104" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo volta baixo0000" x="2" y="655" width="183" height="304" frameX="-123" frameY="-82" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo volta baixo0001" x="1195" y="2" width="171" height="330" frameX="-120" frameY="-56" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0000" x="736" y="647" width="252" height="306" frameX="-63" frameY="-80" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0001" x="250" y="955" width="252" height="294" frameX="-69" frameY="-92" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0002" x="504" y="955" width="252" height="293" frameX="-78" frameY="-93" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0003" x="250" y="1251" width="246" height="285" frameX="-81" frameY="-101" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0004" x="250" y="1251" width="246" height="285" frameX="-81" frameY="-101" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0005" x="2" y="955" width="246" height="298" frameX="-78" frameY="-88" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0006" x="2" y="955" width="246" height="298" frameX="-78" frameY="-88" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0007" x="1229" y="956" width="246" height="292" frameX="-84" frameY="-94" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0008" x="1229" y="956" width="246" height="292" frameX="-84" frameY="-94" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta cima0009" x="1229" y="956" width="246" height="292" frameX="-84" frameY="-94" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura cima0000" x="1641" y="953" width="246" height="300" frameX="-84" frameY="-86" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura cima0001" x="1641" y="953" width="246" height="300" frameX="-84" frameY="-86" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura cima0002" x="1641" y="650" width="246" height="301" frameX="-84" frameY="-85" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura cima0003" x="1641" y="650" width="246" height="301" frameX="-84" frameY="-85" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura cima0004" x="504" y="1250" width="246" height="287" frameX="-84" frameY="-99" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura cima0005" x="504" y="1250" width="246" height="287" frameX="-84" frameY="-99" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo volta cima0000" x="736" y="337" width="192" height="308" frameX="-126" frameY="-78" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0000" x="387" y="649" width="252" height="306" frameX="-63" frameY="-80" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0001" x="1376" y="957" width="252" height="294" frameX="-69" frameY="-92" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0002" x="1376" y="1253" width="252" height="293" frameX="-78" frameY="-93" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0003" x="2" y="1548" width="246" height="285" frameX="-81" frameY="-101" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0004" x="2" y="1548" width="246" height="285" frameX="-81" frameY="-101" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0005" x="1128" y="957" width="246" height="298" frameX="-78" frameY="-88" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0006" x="1128" y="957" width="246" height="298" frameX="-78" frameY="-88" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0007" x="1128" y="1257" width="246" height="292" frameX="-84" frameY="-94" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0008" x="1128" y="1257" width="246" height="292" frameX="-84" frameY="-94" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta cima0009" x="1128" y="1257" width="246" height="292" frameX="-84" frameY="-94" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura cima0000" x="353" y="957" width="246" height="300" frameX="-84" frameY="-86" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura cima0001" x="353" y="957" width="246" height="300" frameX="-84" frameY="-86" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura cima0002" x="641" y="956" width="246" height="301" frameX="-84" frameY="-85" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura cima0003" x="641" y="956" width="246" height="301" frameX="-84" frameY="-85" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura cima0004" x="809" y="1259" width="246" height="287" frameX="-84" frameY="-99" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura cima0005" x="809" y="1259" width="246" height="287" frameX="-84" frameY="-99" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo volta cima0000" x="999" y="337" width="192" height="308" frameX="-126" frameY="-78" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo volta cima0001" x="324" y="2" width="177" height="336" frameX="-120" frameY="-50" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo canta direita0000" x="1195" y="334" width="237" height="311" frameX="-138" frameY="-75" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0001" x="990" y="647" width="231" height="305" frameX="-138" frameY="-81" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0002" x="503" y="337" width="231" height="310" frameX="-129" frameY="-76" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0003" x="990" y="954" width="237" height="300" frameX="-129" frameY="-86" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0004" x="990" y="954" width="237" height="300" frameX="-129" frameY="-86" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0005" x="163" y="343" width="225" height="307" frameX="-135" frameY="-79" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0006" x="163" y="343" width="225" height="307" frameX="-135" frameY="-79" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0007" x="390" y="649" width="231" height="304" frameX="-132" frameY="-82" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0008" x="390" y="649" width="231" height="304" frameX="-132" frameY="-82" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo canta direita0009" x="390" y="649" width="231" height="304" frameX="-132" frameY="-82" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0001" x="641" y="649" width="231" height="305" frameX="-138" frameY="-81" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0002" x="766" y="337" width="231" height="310" frameX="-129" frameY="-76" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0003" x="889" y="957" width="237" height="300" frameX="-129" frameY="-86" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0004" x="889" y="957" width="237" height="300" frameX="-129" frameY="-86" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0005" x="1193" y="647" width="225" height="307" frameX="-135" frameY="-79" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0006" x="1193" y="647" width="225" height="307" frameX="-135" frameY="-79" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0007" x="1653" y="650" width="231" height="304" frameX="-132" frameY="-82" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0008" x="1653" y="650" width="231" height="304" frameX="-132" frameY="-82" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo canta direita0009" x="1653" y="650" width="231" height="304" frameX="-132" frameY="-82" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo segura direita0000" x="1541" y="327" width="231" height="321" frameX="-132" frameY="-65" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo segura direita0001" x="1541" y="327" width="231" height="321" frameX="-132" frameY="-65" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura direita0002" x="1223" y="647" width="231" height="305" frameX="-132" frameY="-81" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura direita0003" x="1223" y="647" width="231" height="305" frameX="-132" frameY="-81" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura direita0004" x="2" y="652" width="231" height="301" frameX="-132" frameY="-85" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo segura direita0005" x="2" y="652" width="231" height="301" frameX="-132" frameY="-85" frameWidth="420" frameHeight="390"/>
-	<SubTexture name="Miolo volta direita0000" x="930" y="337" width="192" height="308" frameX="-132" frameY="-78" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura direita0002" x="1420" y="650" width="231" height="305" frameX="-132" frameY="-81" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura direita0003" x="1420" y="650" width="231" height="305" frameX="-132" frameY="-81" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura direita0004" x="1653" y="956" width="231" height="301" frameX="-132" frameY="-85" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo segura direita0005" x="1653" y="956" width="231" height="301" frameX="-132" frameY="-85" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo volta direita0000" x="999" y="647" width="192" height="308" frameX="-132" frameY="-78" frameWidth="420" frameHeight="390"/>
 	<SubTexture name="Miolo volta direita0001" x="503" y="2" width="177" height="333" frameX="-117" frameY="-53" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0000" x="187" y="655" width="164" height="302" frameX="-97" frameY="-84" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0001" x="1003" y="1551" width="210" height="276" frameX="-51" frameY="-110" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0002" x="1003" y="1551" width="210" height="276" frameX="-51" frameY="-110" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0003" x="250" y="1552" width="198" height="276" frameX="-63" frameY="-110" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0004" x="250" y="1552" width="198" height="276" frameX="-63" frameY="-110" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0005" x="2" y="961" width="276" height="297" frameX="-99" frameY="-89" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0006" x="280" y="1259" width="270" height="291" frameX="-105" frameY="-95" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0007" x="503" y="337" width="261" height="310" frameX="-102" frameY="-76" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0008" x="503" y="337" width="261" height="310" frameX="-102" frameY="-76" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0009" x="503" y="337" width="261" height="310" frameX="-102" frameY="-76" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0010" x="552" y="1259" width="255" height="290" frameX="-102" frameY="-96" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0011" x="163" y="343" width="222" height="310" frameX="-111" frameY="-76" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo joga0012" x="163" y="343" width="222" height="310" frameX="-111" frameY="-76" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0000" x="453" y="2101" width="236" height="258" frameX="-25" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0001" x="691" y="2101" width="235" height="258" frameX="-26" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0002" x="225" y="2361" width="229" height="258" frameX="-44" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0003" x="225" y="2361" width="229" height="258" frameX="-44" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0004" x="1776" y="2101" width="232" height="258" frameX="-35" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0005" x="1776" y="2101" width="232" height="258" frameX="-35" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0006" x="928" y="2106" width="232" height="258" frameX="-44" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0007" x="928" y="2106" width="232" height="258" frameX="-44" frameY="-128" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0008" x="2" y="2101" width="221" height="261" frameX="-70" frameY="-125" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0009" x="2" y="2101" width="221" height="261" frameX="-70" frameY="-125" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0010" x="1003" y="1829" width="196" height="275" frameX="-101" frameY="-111" frameWidth="420" frameHeight="390"/>
+	<SubTexture name="Miolo leva0011" x="1003" y="1829" width="196" height="275" frameX="-101" frameY="-111" frameWidth="420" frameHeight="390"/>
 </TextureAtlas>

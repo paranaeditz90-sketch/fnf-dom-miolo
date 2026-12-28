@@ -19,7 +19,7 @@ def faz(t):
     k,n,i=t;L=cam(n,i);I,F,V,G=[x[...,3]/255. for x in L[1:5]];C,F,V=pix(n,i);F=F[...,3]/255.;V=V[...,3]/255.;q,N=ciclo(n,i);sd=5
     yy=np.nonzero(C[...,3].any(1))[0];cab=(max(0,yy[0]),int(yy[0]+.48*(yy[-1]-yy[0])),0,W)
     o,m=gosma.infecta(C,I,F,V,G,COL['miolo'],q=q,n=N,seed=sd,chao=CHAO,cabeca=cab);Image.fromarray(o[::2,::2]).save(f'{SAI}/base/{n}_{i}.png')            # tudo esta em blocos de 2 px: a folha guarda 1 px por bloco (1/4 da memoria, mesma cara)
-    if n.endswith('-end'):return
+    if n.endswith('-end') or n in('joga','leva'):return                 # nessas ele nao canta: so o corpo
     for j,d in enumerate(['miolo']+DONOS):
         S=E=None
         if d!='miolo':

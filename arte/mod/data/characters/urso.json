@@ -159,6 +159,26 @@
       "looped": false
     },
     {
+      "name": "desvia-baixo",
+      "prefix": "Urso desvia-baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "desvia-cima",
+      "prefix": "Urso desvia-cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
       "name": "baleado",
       "prefix": "Urso baleado",
       "offsets": [
