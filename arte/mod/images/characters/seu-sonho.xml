@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="seu-sonho.png">
+	<SubTexture name="Sonho parado0000" x="2" y="942" width="204" height="181" frameX="-87" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0001" x="2" y="942" width="204" height="181" frameX="-87" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0002" x="648" y="900" width="207" height="181" frameX="-84" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0003" x="648" y="900" width="207" height="181" frameX="-84" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0004" x="608" y="1083" width="195" height="186" frameX="-90" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0005" x="608" y="1083" width="195" height="186" frameX="-90" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0006" x="411" y="1005" width="195" height="190" frameX="-90" frameY="-98" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0007" x="411" y="1005" width="195" height="190" frameX="-90" frameY="-98" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0008" x="1063" y="960" width="198" height="181" frameX="-90" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0009" x="1063" y="960" width="198" height="181" frameX="-90" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0010" x="1113" y="785" width="210" height="173" frameX="-84" frameY="-115" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0011" x="1113" y="785" width="210" height="173" frameX="-84" frameY="-115" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0012" x="1463" y="1109" width="195" height="177" frameX="-93" frameY="-111" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0013" x="1463" y="1109" width="195" height="177" frameX="-93" frameY="-111" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0014" x="805" y="1094" width="195" height="180" frameX="-93" frameY="-108" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0015" x="805" y="1094" width="195" height="180" frameX="-93" frameY="-108" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho parado0016" x="1263" y="960" width="198" height="181" frameX="-90" frameY="-107" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0000" x="895" y="712" width="216" height="192" frameX="-30" frameY="-96" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0001" x="671" y="533" width="222" height="189" frameX="-30" frameY="-99" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0002" x="665" y="724" width="216" height="174" frameX="-36" frameY="-114" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0003" x="223" y="767" width="213" height="177" frameX="-36" frameY="-111" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0004" x="223" y="767" width="213" height="177" frameX="-36" frameY="-111" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0005" x="1592" y="760" width="215" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0006" x="1592" y="760" width="215" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0007" x="1144" y="441" width="223" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0008" x="1144" y="441" width="223" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta esquerda0009" x="1144" y="441" width="223" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura esquerda0000" x="1654" y="575" width="221" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura esquerda0001" x="1654" y="575" width="221" height="183" frameX="-36" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura esquerda0002" x="1369" y="605" width="221" height="180" frameX="-36" frameY="-108" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura esquerda0003" x="1369" y="605" width="221" height="180" frameX="-36" frameY="-108" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura esquerda0004" x="1809" y="760" width="214" height="186" frameX="-36" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura esquerda0005" x="1809" y="760" width="214" height="186" frameX="-36" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta esquerda0000" x="197" y="1136" width="184" height="177" frameX="-83" frameY="-111" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta esquerda0001" x="2" y="1125" width="193" height="188" frameX="-92" frameY="-100" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0000" x="1717" y="196" width="234" height="147" frameX="-72" frameY="-141" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0001" x="686" y="378" width="228" height="153" frameX="-75" frameY="-135" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0002" x="1325" y="787" width="210" height="171" frameX="-84" frameY="-117" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0003" x="2" y="771" width="213" height="169" frameX="-81" frameY="-119" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0004" x="2" y="771" width="213" height="169" frameX="-81" frameY="-119" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0005" x="444" y="656" width="219" height="156" frameX="-78" frameY="-132" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0006" x="444" y="656" width="219" height="156" frameX="-78" frameY="-132" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0007" x="223" y="608" width="219" height="157" frameX="-78" frameY="-131" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0008" x="223" y="608" width="219" height="157" frameX="-78" frameY="-131" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta baixo0009" x="223" y="608" width="219" height="157" frameX="-78" frameY="-131" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura baixo0000" x="1119" y="626" width="219" height="157" frameX="-78" frameY="-131" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura baixo0001" x="1119" y="626" width="219" height="157" frameX="-78" frameY="-131" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura baixo0002" x="895" y="558" width="222" height="152" frameX="-75" frameY="-136" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura baixo0003" x="895" y="558" width="222" height="152" frameX="-75" frameY="-136" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura baixo0004" x="2" y="608" width="219" height="161" frameX="-78" frameY="-127" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura baixo0005" x="2" y="608" width="219" height="161" frameX="-78" frameY="-127" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta baixo0000" x="1537" y="945" width="204" height="162" frameX="-84" frameY="-126" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta baixo0001" x="1743" y="948" width="198" height="186" frameX="-90" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0000" x="2" y="2" width="207" height="267" frameX="-81" frameY="-21" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0001" x="994" y="2" width="210" height="255" frameX="-81" frameY="-33" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0002" x="444" y="438" width="225" height="216" frameX="-81" frameY="-72" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0003" x="1427" y="384" width="225" height="219" frameX="-81" frameY="-69" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0004" x="1427" y="384" width="225" height="219" frameX="-81" frameY="-69" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0005" x="465" y="205" width="219" height="231" frameX="-81" frameY="-57" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0006" x="465" y="205" width="219" height="231" frameX="-81" frameY="-57" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0007" x="1717" y="345" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0008" x="1717" y="345" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta cima0009" x="1717" y="345" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura cima0000" x="1206" y="208" width="219" height="231" frameX="-81" frameY="-57" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura cima0001" x="1206" y="208" width="219" height="231" frameX="-81" frameY="-57" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura cima0002" x="2" y="378" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura cima0003" x="2" y="378" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura cima0004" x="223" y="378" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura cima0005" x="223" y="378" width="219" height="228" frameX="-81" frameY="-60" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta cima0000" x="438" y="814" width="208" height="189" frameX="-95" frameY="-99" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta cima0001" x="208" y="946" width="201" height="188" frameX="-90" frameY="-100" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0000" x="1206" y="2" width="255" height="204" frameX="-117" frameY="-84" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0001" x="474" y="2" width="258" height="201" frameX="-114" frameY="-87" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0002" x="211" y="2" width="261" height="186" frameX="-108" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0003" x="734" y="2" width="258" height="183" frameX="-108" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0004" x="734" y="2" width="258" height="183" frameX="-108" frameY="-105" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0005" x="1463" y="2" width="252" height="192" frameX="-111" frameY="-96" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0006" x="1463" y="2" width="252" height="192" frameX="-111" frameY="-96" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0007" x="734" y="187" width="252" height="189" frameX="-111" frameY="-99" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0008" x="734" y="187" width="252" height="189" frameX="-111" frameY="-99" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho canta direita0009" x="734" y="187" width="252" height="189" frameX="-111" frameY="-99" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura direita0000" x="1717" y="2" width="252" height="192" frameX="-111" frameY="-96" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura direita0001" x="1717" y="2" width="252" height="192" frameX="-111" frameY="-96" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura direita0002" x="211" y="190" width="252" height="186" frameX="-111" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura direita0003" x="211" y="190" width="252" height="186" frameX="-111" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura direita0004" x="1463" y="196" width="252" height="186" frameX="-111" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho segura direita0005" x="1463" y="196" width="252" height="186" frameX="-111" frameY="-102" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta direita0000" x="916" y="378" width="226" height="178" frameX="-95" frameY="-110" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Sonho volta direita0001" x="857" y="906" width="204" height="186" frameX="-90" frameY="-102" frameWidth="372" frameHeight="294"/>
+</TextureAtlas>

@@ -7,6 +7,7 @@ sys.path.insert(0,os.path.join(AQ,'../../arte/fonte'));sys.path.insert(0,AQ);[sy
 import numpy as np;from PIL import Image,ImageDraw,ImageFont;import xml.etree.ElementTree as ET
 import chart,partitura as pt
 SE=bool(os.environ.get('SEM_EFEITOS'));ver=sys.argv[1] if len(sys.argv)>1 else '0.1.0'
+CONTATO=(' Quer que eu remova alguma coisa? E so pedir em '+os.environ['CONTATO']+' que eu removo.') if os.environ.get('CONTATO') else ''   # e-mail do autor: vem de fora, nao fica no codigo
 J=lambda p:json.load(open(p))
 def G(p,o,**k):
     p=os.path.join(D,p);os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -20,7 +21,7 @@ copia(f'{AR}/images/icons','images/icons')
 for s in('songs','notekinds','characters')+(()if SE else('modules',)):copia(f'{AQ}/scripts/{s}',f'scripts/{s}')
 if not SE and os.listdir(f'{AQ}/shaders'):copia(f'{AQ}/shaders','shaders')
 # ---- personagens
-for c in('lm','chaz','rilley','urso','dom-miolo'):
+for c in('lm','chaz','rilley','urso','dom-miolo','seu-sonho','dona-broa'):
     d=J(f'{AR}/data/characters/{c}.json')
     if c=='lm':                                                            # cena de morte provisoria, so com o que ja existe
         d['animations']+=[dict(name='firstDeath',prefix='LM erra baixo',offsets=[0,0],frameRate=10,looped=False),dict(name='deathLoop',prefix='LM segura baixo',offsets=[0,0],frameRate=8,looped=True),dict(name='deathConfirm',prefix='LM abre recarga',offsets=[0,0],frameRate=24,looped=False)]
@@ -83,8 +84,8 @@ G('data/levels/dom-miolo.json',dict(version='1.0.0',name='DOM MIOLO',titleAsset=
 ic=Image.open(f'{AR}/images/icons/icon-dom-miolo.png').convert('RGBA');q=ET.parse(f'{AR}/images/icons/icon-dom-miolo.xml').getroot()[0];g=lambda k:int(q.get(k));mi=ic.crop((g('x'),g('y'),g('x')+g('width'),g('y')+g('height')))
 bg=Image.new('RGBA',(256,256),(122,31,43,255));bg.alpha_composite(mi,((256-mi.width)//2,(256-mi.height)//2));G('_polymod_icon.png',bg)
 fr=Image.new('RGBA',(64,48));p=mi.resize((mi.width//4,mi.height//4),0);fr.paste(p,((64-p.width)//2,(48-p.height)//2));G('images/freeplay/icons/dom-miolopixel.png',fr)
-G('_polymod_meta.json',dict(title='Dom Miolo',description='Mod de fa, tema Pibby. LM contra Dom Miolo na musica Reasoning. A voz do LM NAO e nossa: e do critter, de Critterpedia (Bumfuzzle 2026). Creditos completos no CREDITS.md.',contributors=[dict(name='LM',role='Criador, personagens'),dict(name='Critterpedia',role='Voz do LM (critter, Bumfuzzle 2026)'),dict(name='bubbl',role='Voz do LM (critter, Bumfuzzle 2026)'),dict(name='Agua Tonica',role='Port do Bumfuzzle 2026 para V-Slice',url='https://www.youtube.com/@aguatonica')],api_version='0.8.0',mod_version=ver,license='Uso privado; ver CREDITS.md'))
-cr=open([q for q in(f'{AQ}/CREDITS.md',f'{AQ}/../../CREDITS.md','/home/user/fnf-dom-miolo/CREDITS.md') if os.path.exists(q)][0]).read();G('CREDITS.md',cr)
+G('_polymod_meta.json',dict(title='Dom Miolo',description='Mod de fa feito por LM, tema Pibby. LM contra Dom Miolo na musica Reasoning. A voz do LM NAO e nossa: e do critter, de Critterpedia (Bumfuzzle 2026). Creditos completos no CREDITS.md.'+CONTATO,contributors=[dict(name='LM',role='Criador, personagens'),dict(name='Critterpedia',role='Voz do LM (critter, Bumfuzzle 2026)'),dict(name='bubbl',role='Voz do LM (critter, Bumfuzzle 2026)'),dict(name='Agua Tonica',role='Port do Bumfuzzle 2026 para V-Slice',url='https://www.youtube.com/@aguatonica')],api_version='0.8.0',mod_version=ver,license='Uso privado; ver CREDITS.md'))
+cr=open([q for q in(f'{AQ}/CREDITS.md',f'{AQ}/../../CREDITS.md','/home/user/fnf-dom-miolo/CREDITS.md') if os.path.exists(q)][0]).read();G('CREDITS.md',cr+('\n## Contato\n'+CONTATO.strip()+'\n' if CONTATO else ''))
 z=os.path.join(os.path.dirname(os.path.abspath(D)),f'dom-miolo-v{ver}.zip')
 if os.path.exists(z):os.remove(z)
 with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as f:

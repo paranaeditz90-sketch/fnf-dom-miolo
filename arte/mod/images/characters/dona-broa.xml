@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="dona-broa.png">
+	<SubTexture name="Broa parado0000" x="1598" y="2" width="123" height="280" frameX="-120" frameY="-8" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0001" x="1598" y="2" width="123" height="280" frameX="-120" frameY="-8" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0002" x="521" y="292" width="132" height="268" frameX="-114" frameY="-20" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0003" x="521" y="292" width="132" height="268" frameX="-114" frameY="-20" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0004" x="1723" y="2" width="122" height="280" frameX="-124" frameY="-8" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0005" x="1723" y="2" width="122" height="280" frameX="-124" frameY="-8" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0006" x="1847" y="2" width="118" height="278" frameX="-125" frameY="-10" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0007" x="1847" y="2" width="118" height="278" frameX="-125" frameY="-10" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0008" x="2" y="292" width="119" height="272" frameX="-124" frameY="-16" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0009" x="2" y="292" width="119" height="272" frameX="-124" frameY="-16" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0010" x="789" y="292" width="115" height="266" frameX="-125" frameY="-22" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0011" x="789" y="292" width="115" height="266" frameX="-125" frameY="-22" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0012" x="1376" y="563" width="107" height="261" frameX="-130" frameY="-27" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0013" x="1376" y="563" width="107" height="261" frameX="-130" frameY="-27" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0014" x="1484" y="2" width="112" height="285" frameX="-125" frameY="-3" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0015" x="1484" y="2" width="112" height="285" frameX="-125" frameY="-3" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa parado0016" x="1199" y="2" width="124" height="288" frameX="-116" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0000" x="187" y="1080" width="210" height="250" frameX="-42" frameY="-38" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0001" x="989" y="823" width="201" height="260" frameX="-48" frameY="-28" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0002" x="1732" y="825" width="183" height="260" frameX="-69" frameY="-28" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0003" x="2" y="827" width="183" height="252" frameX="-69" frameY="-36" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0004" x="2" y="827" width="183" height="252" frameX="-69" frameY="-36" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0005" x="1338" y="826" width="192" height="257" frameX="-60" frameY="-31" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0006" x="1338" y="826" width="192" height="257" frameX="-60" frameY="-31" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0007" x="426" y="826" width="186" height="259" frameX="-66" frameY="-29" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0008" x="426" y="826" width="186" height="259" frameX="-66" frameY="-29" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta esquerda0009" x="426" y="826" width="186" height="259" frameX="-66" frameY="-29" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura esquerda0000" x="730" y="825" width="186" height="260" frameX="-66" frameY="-28" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura esquerda0001" x="730" y="825" width="186" height="260" frameX="-66" frameY="-28" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura esquerda0002" x="1532" y="1081" width="186" height="250" frameX="-66" frameY="-38" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura esquerda0003" x="1532" y="1081" width="186" height="250" frameX="-66" frameY="-38" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura esquerda0004" x="1847" y="282" width="186" height="276" frameX="-66" frameY="-12" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura esquerda0005" x="1847" y="282" width="186" height="276" frameX="-66" frameY="-12" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta esquerda0000" x="1532" y="826" width="132" height="253" frameX="-111" frameY="-35" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta esquerda0001" x="316" y="563" width="108" height="262" frameX="-126" frameY="-26" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0000" x="1070" y="1087" width="158" height="225" frameX="-130" frameY="-63" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0001" x="700" y="1087" width="155" height="230" frameX="-130" frameY="-58" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0002" x="1192" y="826" width="144" height="259" frameX="-129" frameY="-29" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0003" x="2" y="1081" width="144" height="249" frameX="-129" frameY="-39" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0004" x="2" y="1081" width="144" height="249" frameX="-129" frameY="-39" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0005" x="549" y="1087" width="149" height="234" frameX="-130" frameY="-54" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0006" x="549" y="1087" width="149" height="234" frameX="-130" frameY="-54" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0007" x="187" y="827" width="150" height="251" frameX="-129" frameY="-37" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0008" x="187" y="827" width="150" height="251" frameX="-129" frameY="-37" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta baixo0009" x="187" y="827" width="150" height="251" frameX="-129" frameY="-37" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura baixo0000" x="399" y="1087" width="148" height="236" frameX="-131" frameY="-52" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura baixo0001" x="399" y="1087" width="148" height="236" frameX="-131" frameY="-52" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura baixo0002" x="1338" y="1085" width="154" height="242" frameX="-125" frameY="-46" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura baixo0003" x="1338" y="1085" width="154" height="242" frameX="-125" frameY="-46" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura baixo0004" x="918" y="1085" width="150" height="248" frameX="-129" frameY="-40" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura baixo0005" x="918" y="1085" width="150" height="248" frameX="-129" frameY="-40" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta baixo0000" x="1248" y="563" width="126" height="261" frameX="-129" frameY="-27" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta baixo0001" x="1598" y="284" width="115" height="276" frameX="-128" frameY="-12" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0000" x="1058" y="2" width="139" height="288" frameX="-101" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0001" x="764" y="2" width="146" height="288" frameX="-100" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0002" x="1325" y="2" width="157" height="285" frameX="-101" frameY="-3" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0003" x="2" y="2" width="157" height="288" frameX="-104" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0004" x="2" y="2" width="157" height="288" frameX="-104" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0005" x="466" y="2" width="147" height="288" frameX="-108" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0006" x="466" y="2" width="147" height="288" frameX="-108" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0007" x="615" y="2" width="147" height="288" frameX="-111" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0008" x="615" y="2" width="147" height="288" frameX="-111" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta cima0009" x="615" y="2" width="147" height="288" frameX="-111" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura cima0000" x="161" y="2" width="151" height="288" frameX="-107" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura cima0001" x="161" y="2" width="151" height="288" frameX="-107" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura cima0002" x="912" y="2" width="144" height="288" frameX="-114" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura cima0003" x="912" y="2" width="144" height="288" frameX="-114" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura cima0004" x="314" y="2" width="150" height="288" frameX="-108" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura cima0005" x="314" y="2" width="150" height="288" frameX="-108" frameY="0" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta cima0000" x="655" y="292" width="132" height="267" frameX="-123" frameY="-21" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta cima0001" x="1832" y="560" width="109" height="263" frameX="-128" frameY="-25" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0000" x="1325" y="289" width="207" height="272" frameX="-126" frameY="-16" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0001" x="521" y="562" width="207" height="262" frameX="-126" frameY="-26" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0002" x="123" y="292" width="198" height="269" frameX="-126" frameY="-19" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0003" x="1534" y="562" width="196" height="262" frameX="-128" frameY="-26" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0004" x="1534" y="562" width="196" height="262" frameX="-128" frameY="-26" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0005" x="1046" y="558" width="200" height="263" frameX="-127" frameY="-25" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0006" x="1046" y="558" width="200" height="263" frameX="-127" frameY="-25" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0007" x="323" y="292" width="196" height="269" frameX="-128" frameY="-19" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0008" x="323" y="292" width="196" height="269" frameX="-128" frameY="-19" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa canta direita0009" x="323" y="292" width="196" height="269" frameX="-128" frameY="-19" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura direita0000" x="789" y="560" width="198" height="263" frameX="-126" frameY="-25" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura direita0001" x="789" y="560" width="198" height="263" frameX="-126" frameY="-25" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura direita0002" x="1046" y="292" width="191" height="264" frameX="-133" frameY="-24" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura direita0003" x="1046" y="292" width="191" height="264" frameX="-133" frameY="-24" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura direita0004" x="123" y="563" width="191" height="262" frameX="-133" frameY="-26" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa segura direita0005" x="123" y="563" width="191" height="262" frameX="-133" frameY="-26" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta direita0000" x="906" y="292" width="138" height="265" frameX="-129" frameY="-23" frameWidth="372" frameHeight="294"/>
+	<SubTexture name="Broa volta direita0001" x="1715" y="284" width="115" height="276" frameX="-128" frameY="-12" frameWidth="372" frameHeight="294"/>
+</TextureAtlas>

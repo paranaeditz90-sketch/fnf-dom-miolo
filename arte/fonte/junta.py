@@ -23,6 +23,8 @@ def js(id_,nome,ch,A,esc,flip):                                              # f
 R=[];quem=sys.argv[2].split(',')
 for id_,p,ch,nm,fl in(('lm','CLM','LM','LM',True),('chaz','CCH','Chaz','Chaz',True),('rilley','CRI','Rilley','Rilley',True),('urso','CUR','Urso','Urso',False)):
     if id_ in quem:J,A=carrega('px/'+p);R.append(grava(ch,id_,A));js(id_,nm,ch,A,8,fl)
+for id_,p,ch,nm in(('seu-sonho','sonho','Sonho','Seu Sonho'),('dona-broa','broa','Broa','Dona Broa')):      # o casal infectado (casal.js + casal_gosma.py)
+    if 'casal' in quem:J,A=carrega('cs/'+p,'cs/'+p+'_g');R.append(grava(ch,id_,A));js(id_,nm,ch,A,round(8/3,5),False);d=json.load(open(DT+id_+'.json'));d['healthIcon']['id']='dom-miolo';json.dump(d,open(DT+id_+'.json','w'),indent=2,ensure_ascii=False)
 if 'miolo' in quem:J,A=carrega('px/campos','px/q/base');R.append(grava('Miolo','dom-miolo',A));js('dom-miolo','Dom Miolo','Miolo',A,round(8/3,5),False)
 if 'vozes' in quem:
     for d in('miolo','chaz','rilley','lm','urso'):J,A=carrega('px/campos','px/q/'+d);R.append(grava('Miolo','dom-miolo-voz-'+d,A))

@@ -37,11 +37,11 @@ def tinta(sh,colagem,seed,modo=None,dens=1.,desl=(0,0),esp=0,ris=1.):  # cor da 
     D[J]=fundo[J]
     for a,b,l,k in zip(X,Y,r.integers(3,11,n2)*U,r.random(n2)): D[b:b+U,a:a+l]=(226,228,232) if k<.4 else (120,118,128)
     return D,J
-def infecta(C,I,F,Vz,Gr,colagem,q=0,n=24,seed=1,forca=1.,S=None,chao=None,dens=1.,seco=False,cabeca=None,ris=1.,seg=1):
+def infecta(C,I,F,Vz,Gr,colagem,q=0,n=24,seed=1,forca=1.,S=None,chao=None,dens=1.,seco=False,cabeca=None,ris=1.,seg=1,alcance=15):
     """C rgba limpo; I,F,Vz,S alfa 0..1. q = desenho atual, n = desenhos do ciclo (emenda sem estalo)."""
     H,W=C.shape[:2];A=C[...,3]/255.;fi=2*np.pi*q/n
     Mu=_med(A);Iu=_med(I);h,w=Mu.shape;any_=Mu>.02;corpo=Mu>.5
-    Iw=np.maximum(Iu,1.25*nd.gaussian_filter(Iu,15));lim=.50;solido=(Iu>lim)&any_
+    Iw=np.maximum(Iu,1.25*nd.gaussian_filter(Iu,alcance));lim=.50;solido=(Iu>lim)&any_
     Su=None
     if S is not None: Su=_med(S)>.35
     # ---- buracos de tijolo: pequenos longe da gosma, grandes e emendados perto

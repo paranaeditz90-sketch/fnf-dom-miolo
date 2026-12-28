@@ -1,0 +1,533 @@
+import flixel.FlxG;
+import flixel.addons.display.FlxRuntimeShader;
+import funkin.Assets;
+import funkin.Conductor;
+import funkin.Paths;
+import funkin.Preferences;
+import funkin.graphics.FunkinSprite;
+import funkin.graphics.shaders.RuntimePostEffectShader;
+import funkin.modding.module.Module;
+import funkin.play.PlayState;
+import openfl.filters.ShaderFilter;
+
+/**
+ * Efeitos de tela de Reasoning: luz que vem de tras dele, datamosh nas viradas, brasas, camera torta e a gosma que toma a padaria no final.
+ * Tudo sai do passo da musica (s), entao pausar, morrer, recomecar ou pular nao baguncam nada. So age nesta musica.
+ */
+class MioloEfeitosModule extends Module
+{
+  var PASSO:Float = 88.23529411764706;
+
+  var dono:Dynamic = null;
+  var ativo:Bool = false;
+  var s:Float = 0;
+  var t:Float = 0;
+  var amp:Float = 1; // 0.2 com as luzes piscando desligadas
+
+  // tela
+  var tela:Dynamic = null;
+  var filtroTela:Array<Dynamic> = [];
+  var ligouTela:Bool = false;
+  var hud:Dynamic = null;
+  var filtroHud:Array<Dynamic> = [];
+  var ligouHud:Bool = false;
+  var aquece:Int = 0;
+
+  // pecas
+  var luzParede:Dynamic = null;
+  var luzChao:Dynamic = null;
+  var brasas:Array<Dynamic> = [];
+  var toma:Array<Dynamic> = []; // colunas da gosma que toma a padaria: {q, piso, alto, atraso, mole}
+  var feixe:Dynamic = null; // o facho da janela, que apaga quando a gosma tapa a janela
+  var tique:Int = -1;
+  var branqueou:Bool = false;
+
+  // luz que acompanha a voz do Miolo
+  var alvo:Float = 0;
+  var canto:Float = 0;
+  var bateu:Float = -9999;
+
+  /**
+   * Compasso, depois: luz, veu, contraste, vinheta, aberracao, grao, barras, inclinacao (graus), brasas.
+   * Entre uma linha e outra vai em reta. Linha so de zeros = tudo desligado.
+   */
+  var CURVA:Array<Array<Float>> = [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [8, 0.16, 0, 0, 0, 0, 0, 0, 0, 0],
+    [15.99, 0.22, 0, 0, 0, 0, 0, 0, 0, 0],
+    [16, 0.30, 0.04, 0.06, 0.35, 0, 0.014, 0, 0, 0],
+    [24, 0.36, 0.06, 0.08, 0.45, 0.6, 0.021, 0, 0.25, 0],
+    [27.99, 0.55, 0.12, 0.17, 0.90, 1.6, 0.035, 0.07, 0.8, 4],
+    [28, 0.72, 0.18, 0.19, 0.60, 1.8, 0.035, 0, 0.9, 14],
+    [43.99, 0.82, 0.22, 0.22, 0.70, 2.4, 0.042, 0, 1.1, 16],
+    [44, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [79.7, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [80, 0.78, 0.18, 0.19, 0.60, 2.2, 0.035, 0, 1.0, 16],
+    [95.99, 0.92, 0.26, 0.23, 0.80, 3.2, 0.049, 0.05, 1.4, 22],
+    [96, 1, 0.30, 0.23, 0.75, 3.6, 0.056, 0.05, 1.6, 26],
+    [104, 1, 0.30, 0.23, 0.75, 3.6, 0.056, 0.05, 1.6, 26],
+    [107.5, 0.55, 0.15, 0.22, 1.1, 1.2, 0.042, 0.09, 0.3, 6],
+    [109, 0, 0, 0.22, 1.4, 0, 0.028, 0.12, 0, 0]
+  ];
+
+  /**
+   * Golpes: compasso em que cai, passos de datamosh antes, forca, pega na interface?, queimado de branco depois, apagao antes, canal (0 azul/amarelo, 1 verde/magenta).
+   */
+  var GOLPES:Array<Array<Float>> = [
+    [16, 1.5, 0.45, 0, 0, 0, 0],
+    [24, 2, 0.55, 0, 0.15, 0, 1],
+    [28, 4.5, 1, 1, 0.9, 1, 0],
+    [32, 2, 0.6, 0, 0.3, 0, 1],
+    [36, 4, 0.95, 1, 0.8, 0, 1],
+    [40, 2, 0.65, 0, 0.3, 0, 0],
+    [44, 4, 1, 1, 0, 0, 0],
+    [80, 4, 1, 0, 0.9, 0, 1],
+    [82, 1.5, 0.5, 0, 0.2, 0, 0],
+    [84, 2, 0.65, 0, 0.3, 0, 1],
+    [86, 1.5, 0.5, 0, 0.2, 0, 0],
+    [88, 3, 0.9, 1, 0.5, 0, 0],
+    [90, 1.5, 0.55, 0, 0.2, 0, 1],
+    [92, 2.5, 0.75, 0, 0.35, 0, 0],
+    [94, 1.5, 0.6, 0, 0.2, 0, 1],
+    [96, 4.5, 1, 1, 1, 1, 0],
+    [98, 1.5, 0.6, 0, 0.3, 0, 1],
+    [100, 3, 0.9, 1, 0.5, 0, 1],
+    [102, 1.5, 0.6, 0, 0.3, 0, 0],
+    [104, 3, 0.9, 1, 0.6, 0, 1]
+  ];
+
+  /** Quanto da padaria a gosma ja tomou: compasso, parte. Entre uma linha e outra avanca em trancos, um por batida. */
+  var TOMA:Array<Array<Float>> = [[80, 0.30], [81, 0.50], [82, 0.60], [84, 0.70], [88, 0.82], [92, 0.92], [96, 1]];
+
+  // valores do quadro
+  var v:Array<Float> = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  var mosh:Float = 0;
+  var moshHud:Float = 0;
+  var canal:Float = 0;
+  var queima:Float = 0;
+  var apaga:Float = 0;
+
+  public function new()
+  {
+    super('miolo-efeitos');
+  }
+
+  // ---------------------------------------------------------------- entra e sai
+
+  function serve(ps:Dynamic):Bool
+  {
+    return ps != null && !ps.isMinimalMode && ps.currentSong != null && ps.currentSong.id == 'reasoning' && ps.currentStage != null;
+  }
+
+  override function onCountdownStart(event):Void
+  {
+    super.onCountdownStart(event);
+    var ps = PlayState.instance;
+    if (!serve(ps)) return;
+    if (dono != ps)
+    {
+      dono = ps;
+      monta(ps);
+    }
+    amp = Preferences.flashingLights ? 1 : 0.2;
+    alvo = 0;
+    canto = 0;
+    bateu = -9999;
+    tique = -1;
+    aquece = 4;
+    ativo = true;
+  }
+
+  function monta(ps:Dynamic):Void
+  {
+    var st = ps.currentStage;
+    luzParede = luz(st, 'parede', -241, -100, 0.9, 15);
+    luzChao = luz(st, 'chao', -200, 804, 1, 21);
+    brasas = [];
+    for (i in 0...26)
+    {
+      var b = new FunkinSprite(0, 0);
+      b.frames = Paths.getSparrowAtlas('efeitos/luz', 'shared');
+      b.animation.addByPrefix('brasa', 'brasa', 24, false);
+      b.animation.play('brasa');
+      b.animation.pause();
+      b.animation.frameIndex = b.animation.getByName('brasa').frames[i % 8];
+      b.antialiasing = false;
+      b.active = false;
+      b.scale.set(2, 2);
+      b.updateHitbox();
+      b.zIndex = 103;
+      b.visible = false;
+      st.add(b);
+      brasas.push(b);
+    }
+    toma = [];
+    for (nome in ['c', 'p'])
+    {
+      var i = 0;
+      while (true)
+      {
+        var c = coluna(st, nome + (i < 10 ? '0' : '') + i + '-', nome == 'p', i);
+        if (c == null) break;
+        toma.push(c);
+        i = i + 1;
+      }
+    }
+    feixe = st.getNamedProp('feixe');
+    st.refresh();
+
+    tela = new RuntimePostEffectShader(Assets.getText(Paths.frag('miolo-tela')));
+    hud = new RuntimePostEffectShader(Assets.getText(Paths.frag('miolo-hud')));
+    filtroTela = [new ShaderFilter(tela)];
+    filtroHud = [new ShaderFilter(hud)];
+    ligouTela = false;
+    ligouHud = false;
+  }
+
+  function luz(st:Dynamic, nome:String, x:Float, y:Float, rola:Float, z:Int):Dynamic
+  {
+    var q = new FunkinSprite(x, y);
+    q.frames = Paths.getSparrowAtlas('efeitos/luz', 'shared');
+    q.animation.addByPrefix(nome, nome, 24, false);
+    q.animation.play(nome);
+    q.animation.pause();
+    q.antialiasing = false;
+    q.active = false;
+    q.scale.set(8, 8);
+    q.updateHitbox();
+    q.scrollFactor.set(rola, 1);
+    q.blend = 0; // somar
+    q.zIndex = z;
+    q.visible = false;
+    st.add(q);
+    return q;
+  }
+
+  // uma coluna da gosma; todas usam a mesma folha e o mesmo ponto, cada uma so desenha a sua faixa. null = acabou
+  function coluna(st:Dynamic, nome:String, piso:Bool, i:Int):Dynamic
+  {
+    var q = new FunkinSprite(0, 0);
+    q.frames = Paths.getSparrowAtlas('efeitos/toma', 'shared');
+    var f = q.frames.getByName(nome + '0000');
+    if (f == null) return null;
+    q.animation.addByPrefix('toma', nome, 12, true);
+    q.animation.play('toma');
+    q.animation.pause();
+    q.antialiasing = false;
+    q.active = false;
+    q.scale.set(4, 4);
+    q.updateHitbox();
+    q.setPosition(-256, piso ? 928 : 0);
+    q.zIndex = piso ? 60 : 45; // atras de todos os personagens
+    q.visible = false;
+    st.add(q);
+    var x = (f.offset.x + f.frame.width / 2) * 4 - 256;
+    var longe = Math.min(1, Math.abs(x - 520) / 1700); // comeca no Miolo e vai para os lados
+    return {
+      q: q,
+      piso: piso,
+      alto: (piso ? 256 - f.offset.y * 4 : (f.offset.y + f.frame.height) * 4) + 24,
+      atraso: 0.62 * longe + 0.38 * sorte(i * 5 + (piso ? 71 : 3)),
+      mole: 0.4 + 0.6 * sorte(i * 11 + 5)
+    };
+  }
+
+  // devolve a tela limpa
+  function desliga():Void
+  {
+    ativo = false;
+    var ps = PlayState.instance;
+    if (dono == null || ps != dono) return;
+    liga(ps, false, false);
+    if (ps.camHUD != null) ps.camHUD.angle = 0;
+    for (b in brasas) b.visible = false;
+    if (luzParede != null) luzParede.visible = false;
+    if (luzChao != null) luzChao.visible = false;
+    for (c in toma) c.q.visible = false;
+    if (feixe != null) feixe.alpha = 1;
+    if (branqueou) setas(ps, 0);
+  }
+
+  function esquece():Void
+  {
+    ativo = false;
+    dono = null;
+    tela = null;
+    hud = null;
+    filtroTela = [];
+    filtroHud = [];
+    luzParede = null;
+    luzChao = null;
+    brasas = [];
+    toma = [];
+    feixe = null;
+  }
+
+  function liga(ps:Dynamic, a:Bool, b:Bool):Void
+  {
+    if (a != ligouTela)
+    {
+      ligouTela = a;
+      ps.camGame.filters = a ? filtroTela : [];
+    }
+    if (b != ligouHud)
+    {
+      ligouHud = b;
+      ps.camHUD.filters = b ? filtroHud : [];
+    }
+  }
+
+  override function onGameOver(event):Void
+  {
+    super.onGameOver(event);
+    if (ativo) desliga();
+  }
+
+  override function onSongRetry(event):Void
+  {
+    super.onSongRetry(event);
+    if (dono != null) desliga();
+  }
+
+  override function onSongEnd(event):Void
+  {
+    super.onSongEnd(event);
+    if (ativo) desliga();
+  }
+
+  override function onDestroy(event):Void
+  {
+    super.onDestroy(event);
+    esquece();
+  }
+
+  // ---------------------------------------------------------------- contas do quadro
+
+  function curva():Void
+  {
+    var c = s / 16;
+    var i = CURVA.length - 1;
+    while (i > 0 && CURVA[i][0] > c) i = i - 1;
+    var a = CURVA[i];
+    if (i == CURVA.length - 1 || c < 0)
+    {
+      for (k in 0...9) v[k] = c < 0 ? 0 : a[k + 1];
+      return;
+    }
+    var b = CURVA[i + 1];
+    var f = (c - a[0]) / (b[0] - a[0]);
+    for (k in 0...9) v[k] = a[k + 1] + (b[k + 1] - a[k + 1]) * f;
+  }
+
+  function golpe():Void
+  {
+    mosh = 0;
+    moshHud = 0;
+    queima = 0;
+    apaga = 0;
+    for (g in GOLPES)
+    {
+      var d = s - g[0] * 16; // passos desde a batida; antes dela e negativo
+      if (d < -9) break;
+      if (d > 8) continue;
+      canal = g[6];
+      if (d < 0 && d >= -g[1])
+      {
+        var k = 1 + d / g[1];
+        mosh = g[2] * (0.55 + 0.45 * k);
+        if (g[3] > 0) moshHud = mosh * 0.8;
+      }
+      else if (d >= 0 && d < 1.2) mosh = g[2] * 0.4 * (1 - d / 1.2);
+      if (g[5] > 0 && d < -g[1] && d >= -8) apaga = 1;
+      if (d >= 0 && g[4] > 0) queima = g[4] * Math.max(0, 1 - d / 7) * amp;
+      return;
+    }
+  }
+
+  function fr(x:Float):Float
+  {
+    return x - Math.floor(x);
+  }
+
+  function sorte(x:Float):Float
+  {
+    return fr(Math.sin(x * 12.9898) * 43758.5453);
+  }
+
+  // ---------------------------------------------------------------- quadro a quadro
+
+  override function onUpdate(event):Void
+  {
+    super.onUpdate(event);
+    if (!ativo) return;
+    var ps = PlayState.instance;
+    if (ps == null || ps != dono || ps.currentStage == null)
+    {
+      esquece();
+      return;
+    }
+    t = Conductor.instance.songPosition;
+    s = t / PASSO;
+    curva();
+    golpe();
+
+    // a luz sobe com a voz do Miolo e desce devagar; nunca pisca mais de 3 vezes por segundo
+    alvo = alvo * Math.exp(-2.6 * event.elapsed);
+    canto = canto + (alvo - canto) * Math.min(1, event.elapsed * 16);
+    var forca = v[0] * (1 - 0.42 * amp + 0.42 * amp * canto) + queima * 0.5;
+    if (apaga > 0) forca = forca * 0.55;
+
+    // camera: vai e vem de dois compassos e um tranco por batida
+    var tempo = fr(s / 4);
+    var lado = Math.floor(s / 4) % 2 == 0 ? 1 : -1;
+    var graus = v[7] * (Math.sin(s * Math.PI / 16) + 0.4 * lado * (1 - tempo) * (1 - tempo) * (1 - tempo));
+    var rad = graus * Math.PI / 180;
+
+    var fTela = v[1] + v[2] + v[3] > 0 || mosh > 0;
+    var fHud = moshHud > 0;
+    if (aquece > 0)
+    {
+      // compila os shaders e sobe as folhas enquanto a tela ainda esta preta
+      aquece = aquece - 1;
+      fTela = true;
+      fHud = true;
+    }
+    liga(ps, fTela, fHud);
+
+    var semente = Math.floor(s); // uma imagem quebrada por passo: mais rapido que isso vira pisca-pisca
+    var fMosh = mosh * (amp < 1 ? 0.35 : 1);
+    if (fTela)
+    {
+      var c = ps.camGame;
+      var larg = FlxG.width / FlxG.height;
+      tela.updateViewInfo(FlxG.width, FlxG.height, c);
+      tela.setFloatArray('uLuz', [440, 440, forca, v[1]]);
+      tela.setFloatArray('uBorda', [v[4] + mosh * 2, v[3], v[5], v[6]]);
+      tela.setFloatArray('uMosh', [fMosh, semente % 97, canal, apaga * amp]);
+      tela.setFloatArray('uCam', [-Math.sin(rad), Math.cos(rad), 1 / (Math.cos(rad) + Math.abs(Math.sin(rad)) * larg), Math.floor(t / 83) % 61]);
+      tela.setFloatArray('uCor', [v[2], queima]);
+    }
+    if (fHud)
+    {
+      hud.setFloatArray('uMosh', [moshHud * (amp < 1 ? 0.35 : 1), semente % 97, canal, 0]);
+      hud.setFloatArray('uCam', [-Math.sin(rad * 0.45), Math.cos(rad * 0.45), 1, 0]);
+    }
+    // com o filtro ligado quem inclina a interface e o shader (girar a camera ali recriaria a textura todo quadro)
+    ps.camHUD.angle = fHud ? 0 : graus * 0.45;
+
+    acende(luzParede, 'parede', forca);
+    acende(luzChao, 'chao', forca);
+
+    // receptores estouram de branco na cabeca do compasso, do drop em diante
+    var estouro = 0.0;
+    if (v[8] >= 14)
+    {
+      var k = fr(s / 16) * 16;
+      if (k < 1.6) estouro = (1 - k / 1.6) * 0.75 * amp;
+    }
+    if (estouro > 0 || branqueou) setas(ps, estouro);
+
+    var q = Math.floor(t / 41.667);
+    if (q != tique)
+    {
+      tique = q;
+      sobe();
+      escorre();
+    }
+  }
+
+  // a gosma do final: cada coluna desce do teto (ou sobe do piso) no proprio tempo, em degraus de 4 px, e estica a cada batida forte
+  function escorre():Void
+  {
+    var c = s / 16;
+    var ver = c >= 80;
+    if (!ver)
+    {
+      for (k in toma) k.q.visible = aquece > 0;
+      if (feixe != null) feixe.alpha = 1;
+      return;
+    }
+    var i = TOMA.length - 1;
+    while (i > 0 && TOMA[i][0] > c) i = i - 1;
+    var parte = TOMA[i][1];
+    if (i < TOMA.length - 1)
+    {
+      var a = TOMA[i];
+      var b = TOMA[i + 1];
+      var n = (b[0] - a[0]) * 4; // batidas ate a proxima linha
+      var f = (c - a[0]) / (b[0] - a[0]) * n;
+      var d = f - Math.floor(f);
+      parte = a[1] + (b[1] - a[1]) * (Math.floor(f) + 1 - (1 - d) * (1 - d) * (1 - d)) / n;
+    }
+    var quadro = Math.floor(t / 83.333) % 8;
+    var forte = fr(s / 16) * 16; // a cada compasso a gosma da um puxao
+    var puxa = forte < 7 ? Math.sin(forte / 7 * Math.PI) * (1 - forte / 7) * 34 * amp : 0;
+    for (k in toma)
+    {
+      var p = Math.max(0, Math.min(1, (parte * 1.6 - k.atraso) / 0.6));
+      p = p * p * (3 - 2 * p);
+      var y = -(1 - p) * k.alto + puxa * k.mole;
+      if (k.piso) y = -y;
+      k.q.y = (k.piso ? 928 : 0) + Math.round(y / 4) * 4;
+      k.q.visible = p > 0;
+      k.q.animation.frameIndex = k.q.animation.getByName('toma').frames[quadro];
+    }
+    if (feixe != null) feixe.alpha = Math.round(Math.max(0, 1 - parte * 1.3) * 4) / 4;
+  }
+
+  function acende(q:Dynamic, nome:String, f:Float):Void
+  {
+    var n = Math.round(Math.min(1, f) * 8);
+    q.visible = n > 0 || aquece > 0;
+    if (n < 1) n = 1;
+    q.alpha = aquece > 0 ? 0.004 : 1;
+    q.animation.frameIndex = q.animation.getByName(nome).frames[n - 1];
+  }
+
+  function setas(ps:Dynamic, f:Float):Void
+  {
+    branqueou = f > 0;
+    var b = Math.round(255 * f);
+    for (l in [ps.playerStrumline, ps.opponentStrumline])
+    {
+      for (r in l.strumlineNotes.members) r.setColorTransform(1, 1, 1, r.alpha, b, b, b, 0);
+    }
+  }
+
+  // brasas: cada uma tem o proprio relogio; a posicao sai do tempo da musica, em degraus de 8 px
+  function sobe():Void
+  {
+    var n = Math.round(v[8]);
+    for (i in 0...brasas.length)
+    {
+      var b = brasas[i];
+      if (i >= n)
+      {
+        b.visible = false;
+        continue;
+      }
+      var dura = 1900 + 1700 * sorte(i + 1);
+      var a = t / dura + sorte(i * 3 + 2);
+      var vida = Math.floor(a);
+      var f = a - vida;
+      var r = sorte(vida * 7 + i * 13);
+      var x = -80 + 1000 * r + 150 * f + 34 * Math.sin(f * 9 + i);
+      var y = 1010 - (380 + 420 * sorte(vida + i * 5)) * f;
+      b.setPosition(Math.round(x / 8) * 8, Math.round(y / 8) * 8);
+      b.visible = f < 0.86 || Math.floor(f * 60) % 2 == 0;
+    }
+  }
+
+  override function onNoteHit(event):Void
+  {
+    super.onNoteHit(event);
+    if (!ativo || event.eventCanceled) return;
+    if (event.note.noteData.getMustHitNote()) return;
+    if (t - bateu >= 350)
+    {
+      bateu = t;
+      alvo = 1;
+    }
+    else alvo = Math.max(alvo, 0.75);
+  }
+}

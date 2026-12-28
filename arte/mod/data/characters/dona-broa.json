@@ -1,0 +1,162 @@
+{
+  "version": "1.0.2",
+  "name": "Dona Broa",
+  "renderType": "sparrow",
+  "assetPath": "characters/dona-broa",
+  "scale": 2.66667,
+  "healthIcon": {
+    "id": "dom-miolo",
+    "isPixel": true,
+    "scale": 1.0,
+    "flipX": false,
+    "offsets": [
+      0,
+      0
+    ]
+  },
+  "danceEvery": 2,
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "offsets": [
+    0,
+    0
+  ],
+  "flipX": false,
+  "isPixel": true,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Broa parado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Broa canta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Broa segura esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "Broa volta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Broa canta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Broa segura baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "Broa volta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP",
+      "prefix": "Broa canta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Broa segura cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "Broa volta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Broa canta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Broa segura direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "Broa volta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    }
+  ]
+}

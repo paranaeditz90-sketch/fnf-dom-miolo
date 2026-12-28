@@ -2,7 +2,7 @@
 
 Mod de fã, tema Pibby, para o V-Slice (0.8.x), pensado para jogar no celular. Música: **Reasoning**. Semana: DOM MIOLO.
 
-**Baixar e jogar:** [`jogo/dom-miolo-v0.1.1.zip`](jogo/dom-miolo-v0.1.1.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
+**Baixar e jogar:** [`jogo/dom-miolo-v0.2.0.zip`](jogo/dom-miolo-v0.2.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
 
 Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço, morte, tela 16:9 e 20:9). Ainda não testado num celular de verdade.
 
@@ -22,7 +22,7 @@ Abertura do LM: `idle-arma` (parado com a arma), `abertura-recarrega` (compasso 
 
 170 BPM. Só personagem infectado tem glitch na voz.
 
-Falta fazer: efeitos de tela mais fortes, a gosma tomando a padaria na batalha final, mais infectados do lado do Miolo e a cena de morte com gore (por enquanto a morte é simples).
+Na batalha final entram mais dois infectados originais da padaria: Seu Sonho e Dona Broa. Falta fazer: a cena de morte com gore (por enquanto a morte é simples).
 
 A cena das silhuetas tem clarões de tela cheia. Eles estão marcados com `pisca: true` em `arte/mod/data/cenas/silhuetas.json`, para dar para desligar.
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="luz.png">
+	<SubTexture name="parede0000" x="316" y="232" width="143" height="113" frameX="-12" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0001" x="2" y="206" width="159" height="113" frameX="-4" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0002" x="782" y="175" width="173" height="113" frameX="0" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0003" x="599" y="175" width="181" height="113" frameX="0" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0004" x="408" y="117" width="189" height="113" frameX="0" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0005" x="209" y="62" width="197" height="113" frameX="0" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0006" x="679" y="60" width="205" height="113" frameX="0" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="parede0007" x="464" y="2" width="213" height="113" frameX="0" frameY="0" frameWidth="216" frameHeight="113"/>
+	<SubTexture name="chao0000" x="163" y="217" width="151" height="34" frameX="-12" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0001" x="189" y="177" width="173" height="38" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0002" x="2" y="162" width="185" height="42" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0003" x="2" y="114" width="193" height="46" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0004" x="2" y="62" width="205" height="50" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0005" x="679" y="2" width="213" height="56" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0006" x="237" y="2" width="225" height="58" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="chao0007" x="2" y="2" width="233" height="58" frameX="0" frameY="0" frameWidth="238" frameHeight="58"/>
+	<SubTexture name="brasa0000" x="966" y="2" width="8" height="8" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0001" x="932" y="2" width="12" height="4" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0002" x="946" y="2" width="4" height="12" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0003" x="908" y="2" width="8" height="12" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0004" x="918" y="2" width="12" height="8" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0005" x="976" y="2" width="8" height="8" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0006" x="952" y="2" width="12" height="4" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+	<SubTexture name="brasa0007" x="894" y="2" width="12" height="12" frameX="0" frameY="0" frameWidth="12" frameHeight="12"/>
+</TextureAtlas>

@@ -45,8 +45,10 @@ class ReasoningSong extends Song
   var chaz:Dynamic = null;
   var rilley:Dynamic = null;
   var urso:Dynamic = null;
+  var sonho:Dynamic = null; // Seu Sonho e Dona Broa: infectados, so aparecem do lado do Miolo na batalha final
+  var broa:Dynamic = null;
   var extras:Array<Dynamic> = [];
-  var fim:Array<Float> = [0, 0, 0];
+  var fim:Array<Float> = [0, 0, 0, 0, 0];
 
   // barra de vida: reta, borda preta. Lado do LM na cor dele, lado do Miolo manchado de gosma, pingando
   var trilho:Dynamic = null;
@@ -152,7 +154,9 @@ class ReasoningSong extends Song
     chaz = personagem(ps, 'chaz', 1580, 984, 112);
     rilley = personagem(ps, 'rilley', 1580, 984, 112);
     urso = personagem(ps, 'urso', 690, 984, 100);
-    extras = [chaz, rilley, urso];
+    sonho = personagem(ps, 'seu-sonho', 205, 996, 104);
+    broa = personagem(ps, 'dona-broa', 800, 976, 98);
+    extras = [chaz, rilley, urso, sonho, broa];
 
     fundo = new FunkinSprite(-900, -700).makeSolidColor(4200, 2700, 0xFFFFFFFF);
     fundo.zIndex = 95;
@@ -352,6 +356,10 @@ class ReasoningSong extends Song
 
     em(B(80), function() { batalhaFinal(); });
     for (q in [[84, 1], [88, 0], [90, 1], [92, 0], [94, 1], [96, 2], [100, 0], [102, 1], [103, 2], [105, 0]]) foco(q[0], q[1]);
+    em(B(84) - 3, function() { chega(sonho); });
+    em(B(84), function() { pousa(sonho); });
+    em(B(88) - 1, function() { chega(broa); });
+    em(B(88), function() { pousa(broa); });
     em(B(104), function() { ritmo(4, 1.015); });
     deixas.sort(function(a, b) { return a.s < b.s ? -1 : (a.s > b.s ? 1 : a.i - b.i); });
   }
@@ -364,9 +372,9 @@ class ReasoningSong extends Song
   // 0 = Miolo, 1 = lado do LM, 2 = os dois
   function olha(quem:Int, dur:Float):Void
   {
-    if (quem == 0) cam(930, 550, 0.75, dur);
+    if (quem == 0) cam(juntos && s > B(83) ? 830 : 930, juntos && s > B(83) ? 556 : 550, juntos && s > B(83) ? 0.7 : 0.75, dur);
     else if (quem == 1) cam(juntos ? 1360 : 1250, 640, juntos ? 0.77 : 0.8, dur);
-    else cam(juntos ? 1060 : 1040, 590, juntos ? 0.68 : 0.72, dur);
+    else cam(juntos ? 1010 : 1040, juntos ? 574 : 590, juntos ? 0.64 : 0.72, dur);
   }
 
   function comeca(ps:Dynamic):Void
@@ -383,7 +391,7 @@ class ReasoningSong extends Song
     juntos = false;
     clarao0 = -9999;
     tremeu = -9999;
-    fim = [0, 0, 0];
+    fim = [0, 0, 0, 0, 0];
     cenario(true, false);
     fundo.visible = false;
     riscos.visible = false;
@@ -618,6 +626,24 @@ class ReasoningSong extends Song
     olha(0, 0.9);
   }
 
+  // o Seu Sonho cai do teto; a Dona Broa brota no meio do estouro de glitch
+  function chega(c:Dynamic):Void
+  {
+    if (c == null || !juntos) return;
+    c.visible = true;
+    c.canPlayOtherAnims = true;
+    c.playAnimation('singUP', true, false);
+  }
+
+  function pousa(c:Dynamic):Void
+  {
+    if (c == null || !juntos) return;
+    c.visible = true;
+    poe(c, c == sonho ? 205 : 800, c == sonho ? 996 : 976);
+    c.playSingAnimation(c == sonho ? 1 : 2, false, '');
+    c.holdTimer = 0;
+  }
+
   // ---------------------------------------------------------------- quadro a quadro
 
   override function onSongStart(event):Void
@@ -695,8 +721,14 @@ class ReasoningSong extends Song
       }
     }
 
+    if (juntos && sonho != null && sonho.visible && s < B(84))
+    {
+      var k = Math.max(0, Math.min(1, (s - (B(84) - 3)) / 3));
+      poe(sonho, 205, 996 - 1150 * (1 - k * k));
+    }
+
     // quem segura nota comprida continua cantando
-    for (i in 0...3) if (extras[i] != null && t < fim[i]) extras[i].holdTimer = 0;
+    for (i in 0...5) if (extras[i] != null && t < fim[i]) extras[i].holdTimer = 0;
 
     // o Urso salvo canta junto
     while (segurou && proxUrso < URSO_CANTA.length && s >= URSO_CANTA[proxUrso][0])
@@ -768,6 +800,13 @@ class ReasoningSong extends Song
       var dad = PlayState.instance.currentStage.getDad();
       if (k.substr(0, 6) == 'miolo-' && k != 'miolo-s') dad.voz = k.substr(6);
       else dad.voz = silhueta ? 'miolo' : '';
+      if (juntos)
+      {
+        // o casal reveza de dois em dois tempos; no ultimo trecho os tres vao juntos
+        var vez = Math.floor(s / 8) % 2;
+        if (s >= B(96) || vez == 0) canta(3, dir, d.length);
+        if (s >= B(96) || vez == 1) canta(4, dir, d.length);
+      }
     }
   }
 
@@ -787,7 +826,7 @@ class ReasoningSong extends Song
   override function onNoteHoldDrop(event):Void
   {
     super.onNoteHoldDrop(event);
-    fim = [0, 0, 0];
+    fim = [0, 0, 0, 0, 0];
   }
 
   // ---------------------------------------------------------------- saida

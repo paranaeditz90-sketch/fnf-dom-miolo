@@ -1,0 +1,162 @@
+{
+  "version": "1.0.2",
+  "name": "Seu Sonho",
+  "renderType": "sparrow",
+  "assetPath": "characters/seu-sonho",
+  "scale": 2.66667,
+  "healthIcon": {
+    "id": "dom-miolo",
+    "isPixel": true,
+    "scale": 1.0,
+    "flipX": false,
+    "offsets": [
+      0,
+      0
+    ]
+  },
+  "danceEvery": 2,
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "offsets": [
+    0,
+    0
+  ],
+  "flipX": false,
+  "isPixel": true,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Sonho parado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Sonho canta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Sonho segura esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "Sonho volta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Sonho canta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Sonho segura baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "Sonho volta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP",
+      "prefix": "Sonho canta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Sonho segura cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "Sonho volta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Sonho canta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Sonho segura direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "Sonho volta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    }
+  ]
+}
