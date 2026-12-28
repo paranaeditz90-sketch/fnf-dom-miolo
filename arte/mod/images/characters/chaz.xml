@@ -17,41 +17,41 @@
 	<SubTexture name="Chaz parado0014" x="850" y="2" width="47" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
 	<SubTexture name="Chaz parado0015" x="850" y="2" width="47" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
 	<SubTexture name="Chaz parado0016" x="738" y="64" width="45" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0000" x="113" y="73" width="51" height="56" frameX="-16" frameY="-32" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0001" x="57" y="76" width="50" height="55" frameX="-16" frameY="-33" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0002" x="397" y="126" width="50" height="51" frameX="-19" frameY="-37" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0003" x="2" y="78" width="53" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0004" x="2" y="78" width="53" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0005" x="281" y="71" width="56" height="55" frameX="-16" frameY="-33" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0006" x="281" y="71" width="56" height="55" frameX="-16" frameY="-33" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0007" x="339" y="71" width="56" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0008" x="339" y="71" width="56" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta esquerda0009" x="339" y="71" width="56" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura esquerda0000" x="224" y="73" width="54" height="55" frameX="-17" frameY="-33" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura esquerda0001" x="224" y="73" width="54" height="55" frameX="-17" frameY="-33" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura esquerda0002" x="224" y="73" width="54" height="55" frameX="-17" frameY="-33" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura esquerda0003" x="926" y="125" width="54" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura esquerda0004" x="926" y="125" width="54" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura esquerda0005" x="926" y="125" width="54" height="54" frameX="-17" frameY="-34" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz volta esquerda0000" x="397" y="68" width="47" height="56" frameX="-23" frameY="-32" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0000" x="113" y="73" width="52" height="56" frameX="-15" frameY="-32" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0001" x="225" y="73" width="51" height="55" frameX="-15" frameY="-33" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0002" x="59" y="76" width="50" height="51" frameX="-19" frameY="-37" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0003" x="553" y="126" width="54" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0004" x="553" y="126" width="54" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0005" x="281" y="71" width="57" height="55" frameX="-15" frameY="-33" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0006" x="281" y="71" width="57" height="55" frameX="-15" frameY="-33" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0007" x="340" y="71" width="57" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0008" x="340" y="71" width="57" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta esquerda0009" x="340" y="71" width="57" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura esquerda0000" x="2" y="78" width="55" height="55" frameX="-16" frameY="-33" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura esquerda0001" x="2" y="78" width="55" height="55" frameX="-16" frameY="-33" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura esquerda0002" x="2" y="78" width="55" height="55" frameX="-16" frameY="-33" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura esquerda0003" x="167" y="111" width="55" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura esquerda0004" x="167" y="111" width="55" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura esquerda0005" x="167" y="111" width="55" height="54" frameX="-16" frameY="-34" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz volta esquerda0000" x="399" y="68" width="47" height="56" frameX="-23" frameY="-32" frameWidth="96" frameHeight="90"/>
 	<SubTexture name="Chaz volta esquerda0001" x="785" y="64" width="45" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0000" x="166" y="73" width="56" height="36" frameX="-21" frameY="-52" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0001" x="609" y="126" width="54" height="39" frameX="-22" frameY="-49" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0002" x="816" y="126" width="48" height="44" frameX="-23" frameY="-44" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0003" x="553" y="126" width="54" height="44" frameX="-22" frameY="-44" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0004" x="553" y="126" width="54" height="44" frameX="-22" frameY="-44" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0005" x="496" y="125" width="55" height="40" frameX="-22" frameY="-48" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0006" x="496" y="125" width="55" height="40" frameX="-22" frameY="-48" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0007" x="166" y="111" width="55" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0008" x="166" y="111" width="55" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz canta baixo0009" x="166" y="111" width="55" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura baixo0000" x="712" y="126" width="50" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura baixo0001" x="712" y="126" width="50" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura baixo0002" x="712" y="126" width="50" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura baixo0003" x="764" y="126" width="50" height="41" frameX="-23" frameY="-47" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura baixo0004" x="764" y="126" width="50" height="41" frameX="-23" frameY="-47" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz segura baixo0005" x="764" y="126" width="50" height="41" frameX="-23" frameY="-47" frameWidth="96" frameHeight="90"/>
-	<SubTexture name="Chaz volta baixo0000" x="665" y="126" width="45" height="51" frameX="-28" frameY="-37" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0000" x="167" y="73" width="56" height="36" frameX="-21" frameY="-52" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0001" x="665" y="126" width="54" height="39" frameX="-22" frameY="-49" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0002" x="825" y="126" width="48" height="44" frameX="-23" frameY="-44" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0003" x="609" y="126" width="54" height="44" frameX="-22" frameY="-44" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0004" x="609" y="126" width="54" height="44" frameX="-22" frameY="-44" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0005" x="926" y="125" width="55" height="40" frameX="-22" frameY="-48" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0006" x="926" y="125" width="55" height="40" frameX="-22" frameY="-48" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0007" x="496" y="125" width="55" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0008" x="496" y="125" width="55" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz canta baixo0009" x="496" y="125" width="55" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura baixo0000" x="721" y="126" width="50" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura baixo0001" x="721" y="126" width="50" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura baixo0002" x="721" y="126" width="50" height="42" frameX="-22" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura baixo0003" x="773" y="126" width="50" height="41" frameX="-23" frameY="-47" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura baixo0004" x="773" y="126" width="50" height="41" frameX="-23" frameY="-47" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz segura baixo0005" x="773" y="126" width="50" height="41" frameX="-23" frameY="-47" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Chaz volta baixo0000" x="399" y="126" width="45" height="51" frameX="-28" frameY="-37" frameWidth="96" frameHeight="90"/>
 	<SubTexture name="Chaz volta baixo0001" x="832" y="64" width="45" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
 	<SubTexture name="Chaz canta cima0000" x="2" y="2" width="53" height="74" frameX="-26" frameY="-14" frameWidth="96" frameHeight="90"/>
 	<SubTexture name="Chaz canta cima0001" x="57" y="2" width="54" height="72" frameX="-26" frameY="-16" frameWidth="96" frameHeight="90"/>

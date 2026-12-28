@@ -17,8 +17,8 @@ def props(esc):                                                             # ca
     if esc:l=[p for p in l if p['name'] not in('feixe','luz','tv')]
     return l
 ch=lambda x,y,z,c:dict(zIndex=z,position=[x,y],scale=1,cameraOffsets=c,scroll=[1,1])
-base=dict(version='1.0.2',name='Padaria do Miolo',cameraZoom=.75,directory='shared',props=props(0),characters=dict(bf=ch(1500,984,110,[-300,-104]),dad=ch(640,980,100,[320,90]),gf=ch(1190,984,90,[0,-60])))
-esc=dict(base,name='Padaria do Miolo (apagada, solo do Urso)',props=props(1),characters=dict(base['characters'],dad=ch(640,984,100,[320,-94])))
+base=dict(version='1.0.2',name='Padaria do Miolo',cameraZoom=.75,directory='shared',props=props(0),characters=dict(bf=ch(1590,984,110,[-300,-104]),dad=ch(520,980,100,[320,90]),gf=ch(1190,984,90,[0,-60])))
+esc=dict(base,name='Padaria do Miolo (apagada, solo do Urso)',props=props(1),characters=dict(base['characters'],dad=ch(690,984,100,[320,-94])))
 os.makedirs(M+'data/stages',exist_ok=True);json.dump(base,open(M+'data/stages/padaria.json','w'),indent=2,ensure_ascii=False);json.dump(esc,open(M+'data/stages/padaria-apagada.json','w'),indent=2,ensure_ascii=False)
 # ---- silhuetas: riscos do chao (preto no branco, mudam todo quadro), TV apagando, negativo das vozes roubadas
 S=M+'images/silhueta/';os.makedirs(S,exist_ok=True);R=[];o=[]

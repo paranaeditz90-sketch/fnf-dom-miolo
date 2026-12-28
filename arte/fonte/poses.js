@@ -24,13 +24,13 @@ CLM.extra=({A,B,quad,monta})=>{
     q.fx=(Q,p)=>{const g=p.arma,b=boca_(g);if(f===0)clarao(Q,g,1.0,5);if(f===1)clarao(Q,g,.72,8);if(f>=2&&f<9){const u=(f-2)/7;fumaca(Q,V.add(b,[-34-30*u,-14-46*u]),26+22*u,.85*(1-u),11+(f>>1))}};return q}),[1,1,1,1,1,1,2,2,4],P(0));
   // recarrega: q0 puxa atras (passo 8), cartucho voa; q8 empurra a frente (passo 12). A arma fica na frente do peito, com as duas maos nela
   const sl=[.62,1.06,1,1,1,1,1,1,.12,-.05,0,0,0,0,0,0];
-  const recarga=(R0,g0,ini)=>monta(sl.map((s,f)=>{const t=f<8?Math.min(1,[.7,1.15,1,.95,1,1,1,.9][f]):[-.35,-.15,.06,0,0,0,0,0][f-8],g={x:g0.x+8*t,y:g0.y+8*t,a:g0.a+7*t,s};
+  const recarga=(R0,g0,ini)=>monta(sl.map((s,f)=>{const t=f<8?Math.min(1,[.7,1.15,1,.95,1,1,1,.9][f]):[-.35,-.15,.06,0,0,0,0,0][f-8],g={x:g0.x+8*t,y:g0.y+8*t,a:g0.a+4*t,s};
     const q=sobre(mistura(R0,R0,0),{sx:R0.sx+.025*t,sy:R0.sy-.05*t,curva:R0.curva+18*t,corpo:[R0.corpo[0]+4*t,R0.corpo[1]+3*t],cab:{...R0.cab,x:R0.cab.x+3*t,y:R0.cab.y+5*t,r:R0.cab.r+4*t,pit:(R0.cab.pit||0)+.35*t},olho:{...cara.olho,abre:f<8?.55:.72,iy:f<8?.35:0},boca:f===8||f===9?{tipo:'dentes',o:.45,w:.95,canto:.2}:cara.boca});q.arma=g;
     q.fx=(Q,p)=>{if(f>=1&&f<=9){const u=(f-1)/8.,c=armaPt(p.arma,[-20,-16]),X=c[0]+96*u+8,Y=c[1]-150*u+250*u*u;cartucho(Q,[X,Y],-.4+7.5*u)}};return q}),[1,1,1,1,1,1,2,1,1,2,4],ini);
   A.recarrega=recarga(MIRA,{...G,y:-116},P(0));
   A['recarrega-hold']=A['mira-hold'];
   // abertura do mod: ele ja esta em cena com a escopeta nas maos, respira na batida, recarrega e guarda
-  const GA={x:26,y:-108,a:9,s:0},maos=q=>{q.bN={...q.bN,b:16,t:'punho',cima:false};q.bL={...q.bL,b:14,t:'punho'};return q};
+  const GA={x:18,y:-96,a:19,s:0},maos=q=>{q.bN={...q.bN,b:16,t:'punho',cima:false};q.bL={...q.bL,b:14,t:'punho'};return q};
   const AR=(b,l)=>{const q=maos(CLM.idle(b,l));q.cab=sobre(q.cab,{r:q.cab.r-2,yaw:.25,pit:(q.cab.pit||0)+.12});q.olho={...q.olho,abre:.7,ang:.5};q.boca={tipo:'fechada',o:0,w:1,canto:-.4};q.arma={...GA,x:GA.x+1.5*l,y:GA.y+7*b,a:GA.a+2*l};return q};
   A['idle-arma']=monta(Array.from({length:17},(_,f)=>{const u=(f%BATIDA)/BATIDA;return AR(Math.pow(.5+.5*Math.cos(2*Math.PI*(u-.16)),1.25),Math.sin(f/(2*BATIDA)*Math.PI*2))}),[2,2,2,2,2,2,2,2,1],null,3,.42);
   A['abertura-recarrega']=recarga(sobre(maos(mistura(B,B,0)),{sx:1.02,sy:.965,curva:-6,corpo:[-2,3],cab:{...B.cab,x:-1,y:6,r:-3,yaw:.25,pit:.15}}),GA,AR(0,0));
@@ -74,7 +74,7 @@ const CMI={cfg:'miolo',base:MB,dir:{
  RIGHT:{sx:1.03,sy:.97,curva:104,quad:[-30,0],peito:[14,0],cab:{x:26,y:12,r:19},fenda:.95,bojo:.05,bN:{m:[-150,-300],b:40,t:'punho',g:150},bL:{m:[258,-352],b:-22,t:'aberta',g:-6},bib:4,avental:[-14,0]}}};
 CMI.idle=(b,l,u,f)=>{const q=soma(MB,{sy:1-.035*b+.008,sx:1+.025*b,curva:8*l,quad:[-3*l,0],cab:{x:3*l,y:8*b,r:2.6*l+1.5*b},fenda:.05*b,avental:[2*l,0]});q.bN.m=V.add(q.bN.m,[-3*l,5*b]);q.bL.m=V.add(q.bL.m,[4*l,6*b]);q.bN.g+=4*b;q.bL.g-=5*b;return q};
 const xMiolo=x=>({bib:(x.orL||0)*-.55,av:(x.rabo||0)*-.8,cab:(x.rabo2||0)*-.05,fenda:0,...x.extra});
-function desenha(Q,C,p,x_={}){if(C.cfg==='miolo')return miolo(Q,p,xMiolo(x_));const x={...x_};if(p.arma){const g=p.arma,fx=p.fx;p=sobre({...p,fx:null},{});p.fx=fx;p.bN={...p.bN,m:armaPt(g,[34,10])};if(!g.solta)p.bL={...p.bL,m:armaPt(g,[-128+(g.s||0)*40,16]),frente:true};if(g.a>40){x.antes=()=>escopeta(Q,g)}else x.entre=()=>escopeta(Q,g)}
+function desenha(Q,C,p,x_={}){if(C.cfg==='miolo')return miolo(Q,p,xMiolo(x_));const x={...x_};if(p.arma){const g=p.arma,fx=p.fx;p=sobre({...p,fx:null},{});p.fx=fx;p.bN={...p.bN,m:armaPt(g,[34,10])};if(!g.solta)p.bL={...p.bL,m:armaPt(g,[-128+(g.s||0)*40,16]),frente:true};if(g.a>40){x.antes=()=>escopeta(Q,g)}else if(Q.px){p.bN={...p.bN,t:'nada'};if(!g.solta)p.bL={...p.bL,t:'nada'};x.entre=(_,k)=>empunha(Q,g,C.cfg.cor,k)}else x.entre=()=>escopeta(Q,g)}
   if(p.tomba!==undefined){                                                                          // Urso caindo: roda em torno do calcanhar; sacola e paes caem a parte
     const s=C.cfg.espelha?-1:1,q=Q.px?null:new Quadro(900,900,450,700,Q.esc);if(q)bicho(q,C.cfg,p,x);const a=p.tomba*Math.PI/180,cx=Q.x;const f=p.f,G=(X,Y)=>[s*X,Y];
     if(f>=9){const k=Math.min(1,(f-8)/5);Q.grupo([elipse(s*236,-3,66*k,9*k)],{cor:'#8e141b',sombra:'#5e0b11',tinta:'#3a0509',w:3,sx:-3,sy:-3,rimA:0})}

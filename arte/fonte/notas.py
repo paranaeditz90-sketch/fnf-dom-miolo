@@ -82,7 +82,7 @@ for r in R:print(r)
 ES=dict(lm=5.2,miolo=2.6)                                              # LM: seta de 20 px; Miolo: 40 blocos; as duas dao 104 na tela
 E2=lambda pf,l,**k:dict(prefix=f'{pf}{l}',**k)
 for q,nome in(('lm','LM'),('miolo','Dom Miolo')):
-    d=dict(version='1.1.0',name=f'{nome} (O Gosto do Miolo)',author='LM',fallback='funkin',assets=dict(note=dict(assetPath=f'shared:notas/{q}-notas',scale=ES[q],isPixel=True,animated=q=='miolo',data={l.lower():E2('note',l,frameRate=24,looped=True) for l in LA}),
+    d=dict(version='1.1.0',name=f'{nome} (Reasoning)',author='LM',fallback='funkin',assets=dict(note=dict(assetPath=f'shared:notas/{q}-notas',scale=ES[q],isPixel=True,animated=q=='miolo',data={l.lower():E2('note',l,frameRate=24,looped=True) for l in LA}),
       noteStrumline=dict(assetPath=f'shared:notas/{q}-receptores',scale=ES[q],isPixel=True,data={f'{l.lower()}{k}':E2(p,l,frameRate=24,looped=k in('Static','ConfirmHold')) for l in LA for k,p in(('Static','static'),('Press','press'),('Confirm','confirm'),('ConfirmHold','confirm'))}),
       holdNote=dict(assetPath=f'shared:notas/{q}-rabo',scale=dict(lm=5.2,miolo=4.)[q],isPixel=True,data={})))
     os.makedirs(AQ+'/../mod/data/notestyles',exist_ok=True);json.dump(d,open(AQ+f'/../mod/data/notestyles/{q}.json','w'),indent=2,ensure_ascii=False)

@@ -1,0 +1,827 @@
+import flixel.FlxG;
+import flixel.math.FlxRect;
+import flixel.tweens.FlxEase;
+import funkin.Conductor;
+import funkin.Paths;
+import funkin.Preferences;
+import funkin.data.character.CharacterDataParser;
+import funkin.data.notestyle.NoteStyleRegistry;
+import funkin.graphics.FunkinSprite;
+import funkin.play.PlayState;
+import funkin.play.components.HealthIcon;
+import funkin.play.character.CharacterType;
+import funkin.play.song.Song;
+
+/**
+ * Reasoning (LM contra Dom Miolo). Todas as cenas saem de uma lista de deixas (passo da musica -> o que fazer), entao pausar, morrer e recomecar nao baguncam nada.
+ * 170 BPM, 16 passos por compasso. B(n) = compasso n em passos.
+ */
+class ReasoningSong extends Song
+{
+  var PASSO:Float = 88.23529411764706;
+
+  var dono:Dynamic = null;
+  var ativo:Bool = false;
+  var deixas:Array<Dynamic> = [];
+  var prox:Int = 0;
+  var s:Float = 0;
+  var t:Float = 0;
+
+  // a escolha
+  var escolheu:Bool = false;
+  var segurou:Bool = false;
+  var notasTodas:Array<Dynamic> = [];
+  var URSO_CANTA:Array<Array<Int>> = /*URSO_CANTA*/[];
+  var proxUrso:Int = 0;
+
+  // pecas
+  var fundo:Dynamic = null;
+  var riscos:Dynamic = null;
+  var preto:Dynamic = null;
+  var branco:Dynamic = null;
+  var tv:Dynamic = null;
+  var barraCima:Dynamic = null;
+  var barraBaixo:Dynamic = null;
+  var chaz:Dynamic = null;
+  var rilley:Dynamic = null;
+  var urso:Dynamic = null;
+  var extras:Array<Dynamic> = [];
+  var fim:Array<Float> = [0, 0, 0];
+
+  // barra de vida: reta, borda preta. Lado do LM na cor dele, lado do Miolo manchado de gosma, pingando
+  var trilho:Dynamic = null;
+  var COR:Array<Float> = [0.69, 0.54, 0.81];
+  var turma:Array<Dynamic> = [];
+  var turmaBase:Array<Float> = [];
+  var gosma:Dynamic = null;
+  var borda:Dynamic = null;
+  var corte:Dynamic = null;
+  var vidaAlfa:Float = 1;
+  var pulso:Float = 0;
+  var brilho:Float = 0;
+  var textoY:Float = -1;
+
+  // estado da cena
+  var silhueta:Bool = false;
+  var neg:Bool = false;
+  var cenaUrso:Bool = false;
+  var juntos:Bool = false;
+  var clarao0:Float = -9999;
+  var claraoDur:Float = 1;
+  var claraoAmp:Float = 0;
+  var tremeu:Float = -9999;
+
+  public function new()
+  {
+    super('reasoning');
+  }
+
+  function B(n:Float):Float
+  {
+    return n * 16;
+  }
+
+  // ---------------------------------------------------------------- montagem
+
+  override function onSongLoaded(event):Void
+  {
+    super.onSongLoaded(event);
+    // as notas do final em que o LM segura o tiro ficam guardadas ate a escolha
+    notasTodas = event.notes.copy();
+    event.notes = event.notes.filter(function(n) { return n.kind != 'miolo-s'; });
+  }
+
+  override function onCountdownStart(event):Void
+  {
+    super.onCountdownStart(event);
+    var ps = PlayState.instance;
+    if (ps == null || ps.isMinimalMode || ps.currentStage == null) return;
+    if (dono != ps)
+    {
+      dono = ps;
+      monta(ps);
+    }
+    comeca(ps);
+    // a musica tem abertura propria: entra direto, sem o 3-2-1
+    event.cancel();
+    ps.isInCutscene = false;
+    ps.camHUD.visible = true;
+    ps.isInCountdown = true;
+    Conductor.instance.update(ps.startTimestamp - 500);
+  }
+
+  function personagem(ps:Dynamic, id:String, x:Float, y:Float, z:Int):Dynamic
+  {
+    var c = CharacterDataParser.fetchCharacter(id);
+    if (c == null)
+    {
+      trace('[MIOLO] nao achei o personagem ' + id);
+      return null;
+    }
+    ps.currentStage.addCharacter(c, CharacterType.OTHER);
+    c.characterType = CharacterType.OTHER;
+    c.flipX = false;
+    c.zIndex = z;
+    poe(c, x, y);
+    c.visible = false;
+    return c;
+  }
+
+  function poe(c:Dynamic, x:Float, y:Float):Void
+  {
+    if (c == null) return;
+    c.x = x - c.characterOrigin.x;
+    c.y = y - c.characterOrigin.y;
+    c.originalPosition.set(c.x, c.y);
+  }
+
+  function tela(ps:Dynamic, cor:Int, z:Int):Dynamic
+  {
+    var q = new FunkinSprite(-100, -100).makeSolidColor(FlxG.width + 200, FlxG.height + 200, cor);
+    q.scrollFactor.set(0, 0);
+    q.cameras = [ps.camCutscene];
+    q.zIndex = z;
+    q.alpha = 0;
+    ps.add(q);
+    return q;
+  }
+
+  function monta(ps:Dynamic):Void
+  {
+    var st = ps.currentStage;
+    chaz = personagem(ps, 'chaz', 1580, 984, 112);
+    rilley = personagem(ps, 'rilley', 1580, 984, 112);
+    urso = personagem(ps, 'urso', 690, 984, 100);
+    extras = [chaz, rilley, urso];
+
+    fundo = new FunkinSprite(-900, -700).makeSolidColor(4200, 2700, 0xFFFFFFFF);
+    fundo.zIndex = 95;
+    fundo.visible = false;
+    st.add(fundo);
+
+    riscos = new FunkinSprite(-350, 872);
+    riscos.frames = Paths.getSparrowAtlas('silhueta/riscos', 'shared');
+    riscos.animation.addByPrefix('riscos', 'riscos', 24, true);
+    riscos.animation.play('riscos');
+    riscos.antialiasing = false;
+    riscos.scale.set(4, 4);
+    riscos.updateHitbox();
+    riscos.zIndex = 96;
+    riscos.visible = false;
+    st.add(riscos);
+
+    preto = tela(ps, 0xFF000000, 10);
+    branco = tela(ps, 0xFFFFFFFF, 30);
+    barraCima = tela(ps, 0xFF000000, 12);
+    barraBaixo = tela(ps, 0xFF000000, 12);
+
+    tv = new FunkinSprite(0, 0);
+    tv.frames = Paths.getSparrowAtlas('silhueta/tv-apaga', 'shared');
+    tv.animation.addByPrefix('apaga', 'tv apaga', 24, false);
+    tv.animation.play('apaga');
+    tv.antialiasing = false;
+    tv.scale.set(FlxG.width / 320, FlxG.height / 180);
+    tv.updateHitbox();
+    tv.scrollFactor.set(0, 0);
+    tv.cameras = [ps.camCutscene];
+    tv.zIndex = 20;
+    tv.visible = false;
+    ps.add(tv);
+
+    montaBarra(ps);
+    receptores(ps.opponentStrumline, 'miolo', 'lm');
+    st.refresh();
+    ps.refresh();
+    roteiro();
+  }
+
+  function peca(ps:Dynamic, z:Int):Dynamic
+  {
+    var q = new FunkinSprite(0, 0);
+    q.antialiasing = false;
+    q.scrollFactor.set(0, 0);
+    q.cameras = [ps.camHUD];
+    q.zIndex = z;
+    return q;
+  }
+
+  function montaBarra(ps:Dynamic):Void
+  {
+    trilho = peca(ps, 801);
+    trilho.loadGraphic(Paths.image('barra/base', 'shared'));
+    trilho.scale.set(3, 3);
+    trilho.updateHitbox();
+    gosma = peca(ps, 802);
+    borda = peca(ps, 803);
+    for (q in [gosma, borda])
+    {
+      q.frames = Paths.getSparrowAtlas('barra/gosma', 'shared');
+      q.animation.addByPrefix('gosma', 'gosma', 24, true);
+      q.animation.addByPrefix('borda', 'borda', 24, true);
+    }
+    gosma.animation.play('gosma');
+    borda.animation.play('borda');
+    gosma.animation.pause();
+    borda.animation.pause();
+    corte = new FlxRect(0, 0, 10, 150);
+    for (q in [trilho, gosma, borda]) ps.add(q);
+    // na batalha final a Rilley e o Chaz entram tambem na barra, atras do LM
+    turma = [];
+    turmaBase = [];
+    for (id in ['rilley', 'chaz'])
+    {
+      var i = new HealthIcon(id, 0);
+      i.configure({id: id, isPixel: true, scale: 1, flipX: false, offsets: [0, 0]});
+      i.autoUpdate = false;
+      i.bopEvery = 0;
+      i.flipX = ps.iconP1.flipX;
+      i.cameras = [ps.camHUD];
+      i.zIndex = id == 'rilley' ? 849 : 848;
+      i.visible = false;
+      turmaBase.push(i.scale.x);
+      turma.push(i);
+      ps.add(i);
+    }
+    ps.scoreText.zIndex = 805;
+    textoY = ps.scoreText.y;
+  }
+
+  // a barra segue a original (que fica invisivel), entao o tamanho e o lugar no celular saem certos
+  function barra(ps:Dynamic, passou:Float):Void
+  {
+    var b = ps.healthBar;
+    b.alpha = 0;
+    ps.healthBarBG.alpha = 0;
+    pulso = Math.max(0, pulso - passou * 5);
+    brilho = Math.max(0, brilho - passou * 5);
+    var cx = b.x + b.width / 2;
+    var cy = b.y + b.height / 2;
+    var baixa = ps.healthLerp < 0.4;
+    if (baixa) cy += (Math.floor(t / 42) % 2 == 0 ? 3 : 0);
+    trilho.setPosition(Math.round(cx - trilho.width / 2), Math.round(cy - trilho.height / 2));
+    var x = Math.round((b.width * (1 - Math.max(0, Math.min(2, ps.healthLerp)) / 2) + pulso * 9 + 24.5) / 3) * 3;
+    // a gosma pinga no compasso da musica: uma volta a cada 2 batidas, igual ao balanco do Miolo
+    var q0 = Math.floor(Math.max(0, t) / (PASSO * 8) * 32) % 32;
+    gosma.animation.curAnim.curFrame = q0;
+    borda.animation.curAnim.curFrame = q0;
+    gosma.setPosition(trilho.x - 36, trilho.y - 36);
+    corte.set(0, 0, Math.max(1, x + 36 - 20), 150);
+    gosma.clipRect = corte;
+    borda.setPosition(trilho.x + x - 102, trilho.y - 36);
+    for (q in [gosma, borda, ps.iconP1, ps.iconP2, ps.scoreText]) q.alpha = vidaAlfa;
+    var c = brilho * 50;
+    trilho.setColorTransform(COR[0], COR[1], COR[2], vidaAlfa, Math.round(c), Math.round(c), Math.round(c), 0);
+    ps.scoreText.y = textoY + 16;
+    for (n in 0...turma.length)
+    {
+      var i = turma[n];
+      i.visible = juntos;
+      if (!juntos) continue;
+      var a = ps.iconP1.getCurrentAnimation();
+      if (i.getCurrentAnimation() != a) i.playAnimation(a, 'idle');
+      var e = turmaBase[n] * 0.74 * ps.iconP1.width / 150;
+      i.scale.set(e, e);
+      i.updateHitbox();
+      i.x = ps.iconP1.x + ps.iconP1.width * (0.84 + n * 0.56);
+      i.y = ps.iconP1.y + ps.iconP1.height - i.height - 4;
+      i.alpha = vidaAlfa;
+    }
+  }
+
+  // os receptores do lado do Miolo usam a gosma dele
+  function receptores(linha:Dynamic, estilo:String, antes:String):Void
+  {
+    var novo = NoteStyleRegistry.instance.fetchEntry(estilo);
+    var velho = NoteStyleRegistry.instance.fetchEntry(antes);
+    if (novo == null || velho == null) return;
+    for (r in linha.strumlineNotes.members)
+    {
+      var k = r.scale.x / velho.getStrumlineScale();
+      var cx = r.x + r.width / 2;
+      var cy = r.y + r.height / 2;
+      r.setup(novo);
+      r.scale.set(novo.getStrumlineScale() * k, novo.getStrumlineScale() * k);
+      r.updateHitbox();
+      r.playStatic();
+      r.x = cx - r.width / 2;
+      r.y = cy - r.height / 2;
+    }
+  }
+
+  // ---------------------------------------------------------------- roteiro
+
+  function em(passo:Float, f:Dynamic):Void
+  {
+    deixas.push({s: passo, i: deixas.length, f: f});
+  }
+
+  function roteiro():Void
+  {
+    deixas = [];
+    em(B(3), function() { cam(1530, 775, 1.25, 0.9); });
+    em(B(3) + 8, function() { anima('abertura-recarrega'); baque(); });
+    em(B(3) + 12, function() { baque(); });
+    em(B(4), function() { preto.alpha = 0; cam(1040, 600, 0.75, 0.9); clarao(0.9, 350); ritmo(4, 1.02); });
+    em(B(6) + 12, function() { anima('abertura-guarda'); PlayState.instance.currentStage.getBoyfriend().idleSuffix = ''; });
+
+    for (q in [[8, 0], [12, 1], [16, 0], [20, 1], [24, 0], [25, 1], [26, 2], [28, 0], [32, 1], [36, 0], [40, 1]]) foco(q[0], q[1]);
+    em(B(24), function() { ritmo(2, 1.018); });
+    em(B(28), function() { ritmo(1, 1.022); });
+    for (b in [28, 36, 80, 96]) em(B(b), function() { clarao(1, 350); });
+
+    // vozes roubadas: vazio branco, so silhuetas
+    em(B(44), function() { entraSilhueta(); });
+    var c = [[44, 1040, 590, 0.76], [46, 960, 565, 0.76], [48, 1070, 590, 0.8], [50, 960, 565, 0.76], [52, 1080, 590, 0.8], [54, 960, 565, 0.76], [56, 560, 560, 0.8]];
+    for (q in c) em(B(q[0]), function() { cam(q[1], q[2], q[3], 0.9); });
+    em(B(48), function() { quemCanta('rilley'); });
+    em(B(52), function() { quemCanta('lm'); });
+    em(B(56) - 2, function() { quemCanta(''); });
+    for (i in 0...8) em(B(56) + i * 4, function() { if (Preferences.flashingLights) neg = (i % 2 == 0); });
+    em(B(58), function() { neg = false; });
+    em(B(59) + 9, function() { tv.visible = true; tv.animation.play('apaga', true); });
+    em(B(59) + 12.5, function() { tv.visible = false; preto.alpha = 1; });
+
+    // o Urso, sozinho
+    em(B(60), function() { entraUrso(); });
+    em(B(76), function() { var bf = PlayState.instance.currentStage.getBoyfriend(); bf.visible = true; bf.zIndex = 305; PlayState.instance.currentStage.refresh(); });
+    em(B(78), function() { cam(1150, 506, 0.8, 0.9); });
+    em(B(78) + 4, function() { PlayState.instance.currentStage.getBoyfriend().idleSuffix = '-arma'; anima('mira'); });
+    em(B(79), function() { resposta(); });
+    em(B(79) + 4, function() { cam(985, 514, 0.82, 0.9); });
+    em(B(79) + 8, function() { if (!segurou) anima('recarrega'); });
+
+    em(B(80), function() { batalhaFinal(); });
+    for (q in [[84, 1], [88, 0], [90, 1], [92, 0], [94, 1], [96, 2], [100, 0], [102, 1], [103, 2], [105, 0]]) foco(q[0], q[1]);
+    em(B(104), function() { ritmo(4, 1.015); });
+    deixas.sort(function(a, b) { return a.s < b.s ? -1 : (a.s > b.s ? 1 : a.i - b.i); });
+  }
+
+  function foco(b:Float, quem:Int):Void
+  {
+    em(B(b) - 2, function() { olha(quem, 0.9); });
+  }
+
+  // 0 = Miolo, 1 = lado do LM, 2 = os dois
+  function olha(quem:Int, dur:Float):Void
+  {
+    if (quem == 0) cam(930, 550, 0.75, dur);
+    else if (quem == 1) cam(juntos ? 1360 : 1250, 640, juntos ? 0.77 : 0.8, dur);
+    else cam(juntos ? 1060 : 1040, 590, juntos ? 0.68 : 0.72, dur);
+  }
+
+  function comeca(ps:Dynamic):Void
+  {
+    var st = ps.currentStage;
+    var bf = st.getBoyfriend();
+    prox = 0;
+    proxUrso = 0;
+    escolheu = false;
+    segurou = false;
+    silhueta = false;
+    neg = false;
+    cenaUrso = false;
+    juntos = false;
+    clarao0 = -9999;
+    tremeu = -9999;
+    fim = [0, 0, 0];
+    cenario(true, false);
+    fundo.visible = false;
+    riscos.visible = false;
+    tv.visible = false;
+    branco.alpha = 0;
+    preto.alpha = 1;
+    for (c in [bf, st.getDad(), chaz, rilley, urso]) limpa(c);
+    bf.visible = true;
+    bf.zIndex = 110;
+    bf.idleSuffix = '-arma';
+    bf.canPlayOtherAnims = true;
+    bf.dance(true);
+    st.getDad().visible = true;
+    st.getDad().silhueta = false;
+    st.getDad().neg = false;
+    st.getDad().voz = '';
+    for (c in extras)
+    {
+      if (c != null)
+      {
+        c.visible = false;
+        c.canPlayOtherAnims = true;
+        c.dance(true);
+      }
+    }
+    poe(chaz, 1580, 984);
+    poe(rilley, 1580, 984);
+    poe(urso, 690, 984);
+    if (urso != null) { urso.flipX = false; urso.zIndex = 100; }
+    ps.opponentStrumline.visible = true;
+    ps.playerStrumline.visible = true;
+    vida(1);
+    st.refresh();
+    cam(1420, 745, 1, 0);
+    ritmo(4, 1);
+    ativo = true;
+  }
+
+  // ---------------------------------------------------------------- acoes
+
+  function cam(x:Float, y:Float, z:Float, dur:Float):Void
+  {
+    var ps = PlayState.instance;
+    if (prox > 0 && prox <= deixas.length && s - deixas[prox - 1].s > 12) dur = 0;
+    ps.tweenCameraToPosition(x, y, dur, FlxEase.cubeOut);
+    ps.tweenCameraZoom(z, dur, true, FlxEase.cubeOut);
+  }
+
+  function ritmo(cada:Int, forca:Float):Void
+  {
+    var ps = PlayState.instance;
+    ps.cameraZoomRate = cada;
+    ps.cameraBopIntensity = forca;
+    ps.hudCameraZoomIntensity = (forca - 1) * 1.2;
+  }
+
+  function baque():Void
+  {
+    if (s - deixas[prox - 1].s < 3) PlayState.instance.cameraBopMultiplier = 1.04;
+  }
+
+  function anima(nome:String):Void
+  {
+    var bf = PlayState.instance.currentStage.getBoyfriend();
+    bf.canPlayOtherAnims = true;
+    bf.playAnimation(nome, true, false);
+  }
+
+  function clarao(amp:Float, dur:Float):Void
+  {
+    clarao0 = deixas[prox - 1].s * PASSO;
+    claraoDur = dur;
+    claraoAmp = Preferences.flashingLights ? amp : amp * 0.2;
+  }
+
+  function limpa(c:Dynamic):Void
+  {
+    if (c != null) c.setColorTransform(1, 1, 1, 1, 0, 0, 0, 0);
+  }
+
+  function pinta(c:Dynamic, v:Int):Void
+  {
+    if (c != null) c.setColorTransform(0, 0, 0, 1, v, v, v, 0);
+  }
+
+  function vida(a:Float):Void
+  {
+    vidaAlfa = a;
+  }
+
+  function cenario(ligado:Bool, apagado:Bool):Void
+  {
+    var st = PlayState.instance.currentStage;
+    for (n in ['parede', 'prateleiras', 'gosma-parede', 'gosma-porta', 'chao', 'balcao', 'gosma-balcao', 'riscos-chao', 'gosma-poca', 'poeira', 'frente']) mostra(st, n, ligado);
+    for (n in ['tv', 'luz', 'feixe']) mostra(st, n, ligado && !apagado);
+    mostra(st, 'escuro', apagado);
+  }
+
+  function mostra(st:Dynamic, n:String, v:Bool):Void
+  {
+    var p = st.getNamedProp(n);
+    if (p != null) p.visible = v;
+  }
+
+  function quemCanta(id:String):Void
+  {
+    var bf = PlayState.instance.currentStage.getBoyfriend();
+    bf.visible = id == 'lm';
+    if (chaz != null) chaz.visible = id == 'chaz';
+    if (rilley != null) rilley.visible = id == 'rilley';
+  }
+
+  function entraSilhueta():Void
+  {
+    var ps = PlayState.instance;
+    silhueta = true;
+    neg = false;
+    clarao(1, 300);
+    cenario(false, false);
+    fundo.visible = true;
+    riscos.visible = true;
+    vida(0);
+    ps.currentStage.getDad().silhueta = true;
+    ps.currentStage.getDad().voz = 'miolo';
+    ritmo(1, 1.03);
+    quemCanta('chaz');
+  }
+
+  function saiSilhueta():Void
+  {
+    var st = PlayState.instance.currentStage;
+    silhueta = false;
+    neg = false;
+    fundo.visible = false;
+    riscos.visible = false;
+    tv.visible = false;
+    st.getDad().silhueta = false;
+    st.getDad().neg = false;
+    st.getDad().voz = '';
+    for (c in [st.getBoyfriend(), st.getDad(), chaz, rilley, urso]) limpa(c);
+  }
+
+  function entraUrso():Void
+  {
+    var ps = PlayState.instance;
+    saiSilhueta();
+    cenaUrso = true;
+    cenario(true, true);
+    preto.alpha = 0;
+    ps.currentStage.getDad().visible = false;
+    ps.currentStage.getBoyfriend().visible = false;
+    if (chaz != null) chaz.visible = false;
+    if (rilley != null) rilley.visible = false;
+    if (urso != null) urso.visible = true;
+    ps.opponentStrumline.visible = false;
+    vida(0);
+    ritmo(4, 1);
+    cam(820, 526, 0.98, 0);
+  }
+
+  function escolhe(atirou:Bool):Void
+  {
+    if (escolheu) return;
+    escolheu = true;
+    segurou = !atirou;
+    if (!segurou) return;
+    // troca as notas do Miolo pelas do outro final
+    var ate = B(79) * PASSO;
+    PlayState.instance.opponentStrumline.noteData = notasTodas.filter(function(n) {
+      return !n.getMustHitNote() && (n.time < ate || n.kind == 'miolo-s');
+    });
+  }
+
+  function resposta():Void
+  {
+    var ps = PlayState.instance;
+    if (!escolheu) escolhe(false);
+    ps.playerStrumline.visible = false;
+    if (segurou)
+    {
+      ps.currentStage.getBoyfriend().idleSuffix = '';
+      anima('abaixa');
+      return;
+    }
+    anima('atira');
+    if (urso != null) urso.playAnimation('baleado', true, true);
+    clarao(0.8, 60);
+    if (s - B(79) < 3)
+    {
+      FlxG.camera.shake(0.018, 0.35);
+      ps.cameraBopMultiplier = 1.05;
+      tremeu = B(79) * PASSO;
+    }
+    cam(1030, 516, 0.8, 0);
+  }
+
+  function batalhaFinal():Void
+  {
+    var ps = PlayState.instance;
+    var st = ps.currentStage;
+    var bf = st.getBoyfriend();
+    saiSilhueta();
+    cenaUrso = false;
+    juntos = true;
+    cenario(true, false);
+    preto.alpha = 0;
+    st.getDad().visible = true;
+    bf.visible = true;
+    bf.zIndex = 110;
+    bf.idleSuffix = '';
+    if (!segurou) anima('abaixa');
+    else bf.dance(true);
+    // o Chaz e a Rilley entram na briga; o Urso tambem, se o LM segurou o tiro
+    poe(chaz, 1835, 984);
+    poe(rilley, 1395, 984);
+    if (chaz != null) { chaz.visible = true; chaz.zIndex = 106; }
+    if (rilley != null) { rilley.visible = true; rilley.zIndex = 107; }
+    if (urso != null)
+    {
+      urso.canPlayOtherAnims = true;
+      urso.visible = segurou;
+      urso.flipX = true;
+      urso.zIndex = 104;
+      poe(urso, 2040, 984);
+      urso.dance(true);
+    }
+    ps.opponentStrumline.visible = true;
+    ps.playerStrumline.visible = true;
+    vida(1);
+    ritmo(1, 1.022);
+    st.refresh();
+    olha(0, 0.9);
+  }
+
+  // ---------------------------------------------------------------- quadro a quadro
+
+  override function onSongStart(event):Void
+  {
+    super.onSongStart(event);
+    if (PlayState.instance == dono) dono.isInCountdown = false;
+  }
+
+  override function onUpdate(event):Void
+  {
+    super.onUpdate(event);
+    var ps = PlayState.instance;
+    if (!ativo || ps == null || ps != dono || ps.currentStage == null) return;
+    t = Conductor.instance.songPosition;
+    s = t / PASSO;
+    while (prox < deixas.length && s >= deixas[prox].s)
+    {
+      var d = deixas[prox];
+      prox = prox + 1;
+      d.f();
+    }
+
+    var st = ps.currentStage;
+    var bf = st.getBoyfriend();
+    var dad = st.getDad();
+
+    // abertura: sai do preto, barras de cinema, interface so depois do estouro
+    if (s < B(4))
+    {
+      ps.camHUD.alpha = 0;
+      preto.alpha = Math.max(0, Math.min(1, 1 - t / 700));
+      var k = Math.max(0, Math.min(1, (s - (B(4) - 2)) / 2));
+      barras(ps, FlxG.height * 70 / 720 * (1 - k * k));
+    }
+    else
+    {
+      ps.camHUD.alpha = Math.min(1, (t - B(4) * PASSO) / 400);
+      barras(ps, 0);
+      if (s > B(108)) preto.alpha = Math.min(1, (s - B(108)) / 14);
+    }
+
+    // clarao
+    var q = (t - clarao0) / claraoDur;
+    branco.alpha = (q >= 0 && q < 1) ? claraoAmp * (1 - q) : 0;
+
+    if (silhueta)
+    {
+      var g = Math.max(0, Math.min(1, (t - B(44) * PASSO) / 400));
+      var v = neg ? 255 : Math.round(150 * (1 - g) * (1 - g) * (1 - g));
+      for (c in [bf, dad, chaz, rilley]) pinta(c, v);
+      dad.neg = neg;
+      fundo.color = neg ? 0xFF000000 : 0xFFFFFFFF;
+      if (neg) riscos.setColorTransform(-1, -1, -1, 1, 255, 255, 255, 0);
+      else riscos.setColorTransform(1, 1, 1, 1, 0, 0, 0, 0);
+    }
+
+    if (cenaUrso)
+    {
+      var e = s < B(78) ? 1 : 0.8;
+      var k = t - B(79) * PASSO;
+      if (k >= 0)
+      {
+        if (segurou) e = 0.8 - 0.35 * Math.min(1, k / 600);
+        else if (k < 90) e = 0.12;
+        else e = 0.45 + 0.33 * Math.min(1, (k - 90) / 500);
+      }
+      var p = st.getNamedProp('escuro');
+      if (p != null) p.alpha = e;
+      // o LM chega na penumbra e aparece quando levanta a arma
+      if (bf.visible)
+      {
+        var l = 0.12 + 0.62 * Math.max(0, Math.min(1, (s - B(77.5)) / 8));
+        if (k >= 0 && k < 120 && !segurou) l = 1;
+        bf.setColorTransform(l, l, l, 1, 0, 0, 0, 0);
+      }
+    }
+
+    // quem segura nota comprida continua cantando
+    for (i in 0...3) if (extras[i] != null && t < fim[i]) extras[i].holdTimer = 0;
+
+    // o Urso salvo canta junto
+    while (segurou && proxUrso < URSO_CANTA.length && s >= URSO_CANTA[proxUrso][0])
+    {
+      var n = URSO_CANTA[proxUrso];
+      proxUrso = proxUrso + 1;
+      if (s - n[0] < 4) canta(2, n[1], (n[2] - 2) * PASSO);
+    }
+
+    barra(ps, event.elapsed);
+    vozes(ps);
+  }
+
+  function barras(ps:Dynamic, h:Float):Void
+  {
+    barraCima.alpha = h > 0.5 ? 1 : 0;
+    barraBaixo.alpha = barraCima.alpha;
+    barraCima.y = h - barraCima.height;
+    barraBaixo.y = FlxG.height - h;
+  }
+
+  // Inst e voz do Miolo sao do final 'atirou'; a terceira voz carrega o outro final inteiro, muda ate a escolha
+  function vozes(ps:Dynamic):Void
+  {
+    if (ps.vocals == null) return;
+    var troca = segurou && t >= B(79) * PASSO - 60;
+    var a = ps.vocals.getOpponentVoice(0);
+    var b = ps.vocals.getOpponentVoice(1);
+    if (a != null) a.volume = troca ? 0 : 1;
+    if (b != null) b.volume = troca ? 1 : 0;
+    if (FlxG.sound.music != null) FlxG.sound.music.volume = troca ? 0 : ps.instrumentalVolume;
+  }
+
+  // ---------------------------------------------------------------- notas
+
+  function canta(i:Int, dir:Int, dur:Float):Void
+  {
+    var c = extras[i];
+    if (c == null || !c.visible) return;
+    c.playSingAnimation(dir, false, '');
+    c.holdTimer = 0;
+    fim[i] = t + dur;
+  }
+
+  override function onNoteHit(event):Void
+  {
+    super.onNoteHit(event);
+    if (!ativo || event.eventCanceled) return;
+    var d = event.note.noteData;
+    var k = d.kind;
+    if (k == null) k = '';
+    var dir = d.getDirection();
+    if (d.getMustHitNote())
+    {
+      brilho = 1;
+      if (k == 'tiro') escolhe(true);
+      else if (k == 'chaz') canta(0, dir, d.length);
+      else if (k == 'rilley') canta(1, dir, d.length);
+      else if (k == 'urso') canta(2, dir, d.length);
+      else if (juntos)
+      {
+        canta(0, dir, d.length);
+        canta(1, dir, d.length);
+      }
+    }
+    else
+    {
+      pulso = 1;
+      var dad = PlayState.instance.currentStage.getDad();
+      if (k.substr(0, 6) == 'miolo-' && k != 'miolo-s') dad.voz = k.substr(6);
+      else dad.voz = silhueta ? 'miolo' : '';
+    }
+  }
+
+  override function onNoteMiss(event):Void
+  {
+    super.onNoteMiss(event);
+    if (!ativo) return;
+    if (event.note.noteData.kind == 'tiro')
+    {
+      // deixar passar e uma escolha, nao um erro
+      escolhe(false);
+      event.note.handledMiss = true;
+      event.cancel();
+    }
+  }
+
+  override function onNoteHoldDrop(event):Void
+  {
+    super.onNoteHoldDrop(event);
+    fim = [0, 0, 0];
+  }
+
+  // ---------------------------------------------------------------- saida
+
+  override function onGameOver(event):Void
+  {
+    super.onGameOver(event);
+    ativo = false;
+    var ps = PlayState.instance;
+    if (ps == null || ps.currentStage == null) return;
+    var bf = ps.currentStage.getBoyfriend();
+    if (bf != null)
+    {
+      limpa(bf);
+      bf.visible = true;
+      bf.idleSuffix = '';
+      bf.canPlayOtherAnims = true;
+    }
+    for (q in [preto, branco, barraCima, barraBaixo]) if (q != null) q.alpha = 0;
+    if (tv != null) tv.visible = false;
+    if (ps.vocals != null) ps.vocals.stop();
+  }
+
+  override function onSongRetry(event):Void
+  {
+    super.onSongRetry(event);
+    if (dono != PlayState.instance) return;
+    comeca(PlayState.instance);
+    ativo = false;
+  }
+
+  override function onSongEnd(event):Void
+  {
+    super.onSongEnd(event);
+    ativo = false;
+  }
+}

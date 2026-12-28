@@ -42,6 +42,41 @@ monta('lm','lm_neutro','38272f','100a15',36,oN,{**R(20,24,44,50),**R(25,36,45,50
 oN={22:(17,30),23:(17,30),24:(17,30),25:(17,29),26:(17,28),27:(17,28),28:(17,27),29:(17,27),30:(17,27),31:(17,26),32:(17,26),**R(33,41,14,26)}
 monta('chaz','chaz','2830da','0e0a22',41,oN,None,[[(20,17),(25,19),(30,21),(35,22),(38,23),(41,26)]],
       [(27,29,41,36),(44,29,49,35),(42,36,42,36),(41,38,42,38)],(29,30,41,36),(44,30,49,35),'f2e2e8 8350e8'.split(),(41,38),(42,36),38,((25,21),))
+# ---- machucados leves do LM e do Chaz: faixa enrolada na orelha de perto (gruda na peca da orelha, entao acompanha todas as poses) e um arranhao na testa
+def abre(n,k):q=O[n][k];r=np.zeros((O[n]['H'],O[n]['W']),np.uint32);r[q['y']:q['y']+q['h'],q['x']:q['x']+q['w']]=np.array(q['p'],np.uint32).reshape(q['h'],q['w']);return r
+def viz(m):r=m.copy();r[1:]|=m[:-1];r[:-1]|=m[1:];r[:,1:]|=m[:,:-1];r[:,:-1]|=m[:,1:];return r
+def faixa(n,xc,yc,alt,k,sangue,ponta):
+    """faixa: centro (xc,yc), altura, inclinacao k, mancha de sangue e a pontinha solta"""
+    a=abre(n,'orN');H,W=a.shape;Y,X=np.mgrid[0:H,0:W];T=O[n]['tinta'];f=np.zeros(a.shape,bool);pelo=(a>0)&(a!=T);E=np.zeros(a.shape);D_=np.zeros(a.shape)
+    for y in range(H):                                              # largura da orelha em cada linha (sem o vao escuro perto do rosto), 1 px mais gorda de cada lado
+        l=np.nonzero(pelo[y]&(X[y]>=xc-7))[0]
+        if len(l):f[y,l.min()-(l.min()>xc-7):l.max()+2]=True;E[y]=l.min();D_[y]=l.max()+1
+    u=(X-xc)/np.maximum(1,(D_-E)/2.);v=(Y-yc)+(X-xc)*k+1.6*u*u-.8;f&=(np.abs(v)<=alt/2)&(Y>=yc-4);b=viz(f)&~f;a[b]=T      # curva: a faixa da a volta na orelha
+    volta=np.floor(v+alt/2);claro,meio,esc,fundo=cor('fbf4e6'),cor('ece0cc'),cor('cdbba2'),cor('a8947c')
+    c=np.where(volta%3==2,esc,np.where(volta%3==0,claro,meio));lado=(X-E)/np.maximum(1,D_-E);c=np.where(lado>.8,np.where(c==esc,fundo,np.where(c==claro,meio,esc)),c);c=np.where((lado<.12)&(c==claro),meio,c);a[f]=c[f]
+    for x,y,h in sangue:a[y,x]=cor(h)
+    for y,l in ponta:
+        for x,h in l:a[y,x]=T if h=='T' else cor(h)
+    O[n]['orN']=peca(a)
+def arranhao(n,pts):
+    a=abre(n,'cranio')
+    for x,y,h in pts:a[y,x]=cor(h)
+    O[n]['cranio']=peca(a)
+_c,_s='f3eadb','cfbda6'
+faixa('lm',37,29,8,-.12,[(35,28,'d98a86'),(36,28,'b23a4a'),(37,28,'b23a4a'),(36,29,'8e2636'),(37,29,'b23a4a'),(38,29,'d98a86'),(37,30,'d98a86')],[(32,[(43,'T'),(44,'T')]),(33,[(42,'T'),(43,_c),(44,_c),(45,'T')]),(34,[(43,'T'),(44,_s),(45,_c),(46,'T')]),(35,[(43,'T'),(44,_c),(45,'T')]),(36,[(42,'T'),(43,_s),(44,_c),(45,'T')]),(37,[(43,'T'),(44,'T')])])
+arranhao('lm',[(26,13,'b0566a'),(25,14,'b0566a'),(24,15,'b0566a'),(23,16,'7e3346'),(29,14,'7e3346'),(28,15,'b0566a'),(27,16,'b0566a'),(26,17,'7e3346')])
+def testa(n,x0,x1,yc,alt,arco,sangue):
+    """faixa em volta da testa: passa por baixo da orelha, engorda 1 px para fora da cabeca"""
+    a=abre(n,'cranio');H,W=a.shape;Y,X=np.mgrid[0:H,0:W];T=O[n]['tinta'];u=(X-(x0+x1)/2)/((x1-x0)/2);v=(Y-yc)-arco*u*u+.0*X;f=(np.abs(v)<=alt/2)&(X>=x0)&(X<=x1);cab=a>0;g=cab.copy();g[:,:-1]|=cab[:,1:];g[:,1:]|=cab[:,:-1];f&=g
+    b=viz(f)&~f&(X<=x1);a[b]=T;volta=np.floor(v+alt/2+(X-x0)*.13);claro,meio,esc=cor('fbf4e6'),cor('ece0cc'),cor('cdbba2');c=np.where(volta%3==2,esc,np.where(volta%3==0,claro,meio));c=np.where((u<-.84)&(c!=claro),esc,c);a[f]=c[f]
+    for x,y,h in sangue:a[y,x]=cor(h)
+    O[n]['cranio']=peca(a)
+testa('chaz',12,46,20,6,2.2,[(28,18,'d98a86'),(29,18,'b23a4a'),(30,18,'d98a86'),(28,19,'b23a4a'),(29,19,'8e2636'),(30,19,'b23a4a'),(29,20,'b23a4a'),(30,20,'d98a86'),(29,21,'d98a86')])
+def risca(n,k,pts):
+    a=abre(n,k)
+    for x,y,h in pts:a[y,x]=cor(h)
+    O[n][k]=peca(a)
+risca('chaz','orN',[(x,22,'14125c') for x in range(34,47)]+[(45,31,'f07a90'),(44,32,'f07a90'),(43,33,'f07a90'),(42,34,'c04a78'),(46,34,'c04a78'),(45,35,'f07a90'),(44,36,'f07a90')])
 # Rilley: orelhas em pe, atras do cranio
 nN={**R(7,14,18,34),15:(18,33),16:(18,31),17:(18,30),18:(18,28),19:(18,27),20:(18,26),21:(18,26),22:(18,25),23:(18,25),24:(18,24),25:(18,24),26:(18,23),27:(20,23),28:(21,23)}
 nL={**R(6,14,35,52),15:(36,52),16:(41,52),17:(43,52),18:(45,52),19:(46,52),20:(46,52),21:(47,52),22:(48,52),23:(48,52),**R(24,28,49,52)}

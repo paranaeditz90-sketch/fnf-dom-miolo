@@ -1,12 +1,18 @@
 # Dom Miolo (mod de Friday Night Funkin', V-Slice)
 
-Mod de fã, tema Pibby. **Em construção: ainda não foi testado dentro do V-Slice.**
+Mod de fã, tema Pibby, para o V-Slice (0.8.x), pensado para jogar no celular. Música: **Reasoning**. Semana: DOM MIOLO.
+
+**Baixar e jogar:** [`jogo/dom-miolo-v0.1.1.zip`](jogo/dom-miolo-v0.1.1.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
+
+Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço, morte, tela 16:9 e 20:9). Ainda não testado num celular de verdade.
+
+- `jogo/fonte`: o que transforma arte e música em mod: `chart.py` (as setas), `scripts` (cenas, notas, barra de vida) e `empacota.py` (monta a pasta e o zip).
 
 - `musica/atirou` e `musica/segurou`: Inst, uma faixa por voz e o efeito da escolha, para cada final. Os dois são idênticos até o tiro (1:51,5).
 - `musica/mapa.json`: tempo de cada glitch, clarão, tiro e recarga, para a tela acompanhar o som.
 - `musica/ouvir`: as músicas prontas em MP3.
 - `musica/fonte`: o código que compõe, canta e mixa.
-- `arte/previa`: vídeo de 50 s juntando arte e música (com a abertura, em que o LM recarrega a escopeta), mais as folhas com todas as poses. **É montagem, não gravação do jogo.**
+- `arte/previa`: vídeo de 50 s juntando arte e música (com a abertura, em que o LM recarrega a escopeta; é de antes dos curativos e da barra de vida), mais as folhas com todas as poses. **É montagem, não gravação do jogo.**
 - `arte/mod`: personagens, cenário, notas, silhuetas e os arquivos de dados no formato do V-Slice.
 - `arte/fonte`: o código que desenha tudo. `bash arte/fonte/gera.sh PASTA_TEMP` gera `arte/mod` de novo, igualzinho.
 
@@ -16,7 +22,7 @@ Abertura do LM: `idle-arma` (parado com a arma), `abertura-recarrega` (compasso 
 
 170 BPM. Só personagem infectado tem glitch na voz.
 
-Falta fazer: o chart (as setas de verdade), os scripts das cenas (vozes roubadas, silhuetas, escolha do tiro), a cena de morte e o empacotamento. As setas da prévia são só demonstração.
+Falta fazer: efeitos de tela mais fortes, a gosma tomando a padaria na batalha final, mais infectados do lado do Miolo e a cena de morte com gore (por enquanto a morte é simples).
 
 A cena das silhuetas tem clarões de tela cheia. Eles estão marcados com `pisca: true` em `arte/mod/data/cenas/silhuetas.json`, para dar para desligar.
 

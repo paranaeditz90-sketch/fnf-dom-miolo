@@ -1,0 +1,17 @@
+import funkin.play.notes.notekind.NoteKind;
+
+// Notas do Dom Miolo: mesmo desenho (gosma), muda so de quem e a voz.
+class MioloNota extends NoteKind { public function new() { super('miolo', 'Miolo', 'miolo'); } }
+class MioloNotaLM extends NoteKind { public function new() { super('miolo-lm', 'Miolo com a voz do LM', 'miolo'); } }
+class MioloNotaChaz extends NoteKind { public function new() { super('miolo-chaz', 'Miolo com a voz do Chaz', 'miolo'); } }
+class MioloNotaRilley extends NoteKind { public function new() { super('miolo-rilley', 'Miolo com a voz da Rilley', 'miolo'); } }
+class MioloNotaUrso extends NoteKind { public function new() { super('miolo-urso', 'Miolo com a voz do Urso', 'miolo'); } }
+class MioloNotaSegurou extends NoteKind { public function new() { super('miolo-s', 'Miolo, se o LM segurar o tiro', 'miolo'); } }
+
+// Notas do jogador que nao sao do LM: quem se mexe e o dono da nota (ver scripts/songs).
+class NotaChaz extends NoteKind { public function new() { super('chaz', 'Chaz canta', null, [], true); } }
+class NotaRilley extends NoteKind { public function new() { super('rilley', 'Rilley canta', null, [], true); } }
+class NotaUrso extends NoteKind { public function new() { super('urso', 'Urso canta', null, [], true); } }
+
+// A nota da escolha: apertar atira, deixar passar poupa o Urso. Nao vale ponto e errar nao tira vida.
+class NotaTiro extends NoteKind { public function new() { super('tiro', 'Escolha: atirar ou nao', 'tiro', [], true); scoreable = false; } }

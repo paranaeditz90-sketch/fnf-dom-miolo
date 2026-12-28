@@ -59,6 +59,7 @@ function patalinhas(tipo,p,g,r,mao=1){const d=(a,l)=>V.add(p,V.mul([Math.cos(g+a
   if(tipo==='punho')return[[d(-.55*mao,r*1.35),d(-.45*mao,r*.75)],[d(-.02*mao,r*1.46),d(-.02*mao,r*.8)],[d(.5*mao,r*1.38),d(.45*mao,r*.8)]].map(l=>corda(l,1,.1));
   if(tipo==='solta')return[[d(-.4*mao,r*1.24),d(-.32*mao,r*.72)],[d(.32*mao,r*1.24),d(.26*mao,r*.74)]].map(l=>corda(l,1,.1));
   return[]}
+const CORTES={lm:[[6,7,'#b0566a'],[5,8,'#b0566a'],[4,9,'#7e3346'],[8,9,'#7e3346'],[7,10,'#b0566a'],[6,11,'#7e3346']],chaz:[[1,8,'#c98f62'],[2,8,'#e9b98c'],[3,8,'#c98f62'],[0,9,'#c98f62'],[1,9,'#fbeed8'],[2,9,'#fbeed8'],[3,9,'#e9b98c'],[4,9,'#c98f62'],[1,10,'#c98f62'],[2,10,'#e9b98c'],[3,10,'#c98f62']]};
 function tresPath(cx,cy,w,h){return[corda([[cx-w*.46,cy-h*.38],[cx-w*.05,cy-h*.5],[cx+w*.42,cy-h*.36],[cx+w*.3,cy-h*.1],[cx-w*.08,cy-h*.02]],.7,.55),corda([[cx-w*.08,cy-h*.02],[cx+w*.36,cy+h*.04],[cx+w*.46,cy+h*.28],[cx+w*.08,cy+h*.5],[cx-w*.46,cy+h*.36]],.55,.45)]}
 const POSE0={sx:1,sy:1,curva:0,corpo:[0,0],peito:0,cab:{x:0,y:0,r:0,yaw:0,pit:0,sx:1,sy:1},
   bN:{m:[50,-107],b:7,t:'solta',g:null},bL:{m:[-74,-112],b:-5,t:'solta',g:null},pN:{x:36,y:0,j:4,r:0},pL:{x:-46,y:0,j:-3,r:0},
@@ -91,7 +92,7 @@ function bicho(Q,cfg,p,x_={}){
     const t=tubo([s,md,m],r,{fade:.3}),g=o.g!=null?(FX<0?Math.PI-rad(o.g):rad(o.g)):t.dir,mm=(o.v??1)*sg,pr=(cfg.pata??17.5)*ES;return{f:[t,...pata(o.t,m,g,pr,mm)],l:o.t==='solta'&&cfg.semGarra?[]:patalinhas(o.t,m,g,pr,mm),m,g,s,md,t}};
   const bl=braco(p.bL,ombL,'L');
   const desBL=()=>{if(cfg.antesBL)cfg.antesBL(Q,bl,p,C,x_);Q.grupo(bl.f,{cor:C.longe,sombra:C.longeS??C.sombra,tinta:ti,w,sx:-4,sy:-5,rim,rimA:.75,rx,ry,linhas:bl.l,pinta:cfg.pintaBL&&(x=>cfg.pintaBL(x,bl,C))})};
-  if(!p.bL.frente)desBL();
+  if(!p.bL.frente&&p.bL.t!=='nada')desBL();
   // 3 pernas
   const perna=(o,qd)=>{const y=-(o.y||0),pe=[o.x,y],R=(cfg.perna??[29,28,25]).map(k=>k*ES),an=V.add([o.x,y],V.rot([0,-(R[2]/ES+2.5)],rad((o.r||0)*.5))),q=B(o.q?V.add(qd,o.q):qd),im=q=>[(q[0]-(p.wx||0))/ES/FX,(q[1]-(p.wy||0))/ES],jo=V.add(V.mix(im(q),an,.55),[-(o.j||0),o.jy||0]);
     const t=tubo([q,M(jo),M(an)],R,{fade:.35}),rr=cfg.pe??[35,19],pv=[o.x+(o.piv??22),y],rot=a=>{const v=V.rot(V.sub(a,pv),rad(o.r||0)),r=[pv[0]+v[0],pv[1]+v[1]];if(a[2]!=null)r[2]=a[2];if(a[3]!=null)r[3]=a[3];return r};
@@ -110,12 +111,12 @@ function bicho(Q,cfg,p,x_={}){
       if(cfg.pintaT)cfg.pintaT(x,B,C,p,ES);
       const g=B([0,-190]);x.save();x.globalAlpha=.75;x.fillStyle=C.sombra;x.fill(p2d(map(curva([[-80,-215],[80,-215],[70,-176],[30,-164],[-20,-166],[-52,-176]],true,3),B)));x.restore();
       if(cfg.tres!==0&&!Q.px){x.fillStyle=C.tres;x.globalAlpha=cfg.nome==='lm'?.92:1;for(const l of tresPath((cfg.tresP??[-25,-150])[0]+p.peito*7,(cfg.tresP??[-25,-150])[1],...(cfg.tresT??[25,33])))x.fill(traco(map(l,B),cfg.tresW??3.5,{fechada:false}));x.globalAlpha=1}}});
-  if(Q.px&&cfg.tres!==0){const[X,Y]=Q.cel(B(V.add(cfg.tresP??[-25,-150],[p.peito*7,0]))),c=cor32(C.tres),ok=[cor32(C.pelo),cor32(C.sombra)];(TRES[cfg.nome]??TRES.outros).forEach((l,j)=>[...l].forEach((k,i)=>{if(k==='#'&&ok.includes(Q.ve(X+i-1,Y+j-2)))Q.bota(X+i-1,Y+j-2,c)}))}
+  if(Q.px&&cfg.tres!==0){const[X,Y]=Q.cel(B(V.add(cfg.tresP??[-25,-150],[p.peito*7,0]))),c=cor32(C.tres),ok=[cor32(C.pelo),cor32(C.sombra)];(TRES[cfg.nome]??TRES.outros).forEach((l,j)=>[...l].forEach((k,i)=>{if(k==='#'&&ok.includes(Q.ve(X+i-1,Y+j-2)))Q.bota(X+i-1,Y+j-2,c)}));for(const[dx,dy,h]of CORTES[cfg.nome]??[])if(ok.includes(Q.ve(X+dx,Y+dy)))Q.bota(X+dx,Y+dy,cor32(h))}  // arranhoes leves na barriga
   if(cfg.bota)Q.grupo([N.f[1]],{cor:C.pelo,sombra:C.sombra,tinta:ti,w,sx:-7,sy:-6,rim,rimA:.85,rx,ry});
-  if(x_.entre)x_.entre(Q,{B,bl,ombN});
-  if(p.bL.frente)desBL();
+  if(x_.entre)x_.entre(Q,{B,G,bl,ombN,ombL});
+  if(p.bL.frente&&p.bL.t!=='nada')desBL();
   // 5 braco da frente (se nao cobre o rosto)
-  const bn=braco(p.bN,ombN,'N'),desBN=()=>{Q.grupo(bn.f,{cor:C.pelo,sombra:C.sombra,tinta:ti,w,sx:-5,sy:-6,rim,rimA:.7,rx,ry,linhas:bn.l,pinta:cfg.pintaBN&&(x=>cfg.pintaBN(x,bn,C,ES,p))});if(cfg.depoisBN)cfg.depoisBN(Q,bn,p,C,ES)};
+  const bn=braco(p.bN,ombN,'N'),desBN=()=>{if(p.bN.t==='nada')return;Q.grupo(bn.f,{cor:C.pelo,sombra:C.sombra,tinta:ti,w,sx:-5,sy:-6,rim,rimA:.7,rx,ry,linhas:bn.l,pinta:cfg.pintaBN&&(x=>cfg.pintaBN(x,bn,C,ES,p))});if(cfg.depoisBN)cfg.depoisBN(Q,bn,p,C,ES)};
   if(!p.bN.cima||Q.px)desBN();
   // 6 cabeca
   if(Q.px&&PELE[cfg.nome]){if(p.so)Q.P.fill(0);const nn=corpo(nk),K=cabecaPx(Q,cfg,p,x_,G(V.add(nn,[hd.x,hd.y])),qx);return{B,hp,bn,bl,ombN,ombL,cab:K}}

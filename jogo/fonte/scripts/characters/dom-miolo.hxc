@@ -1,0 +1,85 @@
+import funkin.graphics.FunkinSprite;
+import funkin.play.character.SparrowCharacter;
+import funkin.Paths;
+
+/**
+ * Dom Miolo. Quando canta com voz roubada, uma segunda folha (o dono da voz aparecendo no glitch) vai por cima, quadro a quadro.
+ * Ela e desenhada logo depois do corpo, dentro do mesmo draw, entao nunca descasa.
+ */
+class DomMioloCharacter extends SparrowCharacter
+{
+  var folhas:Array<Dynamic> = [];
+  var nomes:Array<String> = [];
+
+  // o script da musica mexe nestes tres
+  public var voz:String = '';        // 'chaz', 'rilley', 'lm', 'urso', 'miolo' ou '' (nenhuma folha por cima)
+  public var silhueta:Bool = false;  // cena das silhuetas
+  public var neg:Bool = false;       // silhueta em fundo preto
+
+  var aquece:Int = 0;
+
+  function new()
+  {
+    super('dom-miolo');
+  }
+
+  override function onCreate(event):Void
+  {
+    super.onCreate(event);
+    if (folhas.length > 0) return;
+    for (v in ['chaz', 'rilley', 'lm', 'urso', 'miolo']) carrega(v, 'characters/dom-miolo-voz-' + v);
+    for (v in ['chaz', 'rilley', 'lm', 'miolo']) carrega('neg-' + v, 'silhueta/dom-miolo-neg-' + v);
+    aquece = 3;
+  }
+
+  function carrega(nome:String, caminho:String):Void
+  {
+    var s = new FunkinSprite(0, 0);
+    s.frames = Paths.getSparrowAtlas(caminho, 'shared');
+    for (a in _data.animations) s.animation.addByPrefix(a.name, a.prefix, 24, false);
+    s.antialiasing = false;
+    s.active = false;
+    folhas.push(s);
+    nomes.push(nome);
+  }
+
+  // qual folha vai por cima agora
+  function escolhe(nome:String):Dynamic
+  {
+    // cantando usa a voz da nota; parado so mostra alguma coisa na silhueta (o contorno dele com glitch)
+    var v = nome.substr(0, 4) == 'sing' ? voz : (silhueta ? 'miolo' : '');
+    if (v == '') return null;
+    if (neg)
+    {
+      var i = nomes.indexOf('neg-' + v);
+      if (i >= 0 && folhas[i].animation.getByName(nome) != null) return folhas[i];
+    }
+    var j = nomes.indexOf(v);
+    return j < 0 ? null : folhas[j];
+  }
+
+  override function draw():Void
+  {
+    super.draw();
+    if (aquece > 0)
+    {
+      // sobe as folhas para a placa de video no comeco, para nao engasgar no meio da musica
+      aquece = aquece - 1;
+      for (s in folhas) { s.animation.play('singLEFT', true); s.setPosition(x, y); s.scale.set(scale.x, scale.y); s.updateHitbox(); s.alpha = 0.004; s.draw(); s.alpha = 1; }
+      return;
+    }
+    if (!visible || alpha <= 0) return;
+    var a = animation.curAnim;
+    if (a == null) return;
+    var atual = escolhe(a.name);
+    if (atual == null) return;
+    var b = atual.animation.getByName(a.name);
+    if (b == null || a.curFrame >= b.frames.length) return;
+    atual.animation.frameIndex = b.frames[a.curFrame];
+    if (atual.scale.x != scale.x) { atual.scale.set(scale.x, scale.y); atual.updateHitbox(); }
+    atual.setPosition(x, y);
+    atual.scrollFactor.set(scrollFactor.x, scrollFactor.y);
+    atual.alpha = alpha;
+    atual.draw();
+  }
+}
