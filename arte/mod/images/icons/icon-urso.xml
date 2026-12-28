@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="icon-urso.png">
+	<SubTexture name="idle0000" x="43" y="2" width="39" height="35" frameX="0" frameY="-2" frameWidth="40" frameHeight="40"/>
+	<SubTexture name="losing0000" x="2" y="2" width="39" height="39" frameX="0" frameY="0" frameWidth="40" frameHeight="40"/>
+</TextureAtlas>

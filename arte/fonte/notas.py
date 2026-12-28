@@ -3,7 +3,7 @@ import sys,os,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np;from PIL import Image;from scipy import ndimage as nd;from folha import empacota
 T=sys.argv[1];AQ=os.path.dirname(os.path.abspath(__file__));D=AQ+'/../mod/images/notas/';os.makedirs(D,exist_ok=True)
 LA=['Left','Down','Up','Right'];G=4;n=40;A=lambda f:np.array(Image.open(f).convert('RGBA'))
-MK=A(T+'/mascaras.png')[...,3];COR=np.array([[196,140,236],[92,150,255],[96,214,120],[250,104,84]])
+MK=A(AQ+'/notas_mascaras.png')[...,3];COR=np.array([[196,140,236],[92,150,255],[96,214,120],[250,104,84]])
 col=np.array(Image.open(AQ+'/colagens/miolo.png').convert('RGB'))
 def grade(i):m=MK[:,160*i:160*i+160]/255.;return m.reshape(n,G,n,G).mean((1,3))>.5
 def borda(m,r,k=1.):                                                    # borda em pixel: come e cresce em degraus de 1 px da grade, em grupos
@@ -33,7 +33,7 @@ def circuito(m,seed):                                                   # caminh
         for a,b in(p[0],p[-1]):c[a,b]=1
         t+=1
     return c
-def up(a,g=G):return np.repeat(np.repeat(a,g,0),g,1)
+def up(a):return a                                                       # guardado no tamanho real: 1 px da folha = 1 bloco; quem amplia e o jogo (isPixel)
 def nota(i,q):
     m=grade(i);r=np.random.default_rng(50+i*10+q);b=borda(m,r);c=circuito(m,300+i)*m;o=np.zeros((n,n,4),np.uint8);o[b]=(12,10,16,255)
     dentro=nd.binary_erosion(m,iterations=1);k=(232,228,236);cor=(np.array(k)*.45+COR[i]*.55)
@@ -68,9 +68,9 @@ def rabo():                                                             # 8 colu
             if x in(2,10):
                 for g in gap:o[g:g+r.integers(2,5),i*2*W+x]=0
             for g in r.integers(0,H-5,2):o[g:g+r.integers(2,5),i*2*W+x]=(12,10,16,255) if x not in(2,10) else o[g:g+1,i*2*W+x]
-            fim=int(H*.5+r.integers(-6,11)) if x not in(5,6) else int(H*(.8 if x==5 else .72));fim=min(fim,int(H*.88));y=slice(0,fim);o[y,(i*2+1)*W+x]=o[y,i*2*W+x]
+            fim=int(H*.5+r.integers(-6,11)) if x not in(5,6) else int(H*(.8 if x==5 else .72));fim=min(H-1,round(fim*1.12));y=slice(0,fim);o[y,(i*2+1)*W+x]=o[y,i*2*W+x]
             o[:4,(i*2+1)*W+x]=(*t,255)
-            if fim<H*.8 and r.random()<.7:g=fim+r.integers(1,4);o[g:min(g+r.integers(1,4),int(H*.88)),(i*2+1)*W+x]=(12,10,16,255)
+            if fim<H*.9 and r.random()<.7:g=fim+r.integers(1,4);o[g:min(g+r.integers(1,4),H-1),(i*2+1)*W+x]=(12,10,16,255)
     return up(o)
 R=[]
 R.append(empacota([(f'note{l}',[(A(f'{T}/lm_nota{i}.png'),1)]) for i,l in enumerate(LA)],D+'lm-notas'))
@@ -79,17 +79,10 @@ R.append(empacota([(f'note{l}',[(nota(i,q),2) for q in range(4)]) for i,l in enu
 R.append(empacota([(f'static{l}',[(receptor(i,'static',q),2) for q in range(4)]) for i,l in enumerate(LA)]+[(f'press{l}',[(receptor(i,'press',q),1) for q in range(2)]) for i,l in enumerate(LA)]+[(f'confirm{l}',[(receptor(i,'confirm',q),1) for q in range(4)]) for i,l in enumerate(LA)],D+'miolo-receptores'))
 Image.fromarray(A(T+'/lm_rabo.png')).save(D+'lm-rabo.png');Image.fromarray(rabo()).save(D+'miolo-rabo.png')
 for r in R:print(r)
+ES=dict(lm=5.2,miolo=2.6)                                              # LM: seta de 20 px; Miolo: 40 blocos; as duas dao 104 na tela
 E2=lambda pf,l,**k:dict(prefix=f'{pf}{l}',**k)
 for q,nome in(('lm','LM'),('miolo','Dom Miolo')):
-    d=dict(version='1.1.0',name=f'{nome} (O Gosto do Miolo)',author='LM',fallback='funkin',assets=dict(note=dict(assetPath=f'shared:notas/{q}-notas',scale=.65,animated=q=='miolo',data={l.lower():E2('note',l,frameRate=24,looped=True) for l in LA}),
-      noteStrumline=dict(assetPath=f'shared:notas/{q}-receptores',scale=.65,data={f'{l.lower()}{k}':E2(p,l,frameRate=24,looped=k in('Static','ConfirmHold')) for l in LA for k,p in(('Static','static'),('Press','press'),('Confirm','confirm'),('ConfirmHold','confirm'))}),
-      holdNote=dict(assetPath=f'shared:notas/{q}-rabo',scale=1.,isPixel=False,data={})))
+    d=dict(version='1.1.0',name=f'{nome} (O Gosto do Miolo)',author='LM',fallback='funkin',assets=dict(note=dict(assetPath=f'shared:notas/{q}-notas',scale=ES[q],isPixel=True,animated=q=='miolo',data={l.lower():E2('note',l,frameRate=24,looped=True) for l in LA}),
+      noteStrumline=dict(assetPath=f'shared:notas/{q}-receptores',scale=ES[q],isPixel=True,data={f'{l.lower()}{k}':E2(p,l,frameRate=24,looped=k in('Static','ConfirmHold')) for l in LA for k,p in(('Static','static'),('Press','press'),('Confirm','confirm'),('ConfirmHold','confirm'))}),
+      holdNote=dict(assetPath=f'shared:notas/{q}-rabo',scale=dict(lm=5.2,miolo=4.)[q],isPixel=True,data={})))
     os.makedirs(AQ+'/../mod/data/notestyles',exist_ok=True);json.dump(d,open(AQ+f'/../mod/data/notestyles/{q}.json','w'),indent=2,ensure_ascii=False)
-# folha de conferencia
-v=Image.new('RGB',(1500,760),(96,104,118));P=lambda a,x,y,e=1.:(lambda i:v.paste(i,(int(x),int(y)),i))((lambda i:i.resize((int(i.width*e),int(i.height*e)),1))(Image.fromarray(a)))
-for i in range(4):
-    P(A(f'{T}/lm_nota{i}.png'),i*170+5,5);P(A(f'{T}/lm_static{i}.png'),i*170+5,175);P(A(f'{T}/lm_confirm{i}_0.png'),i*170-20,330);P(nota(i,i),760+i*170,5);P(receptor(i,'static',i),760+i*170,175);P(receptor(i,'confirm',i),730+i*170,330)
-for j,q in enumerate(('lm','miolo')):
-    b=A(D+q+'-rabo.png');W=52
-    for i in range(4):P(b[:,i*2*W:(i*2+1)*W],60+j*755+i*170,545);P(b[:,(i*2+1)*W:(i*2+2)*W],60+j*755+i*170,545+b.shape[0]-1)
-v.save(T+'/notas.png')

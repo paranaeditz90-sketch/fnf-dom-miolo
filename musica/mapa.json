@@ -22,6 +22,20 @@
    "dur_ms": 176
   },
   {
+   "ms": 4941,
+   "compasso": 3,
+   "passo": 8,
+   "tipo": "abertura_ferrolho_tras",
+   "dur_ms": 353
+  },
+  {
+   "ms": 5294,
+   "compasso": 3,
+   "passo": 12,
+   "tipo": "abertura_ferrolho_frente",
+   "dur_ms": 353
+  },
+  {
    "ms": 11029,
    "compasso": 7,
    "passo": 13,

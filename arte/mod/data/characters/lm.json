@@ -1,12 +1,12 @@
 {
   "version": "1.0.2",
   "name": "LM",
-  "renderType": "multisparrow",
+  "renderType": "sparrow",
   "assetPath": "characters/lm",
-  "scale": 1.25,
+  "scale": 8,
   "healthIcon": {
     "id": "lm",
-    "isPixel": false,
+    "isPixel": true,
     "scale": 1.0,
     "flipX": false,
     "offsets": [
@@ -26,7 +26,7 @@
     0
   ],
   "flipX": true,
-  "isPixel": false,
+  "isPixel": true,
   "animations": [
     {
       "name": "idle",
@@ -206,8 +206,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/lm-escopeta"
+      "looped": false
     },
     {
       "name": "mira-hold",
@@ -217,8 +216,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": true,
-      "assetPath": "characters/lm-escopeta"
+      "looped": true
     },
     {
       "name": "atira",
@@ -228,8 +226,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/lm-escopeta"
+      "looped": false
     },
     {
       "name": "recarrega",
@@ -239,8 +236,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/lm-escopeta"
+      "looped": false
     },
     {
       "name": "recarrega-hold",
@@ -250,8 +246,37 @@
         0
       ],
       "frameRate": 24,
-      "looped": true,
-      "assetPath": "characters/lm-escopeta"
+      "looped": true
+    },
+    {
+      "name": "idle-arma",
+      "prefix": "LM armado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "abertura-recarrega",
+      "prefix": "LM abre recarga",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "abertura-guarda",
+      "prefix": "LM abre guarda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
     },
     {
       "name": "abaixa",
@@ -261,8 +286,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/lm-escopeta"
+      "looped": false
     }
   ]
 }

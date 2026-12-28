@@ -6,7 +6,8 @@
   "assets": {
     "note": {
       "assetPath": "shared:notas/miolo-notas",
-      "scale": 0.65,
+      "scale": 2.6,
+      "isPixel": true,
       "animated": true,
       "data": {
         "left": {
@@ -33,7 +34,8 @@
     },
     "noteStrumline": {
       "assetPath": "shared:notas/miolo-receptores",
-      "scale": 0.65,
+      "scale": 2.6,
+      "isPixel": true,
       "data": {
         "leftStatic": {
           "prefix": "staticLeft",
@@ -119,8 +121,8 @@
     },
     "holdNote": {
       "assetPath": "shared:notas/miolo-rabo",
-      "scale": 1.0,
-      "isPixel": false,
+      "scale": 4.0,
+      "isPixel": true,
       "data": {}
     }
   }

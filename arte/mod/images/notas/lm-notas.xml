@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="lm-notas.png">
-	<SubTexture name="noteLeft0000" x="2" y="2" width="131" height="136" frameX="-17" frameY="-12" frameWidth="160" frameHeight="160"/>
-	<SubTexture name="noteDown0000" x="135" y="2" width="136" height="131" frameX="-12" frameY="-12" frameWidth="160" frameHeight="160"/>
-	<SubTexture name="noteUp0000" x="273" y="2" width="136" height="131" frameX="-12" frameY="-17" frameWidth="160" frameHeight="160"/>
-	<SubTexture name="noteRight0000" x="411" y="2" width="131" height="136" frameX="-12" frameY="-12" frameWidth="160" frameHeight="160"/>
+	<SubTexture name="noteLeft0000" x="2" y="2" width="18" height="18" frameX="-1" frameY="-1" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="noteDown0000" x="22" y="2" width="18" height="18" frameX="-1" frameY="-1" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="noteUp0000" x="42" y="2" width="18" height="18" frameX="-1" frameY="-1" frameWidth="20" frameHeight="20"/>
+	<SubTexture name="noteRight0000" x="62" y="2" width="18" height="18" frameX="-1" frameY="-1" frameWidth="20" frameHeight="20"/>
 </TextureAtlas>

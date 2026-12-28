@@ -1,7 +1,7 @@
 {
   "version": "1.0.2",
   "name": "Padaria do Miolo",
-  "cameraZoom": 0.72,
+  "cameraZoom": 0.75,
   "directory": "shared",
   "props": [
     {
@@ -13,35 +13,35 @@
       ],
       "zIndex": 10,
       "scale": [
-        1,
-        1
+        8,
+        8
       ],
       "scroll": [
         0.9,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0
     },
     {
       "name": "tv",
       "assetPath": "padaria/tv",
       "position": [
-        1649.0,
-        150
+        1647.0,
+        144
       ],
       "zIndex": 12,
       "scale": [
-        1,
-        1
+        8,
+        8
       ],
       "scroll": [
         0.9,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0,
       "animType": "sparrow",
       "animations": [
@@ -62,20 +62,20 @@
       "name": "prateleiras",
       "assetPath": "padaria/prateleiras",
       "position": [
-        699.0,
+        695.0,
         120
       ],
       "zIndex": 14,
       "scale": [
-        1,
-        1
+        8,
+        8
       ],
       "scroll": [
         0.9,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0
     },
     {
@@ -151,19 +151,19 @@
       "assetPath": "padaria/chao",
       "position": [
         -200,
-        808
+        804
       ],
       "zIndex": 20,
       "scale": [
-        1,
-        1
+        8,
+        8
       ],
       "scroll": [
         1,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0
     },
     {
@@ -171,19 +171,19 @@
       "assetPath": "padaria/balcao",
       "position": [
         903.6,
-        430
+        424
       ],
       "zIndex": 30,
       "scale": [
-        1,
-        1
+        8,
+        8
       ],
       "scroll": [
         0.96,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0
     },
     {
@@ -263,15 +263,15 @@
       ],
       "zIndex": 40,
       "scale": [
-        4,
-        4
+        8,
+        8
       ],
       "scroll": [
         0.9,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0,
       "blend": "add"
     },
@@ -318,15 +318,15 @@
       ],
       "zIndex": 200,
       "scale": [
-        4,
-        4
+        8,
+        8
       ],
       "scroll": [
         1,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0,
       "blend": "add"
     },
@@ -334,20 +334,20 @@
       "name": "poeira",
       "assetPath": "padaria/poeira",
       "position": [
-        -129.5,
-        100
+        -131.5,
+        96
       ],
       "zIndex": 210,
       "scale": [
-        4,
-        4
+        8,
+        8
       ],
       "scroll": [
         1.05,
         1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0,
       "blend": "add",
       "animType": "sparrow",
@@ -369,40 +369,40 @@
       "name": "frente",
       "assetPath": "padaria/frente",
       "position": [
-        -247.5,
-        -126.0
+        -249.5,
+        -128.0
       ],
       "zIndex": 220,
       "scale": [
-        2,
-        2
+        8,
+        8
       ],
       "scroll": [
         1.25,
         1.1
       ],
       "alpha": 1.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0
     },
     {
       "name": "escuro",
       "assetPath": "padaria/escuro",
       "position": [
-        -350,
-        -150
+        -352,
+        -152
       ],
       "zIndex": 300,
       "scale": [
-        4,
-        4
+        8,
+        8
       ],
       "scroll": [
         1,
         1
       ],
       "alpha": 0.0,
-      "isPixel": false,
+      "isPixel": true,
       "danceEvery": 0
     }
   ],

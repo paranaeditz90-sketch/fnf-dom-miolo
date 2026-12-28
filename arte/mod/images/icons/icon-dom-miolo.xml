@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="icon-dom-miolo.png">
+	<SubTexture name="idle0000" x="886" y="2" width="133" height="144" frameX="-11" frameY="-1" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="idle0001" x="886" y="2" width="133" height="144" frameX="-11" frameY="-1" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="idle0002" x="610" y="2" width="132" height="149" frameX="-12" frameY="0" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="idle0003" x="610" y="2" width="132" height="149" frameX="-12" frameY="0" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="idle0004" x="744" y="2" width="140" height="147" frameX="-4" frameY="-1" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="idle0005" x="744" y="2" width="140" height="147" frameX="-4" frameY="-1" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0000" x="306" y="2" width="150" height="111" frameX="0" frameY="-36" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0001" x="306" y="2" width="150" height="111" frameX="0" frameY="-36" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0002" x="458" y="2" width="150" height="109" frameX="0" frameY="-36" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0003" x="458" y="2" width="150" height="109" frameX="0" frameY="-36" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0004" x="154" y="2" width="150" height="116" frameX="0" frameY="-34" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0005" x="154" y="2" width="150" height="116" frameX="0" frameY="-34" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0006" x="2" y="2" width="150" height="118" frameX="0" frameY="-32" frameWidth="150" frameHeight="150"/>
+	<SubTexture name="losing0007" x="2" y="2" width="150" height="118" frameX="0" frameY="-32" frameWidth="150" frameHeight="150"/>
+</TextureAtlas>

@@ -28,7 +28,8 @@ for f in sorted(glob.glob(M+'data/**/*.json',recursive=True)):
         for a in d['animations']:tem(a.get('assetPath',d['assetPath']),a['prefix'],r)
         nm={a['name'] for a in d['animations']};falta={'idle','singLEFT','singDOWN','singUP','singRIGHT'}-nm
         if falta:er.append(('faltam',r,falta))
-        ic=M+'images/icons/icon-'+d['healthIcon']['id']+'.png';print(r,len(nm),'animacoes; icone',Image.open(ic).size if os.path.exists(ic) else 'NAO FEITO')
+        ic='icons/icon-'+d['healthIcon']['id'];[tem(ic,k,r) for k in('idle','losing')];print(r,len(nm),'animacoes; escala',d['scale'])
+        if not(d['isPixel'] and d['healthIcon']['isPixel']):er.append(('sem isPixel',r))
     if '/stages/' in f:
         for p in d['props']:
             if p.get('animations'):[tem(p['assetPath'],a['prefix'],r) for a in p['animations']]
@@ -51,4 +52,9 @@ for c in('lm','chaz','rilley','urso','dom-miolo'):
             im=quadro(o[n])[...,3]>127;y=np.nonzero(im.any(1))[0][-1];xs=np.nonzero(im[max(0,y-9):y+1].any(0))[0];vis[k]=1;L.append((y,xs[0],xs[-1],n))
     ys=np.array([l[0] for l in L]);print(f'pes {c}: base y {ys.min()}..{ys.max()} (moda {np.bincount(ys).argmax()}) em {len(L)} desenhos; fora da moda >2px:',[l[3] for l in L if abs(l[0]-np.bincount(ys).argmax())>2][:12])
 print(f'{nf} folhas, {nq} quadros, {pt/1e6:.0f} MB de textura se TUDO carregar junto');print('tocam a borda da tela do quadro (possivel corte):',len(corte));[print('  ',c) for c in corte[:40]]
+# pixel art de verdade? nada de borrado (alfa so 0 ou 255) e poucas cores por folha de personagem limpo
+for b,o in cache.items():
+    F=next(iter(o.values()))[0];al=F[...,3];meio=((al>0)&(al<255)).mean()
+    if meio>0 and not b.startswith('padaria/poeira'):er.append(('alfa parcial',b,round(100*meio,3)))
+    if b in('characters/lm','characters/chaz','characters/rilley','characters/urso'):print(b,'cores:',len(np.unique(F[al>0][:,:3],axis=0)))
 print('ERROS:',er or 'nenhum')

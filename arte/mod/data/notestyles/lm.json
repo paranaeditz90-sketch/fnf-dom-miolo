@@ -6,7 +6,8 @@
   "assets": {
     "note": {
       "assetPath": "shared:notas/lm-notas",
-      "scale": 0.65,
+      "scale": 5.2,
+      "isPixel": true,
       "animated": false,
       "data": {
         "left": {
@@ -33,7 +34,8 @@
     },
     "noteStrumline": {
       "assetPath": "shared:notas/lm-receptores",
-      "scale": 0.65,
+      "scale": 5.2,
+      "isPixel": true,
       "data": {
         "leftStatic": {
           "prefix": "staticLeft",
@@ -119,8 +121,8 @@
     },
     "holdNote": {
       "assetPath": "shared:notas/lm-rabo",
-      "scale": 1.0,
-      "isPixel": false,
+      "scale": 5.2,
+      "isPixel": true,
       "data": {}
     }
   }

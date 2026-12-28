@@ -136,11 +136,16 @@ VL*=voc*curva([(0,0),(27.9,0),(28,2),(43.9,2),(44,1),(59.9,1),(60,0),(79.9,0),(8
 # a resposta: tiro ou ar
 EF={e:np.zeros((N,2),'float32') for e in IN}; ti=ler('sons/escopeta_tiro_lensflare.mp3'); ti=ti/abs(ti).max(); ti=ti[max(0,int(np.argmax(np.abs(ti)>.05))-44):].copy(); ti[:44]*=np.linspace(0,1,44); y=np.zeros(N,'float32'); i=ix(B(79)); y[i:i+len(ti)]=ti; y=np.stack([y]*2,1); y=fx(y,LowShelfFilter(120,6),Distortion(6))*.55; EF['atirou']+=y+fx(y,Reverb(room_size=.9,damping=.3,wet_level=1,dry_level=0,width=1))*.5*curva([(0,0),(79+5.5/16,0),(79+7.3/16,-11),(108,-11)])
 # ele recarrega no tempo: ferrolho pra tras no 3, pra frente no 4, e o refrao cai no 1
-bo=ler('sons/escopeta_bombeada_lensflare.mp3'); bo=bo/abs(bo).max(); y=np.zeros(N,'float32')
-for a_,z_,bate,passo in((.02,.40,.160,8),(.42,.84,.636,12)):
-    p=bo[int(a_*SR):int(z_*SR)].copy(); p[:200]*=np.linspace(0,1,200); p[-900:]*=np.linspace(1,0,900); j=ix(B(79)+passo)-int((bate-a_)*SR); y[j:j+len(p)]+=p
-p=ler('sons/escopeta_cartucho_lensflare.mp3'); p=p/abs(p).max(); j=ix(B(79)+14)-int(.198*SR); y[j:j+len(p)]+=p*.3
-y=fx(y,HighpassFilter(90),PeakFilter(180,4,.8),PeakFilter(2600,3,.8),Compressor(-18,3,3,60))*1.05; EF['atirou']+=y+fx(y,Reverb(room_size=.55,damping=.4,wet_level=1,dry_level=0,width=1))*.16
+def recarga(b,som=1.05,sala_=.16):                       # ferrolho pra tras no passo 8, pra frente no 12, cartucho no chao no 14
+    bo=ler('sons/escopeta_bombeada_lensflare.mp3'); bo=bo/abs(bo).max(); y=np.zeros(N,'float32')
+    for a_,z_,bate,passo in((.02,.40,.160,8),(.42,.84,.636,12)):
+        p=bo[int(a_*SR):int(z_*SR)].copy(); p[:200]*=np.linspace(0,1,200); p[-900:]*=np.linspace(1,0,900); j=ix(B(b)+passo)-int((bate-a_)*SR); y[j:j+len(p)]+=p
+    p=ler('sons/escopeta_cartucho_lensflare.mp3'); p=p/abs(p).max(); j=ix(B(b)+14)-int(.198*SR); y[j:j+len(p)]+=p*.3
+    y=fx(y,HighpassFilter(90),PeakFilter(180,4,.8),PeakFilter(2600,3,.8),Compressor(-18,3,3,60))*som; return y+fx(y,Reverb(room_size=.55,damping=.4,wet_level=1,dry_level=0,width=1))*sala_
+EF['atirou']+=recarga(79)
+# abertura: LM ja entra com a arma na mao e recarrega antes de a batida cair (compasso 3 -> 4). Vai no Inst, igual nos dois finais
+y=recarga(3,.8,.22); marca(B(3)+8,'abertura_ferrolho_tras',4); marca(B(3)+12,'abertura_ferrolho_frente',4)
+for e in IN: IN[e]=IN[e]+y
 marca(B(79),'tiro',0,final='atirou'); marca(B(79)+8,'recarga_ferrolho_tras',4,final='atirou'); marca(B(79)+12,'recarga_ferrolho_frente',2,final='atirou'); marca(B(79)+14,'cartucho_no_chao',0,final='atirou')
 q=sg(B(79)+2,14); L=q.stop-q.start; EF['atirou'][q]+=f32(np.sin(2*np.pi*3520*np.arange(L)/SR)*np.minimum(1,np.arange(L)/9000)*np.linspace(1,.2,L)*.018)[:,None]                    # zumbido no ouvido
 so_=ler('bancos/male2__long_tones__inhaled__m2_long_inhaled_o.wav')[int(.35*SR):int(1.45*SR)][::-1]; so_=np.interp(np.arange(0,len(so_)-1,1.5),np.arange(len(so_)),so_); so_=so_/np.sqrt((so_**2).mean())*np.linspace(1,0,len(so_))**1.3*np.minimum(1,np.arange(len(so_))/2500); y=np.zeros(N,'float32'); y[i:i+len(so_)]=so_*.07; EF['segurou']+=sala(np.stack([y]*2,1),.4,.7)                    # ele solta o ar

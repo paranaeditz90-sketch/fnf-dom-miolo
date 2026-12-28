@@ -1,12 +1,12 @@
 {
   "version": "1.0.2",
   "name": "Dom Miolo",
-  "renderType": "multisparrow",
+  "renderType": "sparrow",
   "assetPath": "characters/dom-miolo",
-  "scale": 1.33333,
+  "scale": 2.66667,
   "healthIcon": {
     "id": "dom-miolo",
-    "isPixel": false,
+    "isPixel": true,
     "scale": 1.0,
     "flipX": false,
     "offsets": [
@@ -26,7 +26,7 @@
     0
   ],
   "flipX": false,
-  "isPixel": false,
+  "isPixel": true,
   "animations": [
     {
       "name": "idle",
@@ -106,8 +106,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/dom-miolo-2"
+      "looped": false
     },
     {
       "name": "singUP-hold",
@@ -117,8 +116,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": true,
-      "assetPath": "characters/dom-miolo-2"
+      "looped": true
     },
     {
       "name": "singUP-end",
@@ -128,8 +126,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/dom-miolo-2"
+      "looped": false
     },
     {
       "name": "singRIGHT",
@@ -139,8 +136,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/dom-miolo-2"
+      "looped": false
     },
     {
       "name": "singRIGHT-hold",
@@ -150,8 +146,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": true,
-      "assetPath": "characters/dom-miolo-2"
+      "looped": true
     },
     {
       "name": "singRIGHT-end",
@@ -161,8 +156,7 @@
         0
       ],
       "frameRate": 24,
-      "looped": false,
-      "assetPath": "characters/dom-miolo-2"
+      "looped": false
     }
   ]
 }

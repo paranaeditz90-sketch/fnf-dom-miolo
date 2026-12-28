@@ -1,92 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="rilley.png">
-	<SubTexture name="Rilley parado0000" x="2" y="1872" width="285" height="348" frameX="-133" frameY="-135" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0001" x="2" y="1872" width="285" height="348" frameX="-133" frameY="-135" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0002" x="1484" y="2215" width="290" height="341" frameX="-128" frameY="-142" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0003" x="1484" y="2215" width="290" height="341" frameX="-128" frameY="-142" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0004" x="287" y="1162" width="293" height="356" frameX="-128" frameY="-127" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0005" x="287" y="1162" width="293" height="356" frameX="-128" frameY="-127" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0006" x="300" y="798" width="292" height="362" frameX="-130" frameY="-121" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0007" x="300" y="798" width="292" height="362" frameX="-130" frameY="-121" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0008" x="582" y="1519" width="288" height="351" frameX="-133" frameY="-132" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0009" x="582" y="1519" width="288" height="351" frameX="-133" frameY="-132" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0010" x="866" y="2215" width="284" height="343" frameX="-136" frameY="-140" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0011" x="866" y="2215" width="284" height="343" frameX="-136" frameY="-140" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0012" x="594" y="1160" width="282" height="357" frameX="-141" frameY="-126" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0013" x="594" y="1160" width="282" height="357" frameX="-141" frameY="-126" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0014" x="760" y="424" width="281" height="366" frameX="-142" frameY="-117" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0015" x="760" y="424" width="281" height="366" frameX="-142" frameY="-117" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley parado0016" x="879" y="1154" width="283" height="357" frameX="-137" frameY="-126" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0000" x="1514" y="786" width="331" height="364" frameX="-38" frameY="-119" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0001" x="1601" y="1152" width="329" height="357" frameX="-43" frameY="-126" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0002" x="2" y="2561" width="330" height="333" frameX="-55" frameY="-150" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0003" x="574" y="2560" width="331" height="338" frameX="-56" frameY="-145" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0004" x="574" y="2560" width="331" height="338" frameX="-56" frameY="-145" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0005" x="1164" y="1512" width="340" height="351" frameX="-54" frameY="-132" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0006" x="1164" y="1512" width="340" height="351" frameX="-54" frameY="-132" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0007" x="1135" y="1865" width="340" height="348" frameX="-53" frameY="-135" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0008" x="1135" y="1865" width="340" height="348" frameX="-53" frameY="-135" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta esquerda0009" x="1135" y="1865" width="340" height="348" frameX="-53" frameY="-135" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura esquerda0000" x="1601" y="1511" width="333" height="352" frameX="-52" frameY="-131" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura esquerda0001" x="1601" y="1511" width="333" height="352" frameX="-52" frameY="-131" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura esquerda0002" x="1601" y="1511" width="333" height="352" frameX="-52" frameY="-131" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura esquerda0003" x="1152" y="2215" width="330" height="342" frameX="-57" frameY="-141" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura esquerda0004" x="1152" y="2215" width="330" height="342" frameX="-57" frameY="-141" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura esquerda0005" x="1152" y="2215" width="330" height="342" frameX="-57" frameY="-141" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta esquerda0000" x="289" y="1872" width="291" height="345" frameX="-108" frameY="-138" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta esquerda0001" x="594" y="798" width="283" height="360" frameX="-128" frameY="-123" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0000" x="1572" y="2821" width="325" height="230" frameX="-82" frameY="-253" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0001" x="324" y="2900" width="317" height="243" frameX="-88" frameY="-240" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0002" x="1572" y="3053" width="306" height="284" frameX="-103" frameY="-199" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0003" x="1243" y="2821" width="327" height="278" frameX="-101" frameY="-205" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0004" x="1243" y="2821" width="327" height="278" frameX="-101" frameY="-205" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0005" x="1484" y="2558" width="340" height="261" frameX="-95" frameY="-222" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0006" x="1484" y="2558" width="340" height="261" frameX="-95" frameY="-222" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0007" x="907" y="2560" width="334" height="264" frameX="-96" frameY="-219" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0008" x="907" y="2560" width="334" height="264" frameX="-96" frameY="-219" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta baixo0009" x="907" y="2560" width="334" height="264" frameX="-96" frameY="-219" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura baixo0000" x="2" y="2896" width="320" height="268" frameX="-96" frameY="-215" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura baixo0001" x="2" y="2896" width="320" height="268" frameX="-96" frameY="-215" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura baixo0002" x="2" y="2896" width="320" height="268" frameX="-96" frameY="-215" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura baixo0003" x="907" y="2826" width="322" height="259" frameX="-97" frameY="-224" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura baixo0004" x="907" y="2826" width="322" height="259" frameX="-97" frameY="-224" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura baixo0005" x="907" y="2826" width="322" height="259" frameX="-97" frameY="-224" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta baixo0000" x="643" y="3087" width="299" height="301" frameX="-115" frameY="-182" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta baixo0001" x="1477" y="1865" width="286" height="348" frameX="-130" frameY="-135" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0000" x="2" y="2" width="238" height="447" frameX="-178" frameY="-36" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0001" x="242" y="2" width="241" height="434" frameX="-174" frameY="-49" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0002" x="1697" y="2" width="248" height="397" frameX="-165" frameY="-86" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0003" x="1452" y="2" width="243" height="403" frameX="-167" frameY="-80" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0004" x="1452" y="2" width="243" height="403" frameX="-167" frameY="-80" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0005" x="728" y="2" width="239" height="420" frameX="-170" frameY="-63" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0006" x="728" y="2" width="239" height="420" frameX="-170" frameY="-63" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0007" x="969" y="2" width="240" height="416" frameX="-170" frameY="-67" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0008" x="969" y="2" width="240" height="416" frameX="-170" frameY="-67" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta cima0009" x="969" y="2" width="240" height="416" frameX="-170" frameY="-67" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura cima0000" x="485" y="2" width="241" height="420" frameX="-169" frameY="-63" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura cima0001" x="485" y="2" width="241" height="420" frameX="-169" frameY="-63" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura cima0002" x="485" y="2" width="241" height="420" frameX="-169" frameY="-63" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura cima0003" x="1211" y="2" width="239" height="410" frameX="-171" frameY="-73" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura cima0004" x="1211" y="2" width="239" height="410" frameX="-171" frameY="-73" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura cima0005" x="1211" y="2" width="239" height="410" frameX="-171" frameY="-73" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta cima0000" x="1697" y="401" width="255" height="383" frameX="-154" frameY="-100" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta cima0001" x="485" y="424" width="273" height="372" frameX="-141" frameY="-111" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0000" x="1211" y="414" width="301" height="373" frameX="-151" frameY="-110" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0001" x="2" y="451" width="296" height="365" frameX="-151" frameY="-118" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0002" x="289" y="2219" width="283" height="340" frameX="-151" frameY="-143" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0003" x="582" y="1872" width="282" height="345" frameX="-151" frameY="-138" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0004" x="582" y="1872" width="282" height="345" frameX="-151" frameY="-138" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0005" x="2" y="818" width="283" height="358" frameX="-152" frameY="-125" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0006" x="2" y="818" width="283" height="358" frameX="-152" frameY="-125" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0007" x="2" y="1178" width="283" height="355" frameX="-152" frameY="-128" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0008" x="2" y="1178" width="283" height="355" frameX="-152" frameY="-128" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley canta direita0009" x="2" y="1178" width="283" height="355" frameX="-152" frameY="-128" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura direita0000" x="1317" y="1152" width="282" height="358" frameX="-152" frameY="-125" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura direita0001" x="1317" y="1152" width="282" height="358" frameX="-152" frameY="-125" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura direita0002" x="1317" y="1152" width="282" height="358" frameX="-152" frameY="-125" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura direita0003" x="287" y="1520" width="285" height="350" frameX="-152" frameY="-133" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura direita0004" x="287" y="1520" width="285" height="350" frameX="-152" frameY="-133" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley segura direita0005" x="287" y="1520" width="285" height="350" frameX="-152" frameY="-133" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta direita0000" x="878" y="1513" width="255" height="351" frameX="-163" frameY="-132" frameWidth="512" frameHeight="496"/>
-	<SubTexture name="Rilley volta direita0001" x="1043" y="789" width="272" height="363" frameX="-144" frameY="-120" frameWidth="512" frameHeight="496"/>
+	<SubTexture name="Rilley parado0000" x="500" y="67" width="48" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0001" x="500" y="67" width="48" height="60" frameX="-28" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0002" x="99" y="76" width="48" height="59" frameX="-28" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0003" x="99" y="76" width="48" height="59" frameX="-28" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0004" x="850" y="2" width="49" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0005" x="850" y="2" width="49" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0006" x="901" y="2" width="49" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0007" x="901" y="2" width="49" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0008" x="850" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0009" x="850" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0010" x="601" y="128" width="48" height="59" frameX="-28" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0011" x="601" y="128" width="48" height="59" frameX="-28" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0012" x="850" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0013" x="850" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0014" x="952" y="2" width="49" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0015" x="952" y="2" width="49" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley parado0016" x="850" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0000" x="601" y="66" width="55" height="60" frameX="-12" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0001" x="352" y="68" width="55" height="59" frameX="-13" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0002" x="175" y="74" width="53" height="59" frameX="-18" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0003" x="45" y="76" width="52" height="59" frameX="-18" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0004" x="45" y="76" width="52" height="59" frameX="-18" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0005" x="658" y="66" width="55" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0006" x="658" y="66" width="55" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0007" x="715" y="66" width="55" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0008" x="715" y="66" width="55" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta esquerda0009" x="715" y="66" width="55" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura esquerda0000" x="772" y="66" width="54" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura esquerda0001" x="772" y="66" width="54" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura esquerda0002" x="772" y="66" width="54" height="60" frameX="-17" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura esquerda0003" x="263" y="70" width="54" height="59" frameX="-17" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura esquerda0004" x="263" y="70" width="54" height="59" frameX="-17" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura esquerda0005" x="263" y="70" width="54" height="59" frameX="-17" frameY="-29" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta esquerda0000" x="449" y="67" width="49" height="60" frameX="-24" frameY="-28" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta esquerda0001" x="900" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0000" x="374" y="129" width="53" height="41" frameX="-21" frameY="-47" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0001" x="319" y="129" width="53" height="42" frameX="-21" frameY="-46" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0002" x="429" y="129" width="52" height="48" frameX="-22" frameY="-40" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0003" x="700" y="128" width="56" height="48" frameX="-21" frameY="-40" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0004" x="700" y="128" width="56" height="48" frameX="-21" frameY="-40" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0005" x="758" y="128" width="56" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0006" x="758" y="128" width="56" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0007" x="816" y="128" width="56" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0008" x="816" y="128" width="56" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta baixo0009" x="816" y="128" width="56" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura baixo0000" x="874" y="128" width="54" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura baixo0001" x="874" y="128" width="54" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura baixo0002" x="874" y="128" width="54" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura baixo0003" x="930" y="128" width="54" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura baixo0004" x="930" y="128" width="54" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura baixo0005" x="930" y="128" width="54" height="45" frameX="-22" frameY="-43" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta baixo0000" x="483" y="129" width="48" height="52" frameX="-27" frameY="-36" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta baixo0001" x="950" y="65" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0000" x="2" y="2" width="41" height="75" frameX="-36" frameY="-13" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0001" x="133" y="2" width="40" height="71" frameX="-35" frameY="-17" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0002" x="263" y="2" width="43" height="66" frameX="-32" frameY="-22" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0003" x="308" y="2" width="42" height="66" frameX="-32" frameY="-22" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0004" x="308" y="2" width="42" height="66" frameX="-32" frameY="-22" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0005" x="45" y="2" width="42" height="72" frameX="-32" frameY="-16" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0006" x="45" y="2" width="42" height="72" frameX="-32" frameY="-16" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0007" x="175" y="2" width="42" height="70" frameX="-32" frameY="-18" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0008" x="175" y="2" width="42" height="70" frameX="-32" frameY="-18" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta cima0009" x="175" y="2" width="42" height="70" frameX="-32" frameY="-18" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura cima0000" x="89" y="2" width="42" height="72" frameX="-32" frameY="-16" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura cima0001" x="89" y="2" width="42" height="72" frameX="-32" frameY="-16" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura cima0002" x="89" y="2" width="42" height="72" frameX="-32" frameY="-16" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura cima0003" x="219" y="2" width="42" height="70" frameX="-32" frameY="-18" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura cima0004" x="219" y="2" width="42" height="70" frameX="-32" frameY="-18" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura cima0005" x="219" y="2" width="42" height="70" frameX="-32" frameY="-18" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta cima0000" x="402" y="2" width="45" height="64" frameX="-30" frameY="-24" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta cima0001" x="655" y="2" width="48" height="62" frameX="-28" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0000" x="449" y="2" width="51" height="63" frameX="-28" frameY="-25" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0001" x="551" y="2" width="50" height="62" frameX="-30" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0002" x="651" y="128" width="47" height="58" frameX="-31" frameY="-30" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0003" x="755" y="2" width="47" height="62" frameX="-30" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0004" x="755" y="2" width="47" height="62" frameX="-30" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0005" x="502" y="2" width="47" height="63" frameX="-30" frameY="-25" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0006" x="502" y="2" width="47" height="63" frameX="-30" frameY="-25" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0007" x="705" y="2" width="48" height="62" frameX="-29" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0008" x="705" y="2" width="48" height="62" frameX="-29" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley canta direita0009" x="705" y="2" width="48" height="62" frameX="-29" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura direita0000" x="352" y="2" width="48" height="64" frameX="-30" frameY="-24" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura direita0001" x="352" y="2" width="48" height="64" frameX="-30" frameY="-24" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura direita0002" x="352" y="2" width="48" height="64" frameX="-30" frameY="-24" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura direita0003" x="603" y="2" width="50" height="62" frameX="-29" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura direita0004" x="603" y="2" width="50" height="62" frameX="-29" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley segura direita0005" x="603" y="2" width="50" height="62" frameX="-29" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta direita0000" x="804" y="2" width="44" height="62" frameX="-32" frameY="-26" frameWidth="96" frameHeight="90"/>
+	<SubTexture name="Rilley volta direita0001" x="551" y="66" width="48" height="61" frameX="-28" frameY="-27" frameWidth="96" frameHeight="90"/>
 </TextureAtlas>
