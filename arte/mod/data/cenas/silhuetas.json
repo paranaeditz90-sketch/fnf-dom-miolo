@@ -1,0 +1,181 @@
+{
+ "nota": "roteiro para o script da cena; eventos com pisca=true sao os clarões de tela cheia: basta pular todos eles para desligar (o fundo fica branco)",
+ "eventos": [
+  {
+   "ms": 62117.6,
+   "faz": "clarao branco; fundo branco; entram as sombras, cinza -> preto em 400 ms"
+  },
+  {
+   "ms": 62117.6,
+   "ate": 64941.2,
+   "canta": "direita",
+   "forma": "chaz"
+  },
+  {
+   "ms": 64941.2,
+   "ate": 67764.7,
+   "canta": "miolo",
+   "forma": "chaz"
+  },
+  {
+   "ms": 67764.7,
+   "ate": 70588.2,
+   "canta": "direita",
+   "forma": "rilley"
+  },
+  {
+   "ms": 70588.2,
+   "ate": 73411.8,
+   "canta": "miolo",
+   "forma": "rilley"
+  },
+  {
+   "ms": 73411.8,
+   "ate": 76235.3,
+   "canta": "direita",
+   "forma": "lm"
+  },
+  {
+   "ms": 76235.3,
+   "ate": 79058.8,
+   "canta": "miolo",
+   "forma": "lm"
+  },
+  {
+   "ms": 79058.8,
+   "fundo": "preto",
+   "pisca": true
+  },
+  {
+   "ms": 79058.8,
+   "forma": "chaz"
+  },
+  {
+   "ms": 79411.8,
+   "fundo": "branco",
+   "pisca": true
+  },
+  {
+   "ms": 79411.8,
+   "forma": "rilley"
+  },
+  {
+   "ms": 79764.7,
+   "fundo": "preto",
+   "pisca": true
+  },
+  {
+   "ms": 79764.7,
+   "forma": "miolo"
+  },
+  {
+   "ms": 80117.6,
+   "fundo": "branco",
+   "pisca": true
+  },
+  {
+   "ms": 80117.6,
+   "forma": "lm"
+  },
+  {
+   "ms": 80470.6,
+   "fundo": "preto",
+   "pisca": true
+  },
+  {
+   "ms": 80470.6,
+   "forma": "chaz"
+  },
+  {
+   "ms": 80823.5,
+   "fundo": "branco",
+   "pisca": true
+  },
+  {
+   "ms": 80823.5,
+   "forma": "rilley"
+  },
+  {
+   "ms": 81176.5,
+   "fundo": "preto",
+   "pisca": true
+  },
+  {
+   "ms": 81176.5,
+   "forma": "miolo"
+  },
+  {
+   "ms": 81529.4,
+   "fundo": "branco",
+   "pisca": true
+  },
+  {
+   "ms": 81529.4,
+   "forma": "lm"
+  },
+  {
+   "ms": 81882.4,
+   "forma": "chaz"
+  },
+  {
+   "ms": 82058.8,
+   "forma": "lm"
+  },
+  {
+   "ms": 82235.3,
+   "forma": "miolo"
+  },
+  {
+   "ms": 82411.8,
+   "forma": "rilley"
+  },
+  {
+   "ms": 82588.2,
+   "forma": "chaz"
+  },
+  {
+   "ms": 82764.7,
+   "forma": "lm"
+  },
+  {
+   "ms": 82941.2,
+   "forma": "miolo"
+  },
+  {
+   "ms": 83117.6,
+   "forma": "rilley"
+  },
+  {
+   "ms": 83294.1,
+   "forma": "miolo"
+  },
+  {
+   "ms": 83382.4,
+   "forma": "lm"
+  },
+  {
+   "ms": 83470.6,
+   "forma": "chaz"
+  },
+  {
+   "ms": 83558.8,
+   "forma": "rilley"
+  },
+  {
+   "ms": 83647.1,
+   "forma": "miolo"
+  },
+  {
+   "ms": 83735.3,
+   "forma": "lm"
+  },
+  {
+   "ms": 84088.2,
+   "faz": "freia e apaga como TV de tubo (silhueta/tv-apaga, 8 quadros)"
+  },
+  {
+   "ms": 84397.1,
+   "faz": "tudo preto e silencio ate o compasso 60"
+  }
+ ]
+}

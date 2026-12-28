@@ -1,0 +1,162 @@
+{
+  "version": "1.0.2",
+  "name": "Chaz",
+  "renderType": "sparrow",
+  "assetPath": "characters/chaz",
+  "scale": 1.25,
+  "healthIcon": {
+    "id": "chaz",
+    "isPixel": false,
+    "scale": 1.0,
+    "flipX": false,
+    "offsets": [
+      0,
+      0
+    ]
+  },
+  "danceEvery": 2,
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "offsets": [
+    0,
+    0
+  ],
+  "flipX": true,
+  "isPixel": false,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Chaz parado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Chaz canta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Chaz segura esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "Chaz volta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Chaz canta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Chaz segura baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "Chaz volta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP",
+      "prefix": "Chaz canta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Chaz segura cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "Chaz volta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Chaz canta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Chaz segura direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "Chaz volta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    }
+  ]
+}

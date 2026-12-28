@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="riscos.png">
+	<SubTexture name="riscos0000" x="703" y="394" width="698" height="129" frameX="-2" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0001" x="2" y="394" width="699" height="129" frameX="-1" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0002" x="2" y="2" width="700" height="129" frameX="0" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0003" x="2" y="264" width="700" height="128" frameX="0" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0004" x="704" y="2" width="700" height="129" frameX="0" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0005" x="2" y="525" width="698" height="128" frameX="-2" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0006" x="696" y="656" width="687" height="129" frameX="-13" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0007" x="702" y="525" width="696" height="129" frameX="-4" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0008" x="704" y="264" width="700" height="128" frameX="0" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0009" x="2" y="133" width="700" height="129" frameX="0" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0010" x="704" y="133" width="700" height="129" frameX="0" frameY="0" frameWidth="700" frameHeight="130"/>
+	<SubTexture name="riscos0011" x="2" y="655" width="692" height="128" frameX="-8" frameY="0" frameWidth="700" frameHeight="130"/>
+</TextureAtlas>

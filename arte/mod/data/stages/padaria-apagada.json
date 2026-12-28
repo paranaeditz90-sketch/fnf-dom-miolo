@@ -1,0 +1,383 @@
+{
+  "version": "1.0.2",
+  "name": "Padaria do Miolo (apagada, solo do Urso)",
+  "cameraZoom": 0.72,
+  "directory": "shared",
+  "props": [
+    {
+      "name": "parede",
+      "assetPath": "padaria/parede",
+      "position": [
+        -241.0,
+        -100
+      ],
+      "zIndex": 10,
+      "scale": [
+        1,
+        1
+      ],
+      "scroll": [
+        0.9,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0
+    },
+    {
+      "name": "prateleiras",
+      "assetPath": "padaria/prateleiras",
+      "position": [
+        699.0,
+        120
+      ],
+      "zIndex": 14,
+      "scale": [
+        1,
+        1
+      ],
+      "scroll": [
+        0.9,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0
+    },
+    {
+      "name": "gosma-parede",
+      "assetPath": "padaria/gosma-parede",
+      "position": [
+        599.0,
+        -100
+      ],
+      "zIndex": 16,
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        0.9,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": true,
+      "danceEvery": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "gosma-parede",
+          "offsets": [
+            0,
+            0
+          ],
+          "frameRate": 12,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "gosma-porta",
+      "assetPath": "padaria/gosma-porta",
+      "position": [
+        19.0,
+        -100
+      ],
+      "zIndex": 17,
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        0.9,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": true,
+      "danceEvery": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "gosma-porta",
+          "offsets": [
+            0,
+            0
+          ],
+          "frameRate": 12,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "chao",
+      "assetPath": "padaria/chao",
+      "position": [
+        -200,
+        808
+      ],
+      "zIndex": 20,
+      "scale": [
+        1,
+        1
+      ],
+      "scroll": [
+        1,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0
+    },
+    {
+      "name": "balcao",
+      "assetPath": "padaria/balcao",
+      "position": [
+        903.6,
+        430
+      ],
+      "zIndex": 30,
+      "scale": [
+        1,
+        1
+      ],
+      "scroll": [
+        0.96,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0
+    },
+    {
+      "name": "gosma-balcao",
+      "assetPath": "padaria/gosma-balcao",
+      "position": [
+        843.6,
+        460
+      ],
+      "zIndex": 32,
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        0.96,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": true,
+      "danceEvery": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "gosma-balcao",
+          "offsets": [
+            0,
+            0
+          ],
+          "frameRate": 12,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "riscos-chao",
+      "assetPath": "padaria/riscos-chao",
+      "position": [
+        300,
+        820
+      ],
+      "zIndex": 34,
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        1,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": true,
+      "danceEvery": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "riscos-chao",
+          "offsets": [
+            0,
+            0
+          ],
+          "frameRate": 24,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "gosma-poca",
+      "assetPath": "padaria/gosma-poca",
+      "position": [
+        -200,
+        500
+      ],
+      "zIndex": 50,
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        1,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": true,
+      "danceEvery": 0,
+      "animType": "sparrow",
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "gosma-poca",
+          "offsets": [
+            0,
+            0
+          ],
+          "frameRate": 12,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "poeira",
+      "assetPath": "padaria/poeira",
+      "position": [
+        -129.5,
+        100
+      ],
+      "zIndex": 210,
+      "scale": [
+        4,
+        4
+      ],
+      "scroll": [
+        1.05,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0,
+      "blend": "add",
+      "animType": "sparrow",
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "poeira",
+          "offsets": [
+            0,
+            0
+          ],
+          "frameRate": 24,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "frente",
+      "assetPath": "padaria/frente",
+      "position": [
+        -247.5,
+        -126.0
+      ],
+      "zIndex": 220,
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        1.25,
+        1.1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0
+    },
+    {
+      "name": "escuro",
+      "assetPath": "padaria/escuro",
+      "position": [
+        -350,
+        -150
+      ],
+      "zIndex": 300,
+      "scale": [
+        4,
+        4
+      ],
+      "scroll": [
+        1,
+        1
+      ],
+      "alpha": 1.0,
+      "isPixel": false,
+      "danceEvery": 0
+    }
+  ],
+  "characters": {
+    "bf": {
+      "zIndex": 110,
+      "position": [
+        1500,
+        984
+      ],
+      "scale": 1,
+      "cameraOffsets": [
+        -300,
+        -104
+      ],
+      "scroll": [
+        1,
+        1
+      ]
+    },
+    "dad": {
+      "zIndex": 100,
+      "position": [
+        640,
+        984
+      ],
+      "scale": 1,
+      "cameraOffsets": [
+        320,
+        -94
+      ],
+      "scroll": [
+        1,
+        1
+      ]
+    },
+    "gf": {
+      "zIndex": 90,
+      "position": [
+        1190,
+        984
+      ],
+      "scale": 1,
+      "cameraOffsets": [
+        0,
+        -60
+      ],
+      "scroll": [
+        1,
+        1
+      ]
+    }
+  }
+}

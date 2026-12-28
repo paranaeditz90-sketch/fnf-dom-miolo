@@ -1,0 +1,268 @@
+{
+  "version": "1.0.2",
+  "name": "LM",
+  "renderType": "multisparrow",
+  "assetPath": "characters/lm",
+  "scale": 1.25,
+  "healthIcon": {
+    "id": "lm",
+    "isPixel": false,
+    "scale": 1.0,
+    "flipX": false,
+    "offsets": [
+      0,
+      0
+    ]
+  },
+  "danceEvery": 2,
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "offsets": [
+    0,
+    0
+  ],
+  "flipX": true,
+  "isPixel": false,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "LM parado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "LM canta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "LM segura esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "LM volta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "LM erra esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "LM canta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "LM segura baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "LM volta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "LM erra baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP",
+      "prefix": "LM canta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "LM segura cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "LM volta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "LM erra cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "LM canta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "LM segura direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "LM volta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "LM erra direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "mira",
+      "prefix": "LM mira",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false,
+      "assetPath": "characters/lm-escopeta"
+    },
+    {
+      "name": "mira-hold",
+      "prefix": "LM firme",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true,
+      "assetPath": "characters/lm-escopeta"
+    },
+    {
+      "name": "atira",
+      "prefix": "LM atira",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false,
+      "assetPath": "characters/lm-escopeta"
+    },
+    {
+      "name": "recarrega",
+      "prefix": "LM recarrega",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false,
+      "assetPath": "characters/lm-escopeta"
+    },
+    {
+      "name": "recarrega-hold",
+      "prefix": "LM firme",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true,
+      "assetPath": "characters/lm-escopeta"
+    },
+    {
+      "name": "abaixa",
+      "prefix": "LM abaixa",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false,
+      "assetPath": "characters/lm-escopeta"
+    }
+  ]
+}

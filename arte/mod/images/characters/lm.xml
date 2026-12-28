@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="lm.png">
+	<SubTexture name="LM parado0000" x="267" y="1861" width="266" height="342" frameX="-204" frameY="-140" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0001" x="267" y="1861" width="266" height="342" frameX="-204" frameY="-140" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0002" x="535" y="2099" width="261" height="338" frameX="-212" frameY="-144" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0003" x="535" y="2099" width="261" height="338" frameX="-212" frameY="-144" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0004" x="1797" y="800" width="247" height="355" frameX="-222" frameY="-127" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0005" x="1797" y="800" width="247" height="355" frameX="-222" frameY="-127" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0006" x="1289" y="775" width="250" height="360" frameX="-219" frameY="-122" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0007" x="1289" y="775" width="250" height="360" frameX="-219" frameY="-122" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0008" x="524" y="1513" width="264" height="346" frameX="-207" frameY="-136" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0009" x="524" y="1513" width="264" height="346" frameX="-207" frameY="-136" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0010" x="2" y="2205" width="268" height="335" frameX="-203" frameY="-147" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0011" x="2" y="2205" width="268" height="335" frameX="-203" frameY="-147" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0012" x="265" y="1506" width="257" height="348" frameX="-209" frameY="-134" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0013" x="265" y="1506" width="257" height="348" frameX="-209" frameY="-134" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0014" x="828" y="801" width="261" height="357" frameX="-210" frameY="-125" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0015" x="828" y="801" width="261" height="357" frameX="-210" frameY="-125" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM parado0016" x="2" y="1373" width="261" height="350" frameX="-205" frameY="-132" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0000" x="1345" y="2206" width="318" height="334" frameX="-123" frameY="-148" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0001" x="605" y="2439" width="306" height="329" frameX="-137" frameY="-153" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0002" x="2" y="3013" width="312" height="315" frameX="-140" frameY="-167" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0003" x="1235" y="2871" width="311" height="320" frameX="-141" frameY="-162" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0004" x="1235" y="2871" width="311" height="320" frameX="-141" frameY="-162" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0005" x="1665" y="2449" width="314" height="327" frameX="-142" frameY="-155" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0006" x="1665" y="2449" width="314" height="327" frameX="-142" frameY="-155" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0007" x="913" y="2768" width="320" height="324" frameX="-142" frameY="-158" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0008" x="913" y="2768" width="320" height="324" frameX="-142" frameY="-158" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta esquerda0009" x="913" y="2768" width="320" height="324" frameX="-142" frameY="-158" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura esquerda0000" x="1327" y="2542" width="308" height="327" frameX="-141" frameY="-155" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura esquerda0001" x="1327" y="2542" width="308" height="327" frameX="-141" frameY="-155" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura esquerda0002" x="1327" y="2542" width="308" height="327" frameX="-141" frameY="-155" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura esquerda0003" x="1637" y="2778" width="312" height="321" frameX="-143" frameY="-161" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura esquerda0004" x="1637" y="2778" width="312" height="321" frameX="-143" frameY="-161" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura esquerda0005" x="1637" y="2778" width="312" height="321" frameX="-143" frameY="-161" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta esquerda0000" x="1043" y="2434" width="282" height="332" frameX="-179" frameY="-150" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta esquerda0001" x="1091" y="1137" width="265" height="354" frameX="-202" frameY="-128" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0000" x="2" y="2738" width="327" height="273" frameX="-147" frameY="-209" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0001" x="316" y="3094" width="312" height="291" frameX="-157" frameY="-191" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0002" x="331" y="2770" width="276" height="322" frameX="-181" frameY="-160" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0003" x="331" y="2770" width="276" height="322" frameX="-181" frameY="-160" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0004" x="938" y="3094" width="293" height="302" frameX="-171" frameY="-180" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0005" x="938" y="3094" width="293" height="302" frameX="-171" frameY="-180" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0006" x="938" y="3094" width="293" height="302" frameX="-171" frameY="-180" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0007" x="938" y="3094" width="293" height="302" frameX="-171" frameY="-180" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra esquerda0008" x="938" y="3094" width="293" height="302" frameX="-171" frameY="-180" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0000" x="1071" y="1861" width="342" height="230" frameX="-183" frameY="-254" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0001" x="1665" y="2206" width="333" height="241" frameX="-187" frameY="-242" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0002" x="938" y="3398" width="258" height="277" frameX="-206" frameY="-205" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0003" x="1526" y="3402" width="276" height="271" frameX="-204" frameY="-211" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0004" x="1526" y="3402" width="276" height="271" frameX="-204" frameY="-211" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0005" x="252" y="3387" width="285" height="259" frameX="-200" frameY="-223" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0006" x="252" y="3387" width="285" height="259" frameX="-200" frameY="-223" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0007" x="1233" y="3193" width="291" height="259" frameX="-201" frameY="-223" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0008" x="1233" y="3193" width="291" height="259" frameX="-201" frameY="-223" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta baixo0009" x="1233" y="3193" width="291" height="259" frameX="-201" frameY="-223" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura baixo0000" x="539" y="3406" width="276" height="262" frameX="-200" frameY="-220" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura baixo0001" x="539" y="3406" width="276" height="262" frameX="-200" frameY="-220" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura baixo0002" x="539" y="3406" width="276" height="262" frameX="-200" frameY="-220" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura baixo0003" x="1198" y="3454" width="270" height="255" frameX="-203" frameY="-227" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura baixo0004" x="1198" y="3454" width="270" height="255" frameX="-203" frameY="-227" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura baixo0005" x="1198" y="3454" width="270" height="255" frameX="-203" frameY="-227" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta baixo0000" x="1548" y="3101" width="274" height="299" frameX="-203" frameY="-183" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta baixo0001" x="1564" y="1860" width="263" height="344" frameX="-207" frameY="-138" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0000" x="2" y="428" width="375" height="237" frameX="-161" frameY="-245" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0001" x="957" y="1493" width="349" height="257" frameX="-165" frameY="-225" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0002" x="2" y="3330" width="248" height="288" frameX="-219" frameY="-194" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0003" x="2" y="3330" width="248" height="288" frameX="-219" frameY="-194" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0004" x="2" y="3648" width="267" height="268" frameX="-212" frameY="-214" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0005" x="2" y="3648" width="267" height="268" frameX="-212" frameY="-214" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0006" x="2" y="3648" width="267" height="268" frameX="-212" frameY="-214" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0007" x="2" y="3648" width="267" height="268" frameX="-212" frameY="-214" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra baixo0008" x="2" y="3648" width="267" height="268" frameX="-212" frameY="-214" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0000" x="2" y="2" width="308" height="424" frameX="-176" frameY="-58" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0001" x="312" y="2" width="310" height="417" frameX="-176" frameY="-65" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0002" x="941" y="408" width="346" height="391" frameX="-177" frameY="-91" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0003" x="1564" y="2" width="352" height="397" frameX="-178" frameY="-85" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0004" x="1564" y="2" width="352" height="397" frameX="-178" frameY="-85" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0005" x="1250" y="2" width="312" height="403" frameX="-180" frameY="-79" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0006" x="1250" y="2" width="312" height="403" frameX="-180" frameY="-79" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0007" x="941" y="2" width="307" height="404" frameX="-179" frameY="-78" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0008" x="941" y="2" width="307" height="404" frameX="-179" frameY="-78" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta cima0009" x="941" y="2" width="307" height="404" frameX="-179" frameY="-78" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura cima0000" x="624" y="2" width="315" height="408" frameX="-179" frameY="-74" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura cima0001" x="624" y="2" width="315" height="408" frameX="-179" frameY="-74" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura cima0002" x="624" y="2" width="315" height="408" frameX="-179" frameY="-74" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura cima0003" x="1564" y="401" width="310" height="397" frameX="-179" frameY="-85" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura cima0004" x="1564" y="401" width="310" height="397" frameX="-179" frameY="-85" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura cima0005" x="1564" y="401" width="310" height="397" frameX="-179" frameY="-85" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta cima0000" x="624" y="412" width="283" height="375" frameX="-204" frameY="-107" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta cima0001" x="1289" y="407" width="263" height="366" frameX="-207" frameY="-116" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0000" x="2" y="1035" width="356" height="336" frameX="-179" frameY="-146" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0001" x="1564" y="1513" width="332" height="345" frameX="-180" frameY="-137" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0002" x="2" y="667" width="285" height="366" frameX="-206" frameY="-116" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0003" x="2" y="667" width="285" height="366" frameX="-206" frameY="-116" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0004" x="625" y="1160" width="330" height="351" frameX="-187" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0005" x="625" y="1160" width="330" height="351" frameX="-187" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0006" x="625" y="1160" width="330" height="351" frameX="-187" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0007" x="625" y="1160" width="330" height="351" frameX="-187" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra cima0008" x="625" y="1160" width="330" height="351" frameX="-187" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0000" x="289" y="667" width="268" height="365" frameX="-265" frameY="-117" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0001" x="559" y="789" width="267" height="359" frameX="-265" frameY="-123" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0002" x="1071" y="2093" width="272" height="339" frameX="-265" frameY="-143" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0003" x="790" y="1752" width="279" height="345" frameX="-265" frameY="-137" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0004" x="790" y="1752" width="279" height="345" frameX="-265" frameY="-137" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0005" x="1623" y="1160" width="262" height="351" frameX="-265" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0006" x="1623" y="1160" width="262" height="351" frameX="-265" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0007" x="1358" y="1160" width="263" height="351" frameX="-265" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0008" x="1358" y="1160" width="263" height="351" frameX="-265" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM canta direita0009" x="1358" y="1160" width="263" height="351" frameX="-265" frameY="-131" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura direita0000" x="360" y="1150" width="263" height="354" frameX="-265" frameY="-128" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura direita0001" x="360" y="1150" width="263" height="354" frameX="-265" frameY="-128" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura direita0002" x="360" y="1150" width="263" height="354" frameX="-265" frameY="-128" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura direita0003" x="2" y="1856" width="263" height="345" frameX="-265" frameY="-137" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura direita0004" x="2" y="1856" width="263" height="345" frameX="-265" frameY="-137" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM segura direita0005" x="2" y="1856" width="263" height="345" frameX="-265" frameY="-137" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta direita0000" x="1308" y="1513" width="254" height="346" frameX="-243" frameY="-136" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM volta direita0001" x="1541" y="800" width="254" height="358" frameX="-218" frameY="-124" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0000" x="272" y="2439" width="331" height="297" frameX="-216" frameY="-185" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0001" x="630" y="3094" width="306" height="310" frameX="-215" frameY="-172" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0002" x="798" y="2099" width="243" height="336" frameX="-259" frameY="-146" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0003" x="798" y="2099" width="243" height="336" frameX="-259" frameY="-146" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0004" x="609" y="2770" width="266" height="319" frameX="-254" frameY="-163" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0005" x="609" y="2770" width="266" height="319" frameX="-254" frameY="-163" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0006" x="609" y="2770" width="266" height="319" frameX="-254" frameY="-163" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0007" x="609" y="2770" width="266" height="319" frameX="-254" frameY="-163" frameWidth="672" frameHeight="496"/>
+	<SubTexture name="LM erra direita0008" x="609" y="2770" width="266" height="319" frameX="-254" frameY="-163" frameWidth="672" frameHeight="496"/>
+</TextureAtlas>

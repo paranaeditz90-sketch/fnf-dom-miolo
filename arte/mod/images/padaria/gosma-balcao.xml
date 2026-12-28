@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="gosma-balcao.png">
+	<SubTexture name="gosma-balcao0000" x="698" y="2" width="112" height="198" frameX="0" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0001" x="578" y="202" width="114" height="192" frameX="0" frameY="-2" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0002" x="2" y="204" width="104" height="182" frameX="0" frameY="-14" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0003" x="694" y="202" width="114" height="182" frameX="0" frameY="-16" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0004" x="124" y="2" width="118" height="200" frameX="0" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0005" x="812" y="2" width="114" height="196" frameX="0" frameY="-2" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0006" x="2" y="2" width="120" height="200" frameX="0" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0007" x="362" y="2" width="106" height="200" frameX="0" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0008" x="470" y="2" width="106" height="200" frameX="0" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0009" x="244" y="2" width="116" height="200" frameX="-6" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0010" x="812" y="200" width="106" height="196" frameX="-2" frameY="0" frameWidth="150" frameHeight="200"/>
+	<SubTexture name="gosma-balcao0011" x="578" y="2" width="118" height="198" frameX="0" frameY="0" frameWidth="150" frameHeight="200"/>
+</TextureAtlas>

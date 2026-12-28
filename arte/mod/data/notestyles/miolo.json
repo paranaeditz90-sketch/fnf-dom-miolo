@@ -1,0 +1,127 @@
+{
+  "version": "1.1.0",
+  "name": "Dom Miolo (O Gosto do Miolo)",
+  "author": "LM",
+  "fallback": "funkin",
+  "assets": {
+    "note": {
+      "assetPath": "shared:notas/miolo-notas",
+      "scale": 0.65,
+      "animated": true,
+      "data": {
+        "left": {
+          "prefix": "noteLeft",
+          "frameRate": 24,
+          "looped": true
+        },
+        "down": {
+          "prefix": "noteDown",
+          "frameRate": 24,
+          "looped": true
+        },
+        "up": {
+          "prefix": "noteUp",
+          "frameRate": 24,
+          "looped": true
+        },
+        "right": {
+          "prefix": "noteRight",
+          "frameRate": 24,
+          "looped": true
+        }
+      }
+    },
+    "noteStrumline": {
+      "assetPath": "shared:notas/miolo-receptores",
+      "scale": 0.65,
+      "data": {
+        "leftStatic": {
+          "prefix": "staticLeft",
+          "frameRate": 24,
+          "looped": true
+        },
+        "leftPress": {
+          "prefix": "pressLeft",
+          "frameRate": 24,
+          "looped": false
+        },
+        "leftConfirm": {
+          "prefix": "confirmLeft",
+          "frameRate": 24,
+          "looped": false
+        },
+        "leftConfirmHold": {
+          "prefix": "confirmLeft",
+          "frameRate": 24,
+          "looped": true
+        },
+        "downStatic": {
+          "prefix": "staticDown",
+          "frameRate": 24,
+          "looped": true
+        },
+        "downPress": {
+          "prefix": "pressDown",
+          "frameRate": 24,
+          "looped": false
+        },
+        "downConfirm": {
+          "prefix": "confirmDown",
+          "frameRate": 24,
+          "looped": false
+        },
+        "downConfirmHold": {
+          "prefix": "confirmDown",
+          "frameRate": 24,
+          "looped": true
+        },
+        "upStatic": {
+          "prefix": "staticUp",
+          "frameRate": 24,
+          "looped": true
+        },
+        "upPress": {
+          "prefix": "pressUp",
+          "frameRate": 24,
+          "looped": false
+        },
+        "upConfirm": {
+          "prefix": "confirmUp",
+          "frameRate": 24,
+          "looped": false
+        },
+        "upConfirmHold": {
+          "prefix": "confirmUp",
+          "frameRate": 24,
+          "looped": true
+        },
+        "rightStatic": {
+          "prefix": "staticRight",
+          "frameRate": 24,
+          "looped": true
+        },
+        "rightPress": {
+          "prefix": "pressRight",
+          "frameRate": 24,
+          "looped": false
+        },
+        "rightConfirm": {
+          "prefix": "confirmRight",
+          "frameRate": 24,
+          "looped": false
+        },
+        "rightConfirmHold": {
+          "prefix": "confirmRight",
+          "frameRate": 24,
+          "looped": true
+        }
+      }
+    },
+    "holdNote": {
+      "assetPath": "shared:notas/miolo-rabo",
+      "scale": 1.0,
+      "isPixel": false,
+      "data": {}
+    }
+  }
+}

@@ -134,7 +134,7 @@ voc=curva([(0,-2.5),(23.9,-2.5),(24,-1),(27.9,0),(28,1.9),(43.9,1.9),(44,1.),(59
 for e in VM: VM[e]*=voc
 VL*=voc*curva([(0,0),(27.9,0),(28,2),(43.9,2),(44,1),(59.9,1),(60,0),(79.9,0),(80,2),(108,2)]); VC*=voc*curva([(0,1.5),(108,1.5)]); VR*=voc*curva([(0,.5),(108,.5)]); VU*=voc*curva([(0,-3.5),(66,-3.5),(73,-2),(108,-2.5)]); VUs*=voc*curva([(0,3.5),(95.9,3.5),(96,5.5),(103.9,5.5),(104,1.5),(105,-3),(108,-3)]); VM['atirou']*=curva([(0,0),(104.7,0),(105,4.5),(108,4.5)]); VM['segurou']*=curva([(0,0),(95.9,0),(96,-1.8),(103.9,-1.8),(104,0),(108,0)])
 # a resposta: tiro ou ar
-EF={e:np.zeros((N,2),'float32') for e in IN}; ti=ler('sons/escopeta_tiro_lensflare.mp3'); ti=ti/abs(ti).max(); y=np.zeros(N,'float32'); i=ix(B(79)); y[i:i+len(ti)]=ti; y=np.stack([y]*2,1); y=fx(y,LowShelfFilter(120,6),Distortion(6))*.55; EF['atirou']+=y+fx(y,Reverb(room_size=.9,damping=.3,wet_level=1,dry_level=0,width=1))*.5*curva([(0,0),(79+5.5/16,0),(79+7.3/16,-11),(108,-11)])
+EF={e:np.zeros((N,2),'float32') for e in IN}; ti=ler('sons/escopeta_tiro_lensflare.mp3'); ti=ti/abs(ti).max(); ti=ti[max(0,int(np.argmax(np.abs(ti)>.05))-44):].copy(); ti[:44]*=np.linspace(0,1,44); y=np.zeros(N,'float32'); i=ix(B(79)); y[i:i+len(ti)]=ti; y=np.stack([y]*2,1); y=fx(y,LowShelfFilter(120,6),Distortion(6))*.55; EF['atirou']+=y+fx(y,Reverb(room_size=.9,damping=.3,wet_level=1,dry_level=0,width=1))*.5*curva([(0,0),(79+5.5/16,0),(79+7.3/16,-11),(108,-11)])
 # ele recarrega no tempo: ferrolho pra tras no 3, pra frente no 4, e o refrao cai no 1
 bo=ler('sons/escopeta_bombeada_lensflare.mp3'); bo=bo/abs(bo).max(); y=np.zeros(N,'float32')
 for a_,z_,bate,passo in((.02,.40,.160,8),(.42,.84,.636,12)):

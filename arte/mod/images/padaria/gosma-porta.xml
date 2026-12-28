@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="gosma-porta.png">
+	<SubTexture name="gosma-porta0000" x="430" y="256" width="152" height="236" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0001" x="734" y="250" width="138" height="242" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0002" x="156" y="2" width="136" height="258" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0003" x="584" y="2" width="148" height="250" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0004" x="584" y="254" width="148" height="222" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0005" x="430" y="2" width="152" height="252" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0006" x="874" y="250" width="134" height="226" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0007" x="294" y="2" width="134" height="256" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0008" x="734" y="2" width="142" height="246" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0009" x="878" y="2" width="140" height="246" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0010" x="2" y="2" width="152" height="260" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+	<SubTexture name="gosma-porta0011" x="156" y="262" width="160" height="216" frameX="0" frameY="0" frameWidth="210" frameHeight="260"/>
+</TextureAtlas>

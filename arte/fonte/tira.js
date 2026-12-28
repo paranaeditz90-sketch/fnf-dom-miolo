@@ -1,0 +1,5 @@
+// node tira.js saida.png CLM "singLEFT,singDOWN" esc cols w h  -> tira de desenhos lado a lado
+const abre=require('./pagina.js');const[,,saida,quem,nomes,esc='.5',cols='8',w='560',h='520',bg='#8d8a80']=process.argv;
+(async()=>{const{b,png}=await abre(['motor.js','bicho.js','elenco.js','miolo.js','arma.js','anima.js','poses.js']);
+await png(`(a)=>{const C=eval(a.quem),A=anima(C),l=[];for(const n of a.nomes.split(','))for(const d of (n.includes('#')?[A[n.split('#')[0]].at(+n.split('#')[1])]:A[n]))l.push({n,...d});const E=a.esc,W=a.w,H=a.h,c=new OffscreenCanvas(W*E*a.cols,H*E*Math.ceil(l.length/a.cols)),x=c.getContext('2d');x.fillStyle=a.bg;x.fillRect(0,0,9999,9999);x.font='bold 13px sans-serif';
+ l.forEach((d,i)=>{const X=(i%a.cols)*W*E,Y=Math.floor(i/a.cols)*H*E,Q=new Quadro(W,H,W/2,H-24,E*2);desenha(Q,C,d.p,d.x);x.strokeStyle='#0003';x.beginPath();x.moveTo(X,Y+(H-24)*E);x.lineTo(X+W*E,Y+(H-24)*E);x.moveTo(X+W/2*E,Y);x.lineTo(X+W/2*E,Y+H*E);x.stroke();x.imageSmoothingQuality='high';x.drawImage(Q.c,X,Y,W*E,H*E);x.fillStyle='#ff0';x.fillText(d.n+' '+d.d,X+4,Y+14)});return c}`,{quem,nomes,esc:+esc,cols:+cols,w:+w,h:+h,bg},saida);await b.close()})()

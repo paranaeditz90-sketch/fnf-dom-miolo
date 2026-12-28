@@ -1,0 +1,182 @@
+{
+  "version": "1.0.2",
+  "name": "Urso",
+  "renderType": "sparrow",
+  "assetPath": "characters/urso",
+  "scale": 1.25,
+  "healthIcon": {
+    "id": "urso",
+    "isPixel": false,
+    "scale": 1.0,
+    "flipX": false,
+    "offsets": [
+      0,
+      0
+    ]
+  },
+  "danceEvery": 2,
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "offsets": [
+    0,
+    0
+  ],
+  "flipX": false,
+  "isPixel": false,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Urso parado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Urso canta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Urso segura direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singRIGHT-end",
+      "prefix": "Urso volta direita",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Urso canta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Urso segura baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singDOWN-end",
+      "prefix": "Urso volta baixo",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP",
+      "prefix": "Urso canta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Urso segura cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singUP-end",
+      "prefix": "Urso volta cima",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Urso canta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Urso segura esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    },
+    {
+      "name": "singLEFT-end",
+      "prefix": "Urso volta esquerda",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "baleado",
+      "prefix": "Urso baleado",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": false
+    },
+    {
+      "name": "baleado-hold",
+      "prefix": "Urso caido",
+      "offsets": [
+        0,
+        0
+      ],
+      "frameRate": 24,
+      "looped": true
+    }
+  ]
+}

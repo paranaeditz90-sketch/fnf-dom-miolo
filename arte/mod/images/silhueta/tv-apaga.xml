@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="tv-apaga.png">
+	<SubTexture name="tv apaga0000" x="2" y="2" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0001" x="324" y="2" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0002" x="646" y="2" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0003" x="2" y="184" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0004" x="324" y="184" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0005" x="646" y="184" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0006" x="2" y="366" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+	<SubTexture name="tv apaga0007" x="324" y="366" width="320" height="180" frameX="0" frameY="0" frameWidth="320" frameHeight="180"/>
+</TextureAtlas>
