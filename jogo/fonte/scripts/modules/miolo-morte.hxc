@@ -1,0 +1,344 @@
+import flixel.FlxG;
+import flixel.util.FlxColor;
+import funkin.Paths;
+import funkin.Preferences;
+import funkin.audio.FunkinSound;
+import funkin.graphics.FunkinSprite;
+import funkin.modding.module.Module;
+import funkin.play.GameOverSubState;
+import funkin.play.PlayState;
+
+/**
+ * Cena de morte de Reasoning. Antes da batalha final morre so o LM: decapitado, e a gosma levanta o corpo.
+ * Com todo mundo em cena, cada um morre de um jeito: Rilley espetada, Chaz partido ao meio, Urso mastigado, e o LM por ultimo.
+ * A tela de morte e a do jogo (toque ou ENTER tenta de novo, a qualquer hora); aqui so entram os desenhos, a camera e o som.
+ * Quem morreu com quem vem de GameOverSubState.animationSuffix, posto pelo script da musica: '', '-juntos' ou '-urso'.
+ */
+class MioloMorteModule extends Module
+{
+  var L:Float = 8 / 3; // 1 px da folha no mundo
+  var pronto:Bool = false;
+  var cena:Dynamic = null; // a tela de morte em que os desenhos estao
+  var t:Float = 0;
+  var espera:Int = 0; // quadros que faltam para a cena andar: carregar os desenhos trava um instante, e o som so pode comecar depois
+  var atraso:Float = 0;
+  var fim:Float = 0; // quando o LM ja esta infectado
+  var acabou:Bool = false;
+  var todos:Bool = false;
+  var lmX:Float = 0;
+
+  var fundo:Dynamic = null;
+  var luz:Dynamic = null; // clarao atras dos bonecos
+  var branco:Dynamic = null; // clarao por cima de tudo
+  var gente:Array<Dynamic> = [];
+  var lm:Dynamic = null;
+  var som:Dynamic = null;
+
+  var deixas:Array<Dynamic> = [];
+  var prox:Int = 0;
+
+  // camera
+  var de:Array<Float> = [0, 0, 1, 0];
+  var para:Array<Float> = [0, 0, 1, 0];
+  var aqui:Array<Float> = [0, 0, 1, 0];
+  var t0:Float = 0;
+  var dur:Float = 0;
+  var treme:Float = 0;
+  var soco:Float = 0;
+  var torce:Float = 0;
+  var amp:Float = 1;
+  var mexe:Float = 1;
+
+  public function new()
+  {
+    super('miolo-morte', 40);
+  }
+
+  override function onGameOver(event):Void
+  {
+    super.onGameOver(event);
+    var ps = PlayState.instance;
+    if (ps == null || ps.currentSong == null || ps.currentSong.id != 'reasoning' || ps.isMinimalMode) return;
+    GameOverSubState.musicSuffix = '-miolo';
+    GameOverSubState.blueBallSuffix = '-miolo';
+    pronto = true;
+    cena = null;
+  }
+
+  override function onUpdate(event):Void
+  {
+    super.onUpdate(event);
+    if (!pronto) return;
+    var g = GameOverSubState.instance;
+    if (g == null)
+    {
+      if (cena != null) larga();
+      return;
+    }
+    if (cena == null) monta(g);
+    if (cena != g) return;
+    anda(g, Math.min(event.elapsed, 0.1));
+  }
+
+  override function onSongRetry(event):Void
+  {
+    super.onSongRetry(event);
+    larga();
+  }
+
+  override function onDestroy(event):Void
+  {
+    super.onDestroy(event);
+    larga();
+  }
+
+  function larga():Void
+  {
+    if (pronto && FlxG.camera != null) gira(FlxG.camera, 0);
+    pronto = false;
+    cena = null;
+    gente = [];
+    lm = null;
+    fundo = null;
+    luz = null;
+    branco = null;
+    deixas = [];
+    if (som != null) som.stop();
+    som = null;
+  }
+
+  // ---------------------------------------------------------------- montagem
+
+  // x = onde fica o pe no mundo (o chao e y = 0); fx, fy = o pe dentro do desenho, em px de arte
+  function ator(nome:String, x:Float, fx:Float, fy:Float):Dynamic
+  {
+    var q = new FunkinSprite(x - fx * 8, -fy * 8);
+    q.frames = Paths.getSparrowAtlas('morte/' + nome, 'shared');
+    q.animation.addByPrefix('antes', 'antes', 24, true);
+    q.animation.addByPrefix('morre', 'morre', 24, false);
+    q.animation.addByPrefix('fica', 'fica', 24, true);
+    if (nome == 'lm') q.animation.addByPrefix('volta', 'volta', 24, false);
+    q.antialiasing = false;
+    q.scale.set(L, L);
+    q.updateHitbox();
+    q.animation.play('antes');
+    gente.push(q);
+    return q;
+  }
+
+  function chapa(cor:Int):Dynamic
+  {
+    var q = new FunkinSprite(-4000, -3000).makeSolidColor(8000, 5000, cor);
+    q.alpha = 0;
+    q.active = false;
+    return q;
+  }
+
+  function em(quando:Float, fn:Dynamic):Void
+  {
+    deixas.push({t: quando + atraso, f: fn});
+  }
+
+  function monta(g:Dynamic):Void
+  {
+    cena = g;
+    t = 0;
+    espera = 3;
+    prox = 0;
+    acabou = false;
+    deixas = [];
+    gente = [];
+    treme = 0;
+    soco = 0;
+    torce = 0;
+    amp = Preferences.flashingLights ? 1 : 0.2;
+    mexe = Preferences.zoomCamera ? 1 : 0.3;
+    var modo = GameOverSubState.animationSuffix;
+    todos = modo != '';
+    atraso = todos ? 0.55 : 0; // tempo de ver todo mundo vivo antes do primeiro golpe
+    var comUrso = modo == '-urso';
+
+    fundo = new FunkinSprite(0, 0);
+    fundo.loadGraphic(Paths.image('morte/fundo', 'shared'));
+    fundo.antialiasing = false;
+    fundo.active = false;
+    fundo.scale.set(8, 8);
+    fundo.updateHitbox();
+    luz = chapa(FlxColor.WHITE);
+    branco = chapa(FlxColor.WHITE);
+
+    lmX = todos ? -150 : 0;
+    var rilley = null;
+    var chaz = null;
+    var urso = null;
+    if (todos)
+    {
+      rilley = ator('rilley', -660, 64, 122);
+      chaz = ator('chaz', 540, 64, 164);
+      if (comUrso) urso = ator('urso', 1010, 64, 110);
+    }
+    lm = ator('lm', lmX, 86, 106);
+
+    // os botoes do jogo continuam por cima
+    var onde = g.members.indexOf(g.boyfriend) + 1; // logo acima do fundo preto e do boneco escondido
+    if (onde <= 0) onde = g.members.length;
+    var lista = [fundo, luz].concat(gente);
+    lista.push(branco);
+    for (i in 0...lista.length) g.insert(onde + i, lista[i]);
+
+    if (todos)
+    {
+      corta(comUrso ? 190 : -40, -330, comUrso ? 0.56 : 0.68, 0);
+      em(0.2, function() { vai(-640, -400, 0.92, 0.3, -2); });
+      em(0.4, function() { rilley.animation.play('morre', true); });
+      em(0.82, function() { pancada(26, 0.12, 5, 0.5); });
+      em(0.95, function() { vai(-640, -470, 1.05, 0.7, 2); });
+      em(1.45, function() { vai(500, -440, 0.86, 0.3, 2); vira(true); });
+      em(1.5, function() { chaz.animation.play('morre', true); });
+      em(2.05, function() { vai(540, -430, 1.02, 0.75, -3); });
+      em(2.3, function() { treme = 7; });
+      em(2.83, function() { pancada(34, 0.16, -6, 0.4); vai(560, -330, 0.82, 0.5, 1); });
+      if (comUrso)
+      {
+        em(2.9, function() { urso.animation.play('morre', true); });
+        em(2.98, function() { vai(1010, -330, 0.95, 0.3, 2); });
+        em(3.44, function() { pancada(34, 0.16, 6, 0.6); });
+        for (q in [3.65, 3.86, 4.08]) em(q, function() { pancada(14, 0.05, 2, 0); });
+      }
+      decapita(comUrso ? 4.6 : 3.7, 29);
+    }
+    else
+    {
+      corta(20, -240, 1.15, 0);
+      decapita(0.35, 24);
+    }
+
+    var faixa = todos ? (comUrso ? 'morte-urso' : 'morte-juntos') : 'morte-miolo';
+    som = FunkinSound.load(Paths.sound('gameplay/gameover/' + faixa), 1, false, false, false);
+  }
+
+  // o fim do LM: igual nas duas cenas, um pouco mais corrido quando ja morreu todo mundo
+  function decapita(quando:Float, fps:Int):Void
+  {
+    var q = function(n) return quando + n / fps;
+    if (todos)
+    {
+      em(quando - 0.42, function() { vira(false); vai(lmX, -260, 1.12, 0.36, 0); });
+    }
+    em(quando, function()
+    {
+      lm.animation.getByName('morre').frameRate = fps;
+      lm.animation.play('morre', true);
+    });
+    em(q(2), function() { luz.alpha = 1 * amp; soco = 0.1; torce = -4; });
+    em(q(9), function() { pancada(22, 0.08, 4, 0); vai(lmX + 110, -300, 0.95, 0.35, 3); });
+    em(q(26), function() { pancada(16, 0.05, -3, 0); vai(lmX + 220, -200, 1.1, 0.45, -2); });
+    em(q(40), function() { treme = 9; });
+    em(q(44), function() { vai(lmX + 330, -140, 1.7, 1.1, -4); }); // o olho apagando
+    em(q(66), function() { vai(lmX + 90, -190, 1.0, 0.8, 0); });
+    for (n in [90, 92, 94, 96, 98, 100, 102, 105, 108]) em(q(n), function() { pancada(9, 0.025, n % 4 == 0 ? 3 : -3, 0); });
+    em(q(90), function() { vai(lmX + 30, -260, 1.15, 0.7, 0); });
+    fim = q(111) + atraso;
+    em(q(111), function()
+    {
+      fundo.color = 0xFFFF4A5E;
+      pancada(30, 0.1, 7, 0.55);
+      vai(lmX + 20, -330, 1.75, 0.1, 5);
+    });
+    em(q(111) + 1.1, function() { vai(todos ? 190 : lmX + 20, todos ? -330 : -270, todos ? 0.6 : 1.12, 3.2, 0); });
+  }
+
+  function vira(para:Bool):Void
+  {
+    lm.flipX = para;
+    lm.x = lmX - (para ? 196 - 86 : 86) * 8;
+  }
+
+  // ---------------------------------------------------------------- quadro a quadro
+
+  function anda(g:Dynamic, passou:Float):Void
+  {
+    if (espera > 0)
+    {
+      passou = 0;
+      espera = espera - 1;
+      if (espera == 0 && som != null) som.play();
+    }
+    t += passou;
+    while (prox < deixas.length && deixas[prox].t <= t)
+    {
+      if (!acabou) deixas[prox].f();
+      prox = prox + 1;
+    }
+    for (q in gente) if (q.animation.finished && q.animation.name == 'morre') q.animation.play('fica', true);
+    if (!acabou && g.isEnding) termina();
+
+    var k = Math.max(0, 1 - passou * 7);
+    luz.alpha = luz.alpha * Math.max(0, 1 - passou * 16);
+    if (branco.alpha > 0.01) branco.alpha = branco.alpha * k;
+    else branco.alpha = 0;
+    treme = treme * k;
+    soco = soco * k;
+    torce = torce * k;
+
+    var u = dur <= 0 ? 1 : Math.min(1, (t - t0) / dur);
+    u = 1 - (1 - u) * (1 - u) * (1 - u);
+    for (i in 0...4) aqui[i] = de[i] + (para[i] - de[i]) * u;
+    var c = FlxG.camera;
+    if (c.target != null) c.target = null;
+    c.zoom = aqui[2] * (1 + soco * mexe);
+    // a camera nunca para: respira devagar e balanca
+    var x = aqui[0] + Math.sin(t * 1.1) * 9 + (Math.random() * 2 - 1) * treme * mexe;
+    var y = aqui[1] + Math.sin(t * 1.7) * 6 + (Math.random() * 2 - 1) * treme * mexe;
+    c.scroll.set(x - c.width / 2, y - c.height / 2);
+    gira(c, (aqui[3] + torce + Math.sin(t * 0.9) * 0.8) * mexe);
+    fundo.setPosition(x * 0.82 - 170 * 8, -124 * 8);
+  }
+
+  // vira a tela e aumenta o quadro o bastante para nao sobrar canto preto
+  function gira(c:Dynamic, graus:Float):Void
+  {
+    var r = Math.abs(graus) * 0.01745329;
+    var k = Math.cos(r) + Math.sin(r) * c.width / c.height;
+    c.angle = graus;
+    c.flashSprite.scaleX = k;
+    c.flashSprite.scaleY = k;
+  }
+
+  function corta(x:Float, y:Float, z:Float, a:Float):Void
+  {
+    de = [x, y, z, a];
+    para = [x, y, z, a];
+    aqui = [x, y, z, a];
+    dur = 0;
+  }
+
+  function vai(x:Float, y:Float, z:Float, d:Float, a:Float):Void
+  {
+    de = [aqui[0], aqui[1], aqui[2], aqui[3]];
+    para = [x, y, z, a];
+    t0 = t;
+    dur = d;
+  }
+
+  function pancada(forca:Float, zoom:Float, giro:Float, clarao:Float):Void
+  {
+    treme = forca;
+    soco = zoom;
+    torce = giro;
+    if (clarao > 0) branco.alpha = clarao * amp;
+  }
+
+  // tentar de novo: o que sobrou do LM avanca na tela e o canal cai
+  function termina():Void
+  {
+    acabou = true;
+    if (som != null) som.stop();
+    if (t >= fim)
+    {
+      lm.animation.play('volta', true);
+      vai(lmX + 10, -400, 1.75, 0.45, -5);
+    }
+    pancada(24, 0.12, 6, 0.8);
+  }
+}

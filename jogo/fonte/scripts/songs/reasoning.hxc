@@ -1,6 +1,8 @@
 import flixel.FlxG;
+import flixel.addons.display.FlxRuntimeShader;
 import flixel.math.FlxRect;
 import flixel.tweens.FlxEase;
+import funkin.Assets;
 import funkin.Conductor;
 import funkin.FunkinMemory;
 import funkin.Paths;
@@ -9,6 +11,7 @@ import funkin.data.character.CharacterDataParser;
 import funkin.data.notestyle.NoteStyleRegistry;
 import funkin.audio.FunkinSound;
 import funkin.graphics.FunkinSprite;
+import funkin.play.GameOverSubState;
 import funkin.play.PlayState;
 import funkin.play.components.HealthIcon;
 import funkin.play.character.CharacterType;
@@ -64,6 +67,15 @@ class ReasoningSong extends Song
   var pulso:Float = 0;
   var brilho:Float = 0;
   var textoY:Float = -1;
+  // o que ja esta na tela: a conta so e refeita quando muda (no celular o script e a parte mais cara do quadro)
+  var antes:Array<Float> = [-1, -1, -1, -1, -1, -1, -1];
+  var passo:Int = -1;
+  var aberta:Bool = false;
+  var maior:Float = 0;
+  var iTiro:Int = 0;
+  var iAtaque:Int = 0;
+  var sobra:Bool = true;
+  var proxAlvo:Int = 0;
 
   // golpes: tiros nossos e ataques deles. e: 0 esperando, 1 acertou, 2 errou; f: em que pe esta
   var ataques:Array<Dynamic> = [];
@@ -91,6 +103,22 @@ class ReasoningSong extends Song
   var PISO:Float = 0.3;
   var EPICO:Array<Array<Int>> = [[28, 32], [36, 40], [80, 84], [96, 104]]; // compassos em que ela fica 20% mais forte
   var epico:Bool = false;
+
+  // camera: vai de um ponto a outro e, por cima, escorrega para o lado da nota de quem esta cantando
+  var camDe:Array<Float> = [0, 0];
+  var camPara:Array<Float> = [0, 0];
+  var camAqui:Array<Float> = [0, 0];
+  var camT0:Float = -9999;
+  var camDur:Float = 1;
+  var puxaX:Float = 0;
+  var puxaY:Float = 0;
+  var vaiX:Float = 0;
+  var vaiY:Float = 0;
+  var puxaFim:Float = -9999;
+
+  // drop e batalha final: padaria acesa, sombra comprida e fio de luz em quem esta de frente para o clarao
+  var acesa:Bool = false;
+  var sombras:Array<Dynamic> = [];
 
   // estado da cena
   var silhueta:Bool = false;
@@ -231,6 +259,7 @@ class ReasoningSong extends Song
     ps.add(tv);
 
     montaGolpes(ps);
+    montaLuz(ps);
     montaBarra(ps);
     receptores(ps.opponentStrumline, 'miolo', 'lm');
     st.refresh();
@@ -304,13 +333,12 @@ class ReasoningSong extends Song
     for (q in [gosma, borda])
     {
       q.frames = Paths.getSparrowAtlas('barra/gosma', 'shared');
-      q.animation.addByPrefix('gosma', 'gosma', 24, true);
-      q.animation.addByPrefix('borda', 'borda', 24, true);
+      // a gosma pinga no compasso da musica: uma volta (32 quadros) a cada 2 batidas, igual ao balanco do Miolo
+      q.animation.addByPrefix('gosma', 'gosma', 4000 / PASSO, true);
+      q.animation.addByPrefix('borda', 'borda', 4000 / PASSO, true);
     }
     gosma.animation.play('gosma');
     borda.animation.play('borda');
-    gosma.animation.pause();
-    borda.animation.pause();
     corte = new FlxRect(0, 0, 10, 150);
     for (q in [trilho, gosma, borda]) ps.add(q);
     // na batalha final a Rilley e o Chaz entram tambem na barra, atras do LM
@@ -338,45 +366,67 @@ class ReasoningSong extends Song
   function barra(ps:Dynamic, passou:Float):Void
   {
     var b = ps.healthBar;
-    b.alpha = 0;
-    ps.healthBarBG.alpha = 0;
-    pulso = Math.max(0, pulso - passou * 5);
-    brilho = Math.max(0, brilho - passou * 5);
-    var cx = b.x + b.width / 2;
-    var cy = b.y + b.height / 2;
-    var baixa = ps.healthLerp < 0.4;
-    if (baixa) cy += (Math.floor(t / 42) % 2 == 0 ? 3 : 0);
-    trilho.setPosition(Math.round(cx - trilho.width / 2), Math.round(cy - trilho.height / 2));
-    var x = Math.round((b.width * (1 - Math.max(0, Math.min(2, ps.healthLerp)) / 2) + pulso * 9 + 24.5) / 3) * 3;
-    // a gosma pinga no compasso da musica: uma volta a cada 2 batidas, igual ao balanco do Miolo
-    var q0 = Math.floor(Math.max(0, t) / (PASSO * 8) * 32) % 32;
-    gosma.animation.curAnim.curFrame = q0;
-    borda.animation.curAnim.curFrame = q0;
-    gosma.setPosition(trilho.x - 36, trilho.y - 36);
-    corte.set(0, 0, Math.max(1, x + 36 - 20), 150);
-    gosma.clipRect = corte;
-    borda.setPosition(trilho.x + x - 102, trilho.y - 36);
-    for (q in [gosma, borda, ps.iconP1, ps.iconP2, ps.scoreText]) q.alpha = vidaAlfa;
+    if (b.alpha != 0) b.alpha = 0;
+    if (ps.healthBarBG.alpha != 0) ps.healthBarBG.alpha = 0;
+    if (pulso > 0) pulso = Math.max(0, pulso - passou * 5);
+    if (brilho > 0) brilho = Math.max(0, brilho - passou * 5);
+    var vai = ps.healthLerp;
+    var tx = Math.round(b.x + (b.width - trilho.width) / 2);
+    var ty = Math.round(b.y + (b.height - trilho.height) / 2 + (vai < 0.4 && Math.floor(t / 42) % 2 == 0 ? 3 : 0));
+    var x = Math.round((b.width * (1 - Math.max(0, Math.min(2, vai)) / 2) + pulso * 9 + 24.5) / 3) * 3;
+    if (tx != antes[0] || ty != antes[1] || x != antes[2])
+    {
+      if (x != antes[2])
+      {
+        corte.set(0, 0, Math.max(1, x + 16), 150);
+        gosma.clipRect = corte;
+      }
+      antes[0] = tx;
+      antes[1] = ty;
+      antes[2] = x;
+      trilho.setPosition(tx, ty);
+      gosma.setPosition(tx - 36, ty - 36);
+      borda.setPosition(tx + x - 102, ty - 36);
+    }
     // drenagem mais forte: a gosma da barra ferve em vermelho
-    var v = epico ? Math.round(70 + 50 * Math.sin(t / 60)) : 0;
-    for (q in [gosma, borda]) q.setColorTransform(1, 1, 1, vidaAlfa, v, 0, 0, 0);
-    var c = brilho * 50;
-    trilho.setColorTransform(COR[0], COR[1], COR[2], vidaAlfa, Math.round(c), Math.round(c), Math.round(c), 0);
-    ps.scoreText.y = textoY + 16;
-    for (n in 0...turma.length)
+    var v = epico ? 70 + Math.round(5 * Math.sin(t / 60)) * 10 : 0;
+    var mudou = vidaAlfa != antes[3];
+    if (mudou || v != antes[4])
+    {
+      antes[4] = v;
+      gosma.setColorTransform(1, 1, 1, vidaAlfa, v, 0, 0, 0);
+      borda.setColorTransform(1, 1, 1, vidaAlfa, v, 0, 0, 0);
+    }
+    var c = Math.round(brilho * 10) * 5;
+    if (mudou || c != antes[5])
+    {
+      antes[5] = c;
+      trilho.setColorTransform(COR[0], COR[1], COR[2], vidaAlfa, c, c, c, 0);
+    }
+    if (ps.scoreText.y != textoY + 16) ps.scoreText.y = textoY + 16;
+    if (mudou)
+    {
+      antes[3] = vidaAlfa;
+      for (q in [ps.iconP1, ps.iconP2, ps.scoreText, turma[0], turma[1]]) q.alpha = vidaAlfa;
+    }
+    if (turma[0].visible != juntos) for (i in turma) i.visible = juntos;
+    if (!juntos) return;
+    var p1 = ps.iconP1;
+    var larg = p1.width;
+    var a = p1.getCurrentAnimation();
+    for (n in 0...2)
     {
       var i = turma[n];
-      i.visible = juntos;
-      if (!juntos) continue;
-      var a = ps.iconP1.getCurrentAnimation();
       if (i.getCurrentAnimation() != a) i.playAnimation(a, 'idle');
-      var e = turmaBase[n] * 0.74 * ps.iconP1.width / 150;
-      i.scale.set(e, e);
-      i.updateHitbox();
-      i.x = ps.iconP1.x + ps.iconP1.width * (0.84 + n * 0.56);
-      i.y = ps.iconP1.y + ps.iconP1.height - i.height - 4;
-      i.alpha = vidaAlfa;
+      if (larg != antes[6])
+      {
+        var e = turmaBase[n] * 0.74 * larg / 150;
+        i.scale.set(e, e);
+        i.updateHitbox();
+      }
+      i.setPosition(p1.x + larg * (0.84 + n * 0.56), p1.y + p1.height - i.height - 4);
     }
+    antes[6] = larg;
   }
 
   // os receptores do lado do Miolo usam a gosma dele
@@ -400,16 +450,17 @@ class ReasoningSong extends Song
   }
 
   // o alvo fica exatamente onde a nota passa. O jogo monta os dois por contas diferentes, e no celular o tamanho muda tambem
-  function alinha(ps:Dynamic):Void
+  function alinha(ps:Dynamic, todos:Bool):Void
   {
-    for (l in [ps.playerStrumline, ps.opponentStrumline])
+    // na entrada confere os oito por quadro; depois um por quadro, em rodizio
+    for (n in 0...(todos ? 8 : 1))
     {
+      proxAlvo = (proxAlvo + 1) % 8;
+      var l = proxAlvo < 4 ? ps.playerStrumline : ps.opponentStrumline;
+      var r = l.strumlineNotes.members[proxAlvo % 4];
       var k = l.strumlineScale.y - (l.inArrowControlSchemeMode ? 0.1125 : 0);
-      for (r in l.strumlineNotes.members)
-      {
-        r.x = l.x + l.getXPos(r.direction) + 50 - r.width / 2;
-        r.y = l.y + 28.6 + 52 * k - r.height / 2;
-      }
+      r.x = l.x + l.getXPos(r.direction) + 50 - r.width / 2;
+      r.y = l.y + 28.6 + 52 * k - r.height / 2;
     }
   }
 
@@ -431,7 +482,7 @@ class ReasoningSong extends Song
 
     for (q in [[8, 0], [12, 1], [16, 0], [20, 1], [24, 0], [25, 1], [26, 2], [28, 0], [32, 1], [36, 0], [40, 1]]) foco(q[0], q[1]);
     em(B(24), function() { ritmo(2, 1.018); });
-    em(B(28), function() { ritmo(1, 1.022); });
+    em(B(28), function() { ritmo(1, 1.022); acende(true); direto = true; olha(focoAtual, 0); direto = false; });
     for (b in [28, 36, 80, 96]) em(B(b), function() { clarao(1, 350); });
 
     // vozes roubadas: vazio branco, so silhuetas
@@ -493,7 +544,15 @@ class ReasoningSong extends Song
     clarao0 = -9999;
     tremeu = -9999;
     fim = [0, 0, 0, 0, 0];
+    maior = 0;
+    passo = -1;
+    aberta = false;
+    antes = [-1, -1, -1, -1, -1, -1, -1];
     cenario(true, false);
+    acende(false);
+    puxaX = 0;
+    puxaY = 0;
+    puxaFim = -9999;
     fundo.visible = false;
     riscos.visible = false;
     tv.visible = false;
@@ -538,8 +597,102 @@ class ReasoningSong extends Song
   {
     var ps = PlayState.instance;
     if (!direto && prox > 0 && prox <= deixas.length && s - deixas[prox - 1].s > 12) dur = 0;
-    ps.tweenCameraToPosition(x, y, dur, FlxEase.cubeOut);
-    ps.tweenCameraZoom(z, dur, true, FlxEase.cubeOut);
+    ps.cancelCameraFollowTween();
+    ps.cameraFollowPoint.setPosition(x, y);
+    camDe = [camAqui[0], camAqui[1]];
+    camPara = [x, y];
+    camT0 = t;
+    camDur = dur * 1000;
+    // a tela virando corta as beiradas: abre um pouco para compensar
+    ps.tweenCameraZoom(acesa ? z * 0.92 : z, dur, true, FlxEase.cubeOut);
+  }
+
+  function filma(passou:Float):Void
+  {
+    var c = FlxG.camera;
+    if (c.target != null) c.target = null;
+    var u = camDur <= 0 ? 1 : Math.max(0, Math.min(1, (t - camT0) / camDur));
+    u = 1 - (1 - u) * (1 - u) * (1 - u);
+    camAqui[0] = camDe[0] + (camPara[0] - camDe[0]) * u;
+    camAqui[1] = camDe[1] + (camPara[1] - camDe[1]) * u;
+    if (t > puxaFim) { vaiX = 0; vaiY = 0; }
+    var k = Math.min(1, passou * 10);
+    puxaX = puxaX + (vaiX - puxaX) * k;
+    puxaY = puxaY + (vaiY - puxaY) * k;
+    var y = camAqui[1] + puxaY;
+    if (acesa)
+    {
+      var f = 1 - (s / 4 - Math.floor(s / 4));
+      y = y + 20 * f * f; // afunda na batida e sobe
+    }
+    var x = camAqui[0] + puxaX;
+    if (acesa)
+    {
+      // nunca mostra alem do cenario, nem em tela comprida de celular
+      var w = c.width / 2 / c.zoom;
+      var h = c.height / 2 / c.zoom;
+      x = w > 1300 ? 1072 : Math.max(w - 228, Math.min(2372 - w, x));
+      y = h > 630 ? 634 : Math.max(h + 4, Math.min(1264 - h, y));
+    }
+    c.scroll.set(x - c.width / 2, y - c.height / 2);
+  }
+
+  // lado: 0 = Miolo cantou, 1 = o nosso lado. So puxa a camera quem ela esta olhando
+  function puxa(lado:Int, dir:Int, dur:Float):Void
+  {
+    if (focoAtual != 2 && focoAtual != lado) return;
+    var f = acesa ? 52 : 26;
+    vaiX = dir == 0 ? -f : (dir == 3 ? f : 0);
+    vaiY = dir == 1 ? f * 0.8 : (dir == 2 ? -f * 0.8 : 0);
+    puxaFim = t + Math.max(dur, 260);
+  }
+
+  function montaLuz(ps:Dynamic):Void
+  {
+    var st = ps.currentStage;
+    var frag = Assets.getText(Paths.frag('miolo-fio'));
+    sombras = [];
+    for (p in [['lm', st.getBoyfriend()], ['chaz', chaz], ['rilley', rilley], ['urso', urso]])
+    {
+      if (p[1] == null) continue;
+      var q = new FunkinSprite(0, 0);
+      q.loadGraphic(Paths.image('efeitos/sombra-' + p[0], 'shared'));
+      q.antialiasing = false;
+      q.active = false;
+      q.scale.set(8, 8);
+      q.updateHitbox();
+      q.alpha = 0.62;
+      q.zIndex = 62;
+      q.visible = false;
+      st.add(q);
+      var f = new FlxRuntimeShader(frag);
+      f.setFloatArray('uFio', [p[0] == 'urso' ? -1 : 1, 0.9, 1, 0]);
+      sombras.push({q: q, c: p[1], f: f, x: p[1].characterOrigin.x - 132, y: p[1].characterOrigin.y - 36});
+    }
+  }
+
+  // acende ou apaga a padaria de briga; sempre escondido debaixo de um clarao
+  function acende(v:Bool):Void
+  {
+    acesa = v;
+    var st = PlayState.instance.currentStage;
+    for (n in ['parede', 'prateleiras', 'chao', 'balcao'])
+    {
+      if (v) mostra(st, n, false);
+      mostra(st, n + '-acesa', v);
+    }
+    if (v) mostra(st, 'luz', false); // a luz dela ja esta pintada no cenario aceso
+    for (z in sombras) z.c.shader = v ? z.f : null;
+    arrasta();
+  }
+
+  function arrasta():Void
+  {
+    for (z in sombras)
+    {
+      z.q.visible = acesa && z.c.visible;
+      if (z.q.visible) z.q.setPosition(z.c.x + z.x, 984 - 36);
+    }
   }
 
   function ritmo(cada:Int, forca:Float):Void
@@ -612,6 +765,7 @@ class ReasoningSong extends Song
     silhueta = true;
     neg = false;
     clarao(1, 300);
+    acende(false);
     cenario(false, false);
     fundo.visible = true;
     riscos.visible = true;
@@ -725,6 +879,7 @@ class ReasoningSong extends Song
     ps.playerStrumline.visible = true;
     vida(1);
     ritmo(1, 1.022);
+    acende(true);
     st.refresh();
     focoAtual = 0;
     olha(0, 0.9);
@@ -771,6 +926,9 @@ class ReasoningSong extends Song
     }
     pulos = [];
     trancos = [];
+    iTiro = 0;
+    iAtaque = 0;
+    sobra = true;
     tiro0 = -9999;
     desvioCam = false;
     epico = false;
@@ -859,6 +1017,10 @@ class ReasoningSong extends Song
 
   function golpes(ps:Dynamic, st:Dynamic):Void
   {
+    while (iTiro < tiros.length && s - tiros[iTiro].s >= 10) iTiro = iTiro + 1;
+    while (iAtaque < ataques.length && s - ataques[iAtaque].s > 10) iAtaque = iAtaque + 1;
+    var perto = (iTiro < tiros.length && s >= tiros[iTiro].s - 5) || (iAtaque < ataques.length && s >= ataques[iAtaque].s - 9);
+    if (!perto && !sobra) return;
     var bf = st.getBoyfriend();
     var dad = st.getDad();
     var ocupa = false;
@@ -868,8 +1030,9 @@ class ReasoningSong extends Song
     solta = false;
 
     var vai = 0.0;
-    for (a in tiros)
+    for (i in iTiro...tiros.length)
     {
+      var a = tiros[i];
       var d = s - a.s;
       if (d < -5) break;
       if (juntos && d < 10)
@@ -898,11 +1061,11 @@ class ReasoningSong extends Song
       }
     }
 
-    for (a in ataques)
+    for (j in iAtaque...ataques.length)
     {
+      var a = ataques[j];
       var d = s - a.s;
       if (d < -9) break;
-      if (d > 10) continue;
       if (d < 6) ocupa = true;
       var alto = a.k == 'desvia-alto';
       var rolo = a.k == 'desvia-rolo';
@@ -969,24 +1132,32 @@ class ReasoningSong extends Song
     }
 
     // pulo e tranco
-    for (p in pulos)
+    if (pulos.length > 0)
     {
-      var u = Math.max(0, (t - p.t) / 430);
-      var base = p.c == bf ? bfY : CHAO - p.c.characterOrigin.y;
-      p.c.y = u >= 1 ? base : base - 1000 * u * (1 - u);
+      for (p in pulos)
+      {
+        var u = Math.max(0, (t - p.t) / 430);
+        var base = p.c == bf ? bfY : CHAO - p.c.characterOrigin.y;
+        p.c.y = u >= 1 ? base : base - 1000 * u * (1 - u);
+      }
+      pulos = pulos.filter(function(p) { return t - p.t < 430 && t >= p.t; });
     }
-    pulos = pulos.filter(function(p) { return t - p.t < 430 && t >= p.t; });
-    for (p in trancos)
+    if (trancos.length > 0)
     {
-      var u = Math.max(0, Math.min(1, (t - p.t) / 420));
-      p.c.x = p.x + p.d * (1 - u) * (1 - u);
+      for (p in trancos)
+      {
+        var u = Math.max(0, Math.min(1, (t - p.t) / 420));
+        p.c.x = p.x + p.d * (1 - u) * (1 - u);
+      }
+      trancos = trancos.filter(function(p) { return t - p.t < 420 && t >= p.t; });
     }
-    trancos = trancos.filter(function(p) { return t - p.t < 420 && t >= p.t; });
 
     // no tiro o fundo apaga e quem esta na briga continua aceso
     var k = (t - tiro0) / 520;
     penumbra.visible = k >= 0 && k < 1;
     if (penumbra.visible) penumbra.alpha = (Preferences.flashingLights ? 0.78 : 0.35) * Math.min(1, 1.6 * (1 - k));
+    if (acesa) arrasta();
+    sobra = voando || desvioCam || frente > 0 || respingo.visible || penumbra.visible || pulos.length > 0 || trancos.length > 0;
   }
 
   function arremesso(q:Dynamic, u:Float, x0:Float, alto:Bool, rolo:Bool):Void
@@ -1026,7 +1197,11 @@ class ReasoningSong extends Song
     var dad = st.getDad();
 
     // abertura: sai do preto, barras de cinema, interface so depois do estouro
-    if (s < B(4))
+    if (aberta)
+    {
+      if (s > 1728) preto.alpha = Math.min(1, (s - 1728) / 14);
+    }
+    else if (s < B(4))
     {
       ps.camHUD.alpha = 0;
       preto.alpha = Math.max(0, Math.min(1, 1 - t / 700));
@@ -1037,12 +1212,13 @@ class ReasoningSong extends Song
     {
       ps.camHUD.alpha = Math.min(1, (t - B(4) * PASSO) / 400);
       barras(ps, 0);
-      if (s > B(108)) preto.alpha = Math.min(1, (s - B(108)) / 14);
+      aberta = ps.camHUD.alpha >= 1;
     }
 
     // clarao
     var q = (t - clarao0) / claraoDur;
-    branco.alpha = (q >= 0 && q < 1) ? claraoAmp * (1 - q) : 0;
+    if (q >= 0 && q < 1) branco.alpha = claraoAmp * (1 - q);
+    else if (branco.alpha > 0) branco.alpha = 0;
 
     if (silhueta)
     {
@@ -1083,7 +1259,7 @@ class ReasoningSong extends Song
     }
 
     // quem segura nota comprida continua cantando
-    for (i in 0...5) if (extras[i] != null && t < fim[i]) extras[i].holdTimer = 0;
+    if (t < maior) for (i in 0...5) if (extras[i] != null && t < fim[i]) extras[i].holdTimer = 0;
 
     // o Urso salvo canta junto
     while (segurou && proxUrso < URSO_CANTA.length && s >= URSO_CANTA[proxUrso][0])
@@ -1094,11 +1270,25 @@ class ReasoningSong extends Song
     }
 
     golpes(ps, st);
-    alinha(ps);
-    epico = false;
-    for (q in EPICO) if (s >= B(q[0]) && s < B(q[1])) epico = true;
+    alinha(ps, !aberta);
+    var n = Math.floor(s);
+    if (n != passo)
+    {
+      passo = n;
+      epico = false;
+      for (q in EPICO) if (s >= B(q[0]) && s < B(q[1])) epico = true;
+      if (n % 16 == 0 && t > 0)
+      {
+        // a gosma da barra anda sozinha; na cabeca do compasso acerta o passo com a musica
+        var f = Math.floor(s * 4) % 32;
+        gosma.animation.curAnim.curFrame = f;
+        borda.animation.curAnim.curFrame = f;
+      }
+      vozes(ps);
+    }
+    else if (segurou && s > 1263 && s < 1265) vozes(ps);
     barra(ps, event.elapsed);
-    vozes(ps);
+    filma(event.elapsed);
   }
 
   function barras(ps:Dynamic, h:Float):Void
@@ -1130,6 +1320,7 @@ class ReasoningSong extends Song
     c.playSingAnimation(dir, false, '');
     c.holdTimer = 0;
     fim[i] = t + dur;
+    maior = Math.max(maior, fim[i]);
   }
 
   override function onNoteHit(event):Void
@@ -1143,11 +1334,13 @@ class ReasoningSong extends Song
     if (d.getMustHitNote())
     {
       brilho = 1;
+      puxa(1, dir, d.length);
       if (k == 'tiro') escolhe(true);
       else if (k.substr(0, 5) == 'atira' || k.substr(0, 6) == 'desvia')
       {
         var a = acha(k, d.time);
         if (a != null) a.e = 1;
+        sobra = true;
         if (k.substr(0, 5) == 'atira') dispara(k == 'atira-chaz');
         else
         {
@@ -1167,6 +1360,7 @@ class ReasoningSong extends Song
     else
     {
       pulso = epico ? 1.8 : 1;
+      puxa(0, dir, d.length);
       var ps = PlayState.instance;
       if (ps.health > PISO) ps.health = Math.max(PISO, ps.health - DRENO * (epico ? 1.2 : 1));
       var dad = PlayState.instance.currentStage.getDad();
@@ -1199,6 +1393,7 @@ class ReasoningSong extends Song
       if (a == null || a.e != 0) return;
       a.e = 2;
       a.f = 3;
+      sobra = true;
       // logo depois daqui o jogo poe no LM a pose de quem errou cantando, e ela fura qualquer trava: fecha essa porta ate o proximo quadro
       var bf = PlayState.instance.currentStage.getBoyfriend();
       bf.ignoreExclusionPref = [];
@@ -1241,7 +1436,7 @@ class ReasoningSong extends Song
     if (bf != null)
     {
       limpa(bf);
-      bf.visible = true;
+      bf.visible = false; // quem morre em cena sao os desenhos do modulo miolo-morte
       bf.idleSuffix = '';
       bf.canPlayOtherAnims = true;
       bf.x = bfX;
@@ -1251,6 +1446,7 @@ class ReasoningSong extends Song
     for (q in [preto, branco, barraCima, barraBaixo]) if (q != null) q.alpha = 0;
     if (tv != null) tv.visible = false;
     if (ps.vocals != null) ps.vocals.stop();
+    GameOverSubState.animationSuffix = juntos ? (urso != null && segurou ? '-urso' : '-juntos') : '';
   }
 
   override function onSongRetry(event):Void

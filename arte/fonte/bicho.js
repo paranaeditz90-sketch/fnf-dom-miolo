@@ -119,6 +119,7 @@ function bicho(Q,cfg,p,x_={}){
   const bn=braco(p.bN,ombN,'N'),desBN=()=>{if(p.bN.t==='nada')return;Q.grupo(bn.f,{cor:C.pelo,sombra:C.sombra,tinta:ti,w,sx:-5,sy:-6,rim,rimA:.7,rx,ry,linhas:bn.l,pinta:cfg.pintaBN&&(x=>cfg.pintaBN(x,bn,C,ES,p))});if(cfg.depoisBN)cfg.depoisBN(Q,bn,p,C,ES)};
   if(!p.bN.cima||Q.px)desBN();
   // 6 cabeca
+  if(p.semCab)return{B,hp,bn,bl,ombN,ombL};   // cena de morte: corpo sem cabeca
   if(Q.px&&PELE[cfg.nome]){if(p.so)Q.P.fill(0);const nn=corpo(nk),K=cabecaPx(Q,cfg,p,x_,G(V.add(nn,[hd.x,hd.y])),qx);return{B,hp,bn,bl,ombN,ombL,cab:K}}
   if(p.so){Q.x.save();Q.x.setTransform(1,0,0,1,0,0);Q.x.clearRect(0,0,Q.c.width,Q.c.height);Q.x.restore()}
   if(cfg.atras)cfg.atras(Q,{hp,C,w,x_,p,rx,ry,rim});

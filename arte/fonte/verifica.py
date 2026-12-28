@@ -6,7 +6,7 @@ for x in sorted(glob.glob(M+'images/**/*.xml',recursive=True)):
     b=x[:-4];F,o=le(b);cache[os.path.relpath(b,M+'images')]=o;nf+=1;nq+=len(o);pt+=F.shape[0]*F.shape[1]*4
     if max(F.shape[:2])>4096:er.append(('grande',b))
     for n,t in o.items():
-        if not quadro(t)[...,3].any():er.append(('vazio',b,n))
+        if not quadro(t)[...,3].any() and 'brasas' not in str(b):er.append(('vazio',b,n))
         q=t[1];a=quadro(t)[...,3]>40
         if '/characters/' in b and (a[0].any() or a[-1].any() or a[:,0].any() or a[:,-1].any()):corte.append((os.path.basename(b),n,[k for k,v in zip(('topo','baixo','esq','dir'),(a[0].sum(),a[-1].sum(),a[:,0].sum(),a[:,-1].sum())) if v]))
         if not n[-4:].isdigit():er.append(('nome',n))

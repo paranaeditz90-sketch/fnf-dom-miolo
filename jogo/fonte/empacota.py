@@ -23,8 +23,8 @@ if not SE and os.listdir(f'{AQ}/shaders'):copia(f'{AQ}/shaders','shaders')
 # ---- personagens
 for c in('lm','chaz','rilley','urso','dom-miolo','seu-sonho','dona-broa'):
     d=J(f'{AR}/data/characters/{c}.json')
-    if c=='lm':                                                            # cena de morte provisoria, so com o que ja existe
-        d['animations']+=[dict(name='firstDeath',prefix='LM erra baixo',offsets=[0,0],frameRate=10,looped=False),dict(name='deathLoop',prefix='LM segura baixo',offsets=[0,0],frameRate=8,looped=True),dict(name='deathConfirm',prefix='LM abre recarga',offsets=[0,0],frameRate=24,looped=False)]
+    if c=='lm':                                                            # na tela de morte ele fica invisivel (quem morre sao os desenhos de images/morte); a duracao de firstDeath diz ao jogo quando comeca a musica
+        for sf_,n in(('',6),('-juntos',9),('-urso',10)):d['animations']+=[dict(name='firstDeath'+sf_,prefix='LM parado',offsets=[0,0],frameRate=1,looped=False,frameIndices=[0]*n)]+[dict(name=x+sf_,prefix='LM parado',offsets=[0,0],frameRate=1,looped=True,frameIndices=[0]) for x in('deathLoop','deathConfirm')]
     G(f'data/characters/{c}.json',d)
 G('data/stages/padaria.json',J(f'{AR}/data/stages/padaria.json'))
 PX=J(os.environ.get('FNF_ASSETS','/home/user/funkincrew/assets')+'/preload/data/notestyles/pixel.json')['assets']   # o jogo NAO procura a cobertura da nota comprida no fallback (fecha na 1a nota comprida), entao vai copiada
@@ -60,12 +60,13 @@ for tipo,nome in(('tiro','Atirar (Reasoning)'),('desvia','Desviar (Reasoning)'))
         for q in range(4):fo.paste(Image.fromarray(seta_golpe(tipo,i,q)),(q*26+1,i*26+1));xm.append(f'\t<SubTexture name="{tipo}{dr}{q:04d}" x="{q*26+1}" y="{i*26+1}" width="24" height="24" frameX="2" frameY="2" frameWidth="20" frameHeight="20"/>')
     G(f'shared/images/notas/{tipo}-notas.png',fo);G(f'shared/images/notas/{tipo}-notas.xml',f'<?xml version="1.0" encoding="utf-8"?>\n<TextureAtlas imagePath="{tipo}-notas.png">\n'+'\n'.join(xm)+'\n</TextureAtlas>\n')
     G(f'data/notestyles/{tipo}.json',dict(version='1.1.0',name=nome,author='LM',fallback='lm',assets=dict(note=dict(assetPath=f'shared:notas/{tipo}-notas',scale=esc,offsets=[0,0],isPixel=True,animated=True,data={k.lower():dict(prefix=tipo+k,frameRate=12,looped=True) for k in('Left','Down','Up','Right')}),holdNoteCover=PX['holdNoteCover'],noteSplash=PX['noteSplash'])))
-copia(f'{AR}/images/golpes','shared/images/golpes')
+copia(f'{AR}/images/golpes','shared/images/golpes');copia(f'{AR}/images/morte','shared/images/morte')
 import sons;sons.main(os.path.join(D,'shared/sounds/golpes'))
 # ---- setas e musica
 chart.main(os.path.join(D,'data/songs',ID))
 sc=os.path.join(D,'scripts/songs',ID+'.hxc');t=open(sc).read();ur=[[s,l,d] for s,m,d,v,l in chart.faixas([(s,m,d,'urso') for s,m,d in pt.URS])];t=t.replace('/*URSO_CANTA*/[]',json.dumps(ur));assert 'URSO_CANTA*/' not in t;open(sc,'w').write(t)
 if not os.path.exists(os.path.join(D,'songs',ID,'Inst.ogg')):import audio;audio.main(os.path.join(D,'songs',ID))
+import morte_som;morte_som.main(D)
 # ---- menus
 def texto(l,cor,k,sombra=(16,10,20)):
     f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',11);w=max(int(f.getlength(x)) for x in l)+4;m=Image.new('L',(w,len(l)*12+3),0);d=ImageDraw.Draw(m);d.fontmode='1'

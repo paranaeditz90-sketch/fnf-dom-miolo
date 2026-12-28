@@ -8,8 +8,8 @@
       "name": "parede",
       "assetPath": "padaria/parede",
       "position": [
-        -241.0,
-        -100
+        -261.5,
+        -107.2
       ],
       "zIndex": 10,
       "scale": [
@@ -17,8 +17,8 @@
         8
       ],
       "scroll": [
-        0.9,
-        1
+        0.85,
+        0.97
       ],
       "alpha": 1.0,
       "isPixel": true,
@@ -28,8 +28,8 @@
       "name": "prateleiras",
       "assetPath": "padaria/prateleiras",
       "position": [
-        695.0,
-        120
+        674.5,
+        112.8
       ],
       "zIndex": 14,
       "scale": [
@@ -37,8 +37,8 @@
         8
       ],
       "scroll": [
-        0.9,
-        1
+        0.85,
+        0.97
       ],
       "alpha": 1.0,
       "isPixel": true,
@@ -48,8 +48,8 @@
       "name": "gosma-parede",
       "assetPath": "padaria/gosma-parede",
       "position": [
-        599.0,
-        -100
+        578.5,
+        -107.2
       ],
       "zIndex": 16,
       "scale": [
@@ -57,8 +57,8 @@
         2
       ],
       "scroll": [
-        0.9,
-        1
+        0.85,
+        0.97
       ],
       "alpha": 1.0,
       "isPixel": true,
@@ -82,8 +82,8 @@
       "name": "gosma-porta",
       "assetPath": "padaria/gosma-porta",
       "position": [
-        19.0,
-        -100
+        -1.5,
+        -107.2
       ],
       "zIndex": 17,
       "scale": [
@@ -91,8 +91,8 @@
         2
       ],
       "scroll": [
-        0.9,
-        1
+        0.85,
+        0.97
       ],
       "alpha": 1.0,
       "isPixel": true,
@@ -136,8 +136,8 @@
       "name": "balcao",
       "assetPath": "padaria/balcao",
       "position": [
-        903.6,
-        424
+        895.4,
+        421.6
       ],
       "zIndex": 30,
       "scale": [
@@ -145,8 +145,8 @@
         8
       ],
       "scroll": [
-        0.96,
-        1
+        0.94,
+        0.99
       ],
       "alpha": 1.0,
       "isPixel": true,
@@ -156,8 +156,8 @@
       "name": "gosma-balcao",
       "assetPath": "padaria/gosma-balcao",
       "position": [
-        843.6,
-        460
+        835.4,
+        457.6
       ],
       "zIndex": 32,
       "scale": [
@@ -165,8 +165,8 @@
         2
       ],
       "scroll": [
-        0.96,
-        1
+        0.94,
+        0.99
       ],
       "alpha": 1.0,
       "isPixel": true,
@@ -293,8 +293,8 @@
       "name": "frente",
       "assetPath": "padaria/frente",
       "position": [
-        -249.5,
-        -128.0
+        -188.0,
+        -116.0
       ],
       "zIndex": 220,
       "scale": [
@@ -302,8 +302,8 @@
         8
       ],
       "scroll": [
-        1.25,
-        1.1
+        1.4,
+        1.15
       ],
       "alpha": 1.0,
       "isPixel": true,

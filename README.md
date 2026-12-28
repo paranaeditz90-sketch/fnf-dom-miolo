@@ -2,7 +2,7 @@
 
 Mod de fã, tema Pibby, para o V-Slice (0.8.x), pensado para jogar no celular. Música: **Reasoning**. Semana: DOM MIOLO.
 
-**Baixar e jogar:** [`jogo/dom-miolo-v0.3.0.zip`](jogo/dom-miolo-v0.3.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
+**Baixar e jogar:** [`jogo/dom-miolo-v0.4.0.zip`](jogo/dom-miolo-v0.4.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
 
 Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço no meio de um golpe, erros de propósito, tela 16:9 e layout de celular em 20:9). Ainda não testado num celular de verdade.
 
@@ -28,7 +28,11 @@ Abertura do LM: `idle-arma` (parado com a arma), `abertura-recarrega` (compasso 
 
 170 BPM. Só personagem infectado tem glitch na voz.
 
-Na batalha final entram mais dois infectados originais da padaria: Seu Sonho e Dona Broa. Falta fazer: a cena de morte com gore (por enquanto a morte é simples).
+Na batalha final entram mais dois infectados originais da padaria: Seu Sonho e Dona Broa. 
+
+**Cena de morte (tem sangue).** Antes da batalha final morre só o LM: é decapitado e a gosma levanta o corpo. Na batalha final cada um morre de um jeito: Rilley espetada, Chaz partido ao meio, Urso mastigado (se o LM não atirou nele) e o LM por último. Tocar na tela ou apertar ENTER pula e tenta de novo a qualquer momento depois do primeiro segundo. Desenhos: `arte/fonte/morte_poses.js` e `morte.py`; som e música: `jogo/fonte/morte_som.py`; roteiro e câmera: `jogo/fonte/scripts/modules/miolo-morte.hxc`.
+
+**Movimento.** A cada batida a tela inteira entorta para um lado e volta devagar, a câmera é puxada para o lado da seta e os móveis pulam. Quem desliga o zoom da câmera nas opções do jogo recebe só um pouco disso, e quem desliga as luzes piscando recebe clarões bem mais fracos.
 
 A cena das silhuetas tem clarões de tela cheia. Eles estão marcados com `pisca: true` em `arte/mod/data/cenas/silhuetas.json`, para dar para desligar.
 

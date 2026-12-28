@@ -8,12 +8,12 @@ def prop(nome,x,y,z,sc=(1,1),scale=1,anim=None,px=False,alpha=1.,blend='',fps=24
     if blend:d['blend']=blend
     if anim:d['animType']='sparrow';d['animations']=[dict(name='idle',prefix=anim,offsets=[0,0],frameRate=fps,looped=True)];d['startingAnimation']='idle'
     return d
-F=(.9,1);B=(.96,1);U=(1,1)
+F=(.85,.97);B=(.94,.99);U=(1,1)   # quanto cada camada anda com a camera: quanto menor, mais longe
 G=lambda n,z,sc,fps=12:prop(n,*P[n],z,sc,2,n,True,fps=fps)
 def props(esc):                                                             # camadas em pixel art: 1 pixel da imagem = 8 do jogo (o tamanho de pixel dos bonecos); so a gosma tem grade menor
     X=lambda n,x,y,z,sc,anim=None,**k:prop(n,x,y,z,sc,8,anim,True,**k)
-    l=[X('parede',-200,-100,10,F),X('tv',1688,144,12,F,'tv chuvisco'),X('prateleiras',736,120,14,F),G('gosma-parede',16,F),G('gosma-porta',17,F),X('chao',-200,804,20,U),X('balcao',920,424,30,B),G('gosma-balcao',32,B),G('riscos-chao',34,U,24),
-       X('luz',-200,-100,40,F,blend='add'),G('gosma-poca',50,U),X('feixe',-200,-100,200,U,blend='add'),X('poeira',-152,96,210,(1.05,1),'poeira',blend='add'),X('frente',-352,-152,220,(1.25,1.1)),X('escuro',-352,-152,300,U,alpha=1. if esc else 0.)]
+    l=[X('parede',-200,-100,10,F),X('tv',1688,144,12,F,'tv chuvisco'),X('prateleiras',736,120,14,F),G('gosma-parede',16,F),G('gosma-porta',17,F),X('chao',-200,804,20,U),*([] if esc else [X('parede-acesa',-200,-100,11,F),X('prateleiras-acesa',736,120,15,F),X('chao-acesa',-200,804,21,U),X('balcao-acesa',920,424,31,B)]),X('balcao',920,424,30,B),G('gosma-balcao',32,B),G('riscos-chao',34,U,24),
+       X('luz',-200,-100,40,F,blend='add'),G('gosma-poca',50,U),X('feixe',-200,-100,200,U,blend='add'),X('poeira',-152,96,210,(1.05,1),'poeira',blend='add'),X('frente',-352,-152,220,(1.4,1.15)),X('escuro',-352,-152,300,U,alpha=1. if esc else 0.)]
     if esc:l=[p for p in l if p['name'] not in('feixe','luz','tv')]
     return l
 ch=lambda x,y,z,c:dict(zIndex=z,position=[x,y],scale=1,cameraOffsets=c,scroll=[1,1])
