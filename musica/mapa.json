@@ -1,0 +1,533 @@
+{
+ "bpm": 170,
+ "passos_por_compasso": 16,
+ "secoes": {
+  "intro": 0,
+  "verso": 11294,
+  "sobe": 33882,
+  "drop": 39529,
+  "roubo": 62118,
+  "urso": 84706,
+  "tiro": 107294,
+  "final": 112941,
+  "tom": 135529,
+  "fim": 146824
+ },
+ "eventos": [
+  {
+   "ms": 1235,
+   "compasso": 0,
+   "passo": 14,
+   "tipo": "canal",
+   "dur_ms": 176
+  },
+  {
+   "ms": 11029,
+   "compasso": 7,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 11162,
+   "compasso": 7,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 11294,
+   "compasso": 8,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 16676,
+   "compasso": 11,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 16809,
+   "compasso": 11,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 27971,
+   "compasso": 19,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 28103,
+   "compasso": 19,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 38868,
+   "compasso": 27,
+   "passo": 8.5,
+   "tipo": "canal",
+   "dur_ms": 141
+  },
+  {
+   "ms": 39000,
+   "compasso": 27,
+   "passo": 10,
+   "tipo": "silencio",
+   "dur_ms": 529
+  },
+  {
+   "ms": 39529,
+   "compasso": 28,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 42000,
+   "compasso": 29,
+   "passo": 12,
+   "tipo": "trava",
+   "dur_ms": 176
+  },
+  {
+   "ms": 42176,
+   "compasso": 29,
+   "passo": 14,
+   "tipo": "canal",
+   "dur_ms": 176
+  },
+  {
+   "ms": 44559,
+   "compasso": 31,
+   "passo": 9,
+   "tipo": "canal",
+   "dur_ms": 88
+  },
+  {
+   "ms": 44912,
+   "compasso": 31,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 265
+  },
+  {
+   "ms": 47735,
+   "compasso": 33,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 47868,
+   "compasso": 33,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 50559,
+   "compasso": 35,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 50691,
+   "compasso": 35,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 50824,
+   "compasso": 36,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 56206,
+   "compasso": 39,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 176
+  },
+  {
+   "ms": 56382,
+   "compasso": 39,
+   "passo": 15,
+   "tipo": "canal",
+   "dur_ms": 88
+  },
+  {
+   "ms": 61235,
+   "compasso": 43,
+   "passo": 6,
+   "tipo": "alto_falante_tv",
+   "dur_ms": 529
+  },
+  {
+   "ms": 61765,
+   "compasso": 43,
+   "passo": 12,
+   "tipo": "canal",
+   "dur_ms": 353
+  },
+  {
+   "ms": 64676,
+   "compasso": 45,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 64809,
+   "compasso": 45,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 64941,
+   "compasso": 46,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 67500,
+   "compasso": 47,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 265
+  },
+  {
+   "ms": 70324,
+   "compasso": 49,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 70456,
+   "compasso": 49,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 70588,
+   "compasso": 50,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 73147,
+   "compasso": 51,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 265
+  },
+  {
+   "ms": 75971,
+   "compasso": 53,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 76103,
+   "compasso": 53,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 76235,
+   "compasso": 54,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 78794,
+   "compasso": 55,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 265
+  },
+  {
+   "ms": 79059,
+   "compasso": 56,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 79341,
+   "compasso": 56,
+   "passo": 3.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 79694,
+   "compasso": 56,
+   "passo": 7.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 80047,
+   "compasso": 56,
+   "passo": 11.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 80400,
+   "compasso": 56,
+   "passo": 15.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 80753,
+   "compasso": 57,
+   "passo": 3.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 81106,
+   "compasso": 57,
+   "passo": 7.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 81459,
+   "compasso": 57,
+   "passo": 11.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 81812,
+   "compasso": 57,
+   "passo": 15.2,
+   "tipo": "canal",
+   "dur_ms": 71
+  },
+  {
+   "ms": 83824,
+   "compasso": 59,
+   "passo": 6,
+   "tipo": "trava",
+   "dur_ms": 265
+  },
+  {
+   "ms": 84397,
+   "compasso": 59,
+   "passo": 12.5,
+   "tipo": "silencio",
+   "dur_ms": 1015
+  },
+  {
+   "ms": 84706,
+   "compasso": 60,
+   "passo": 0,
+   "tipo": "tela_preta",
+   "dur_ms": 2824
+  },
+  {
+   "ms": 110824,
+   "compasso": 78,
+   "passo": 8,
+   "tipo": "NOTA_DO_TIRO",
+   "dur_ms": 706
+  },
+  {
+   "ms": 111529,
+   "compasso": 79,
+   "passo": 0,
+   "tipo": "resposta_da_escolha",
+   "dur_ms": 706
+  },
+  {
+   "ms": 111529,
+   "compasso": 79,
+   "passo": 0,
+   "tipo": "tiro",
+   "dur_ms": 0,
+   "final": "atirou"
+  },
+  {
+   "ms": 112235,
+   "compasso": 79,
+   "passo": 8,
+   "tipo": "recarga_ferrolho_tras",
+   "dur_ms": 353,
+   "final": "atirou"
+  },
+  {
+   "ms": 112588,
+   "compasso": 79,
+   "passo": 12,
+   "tipo": "recarga_ferrolho_frente",
+   "dur_ms": 176,
+   "final": "atirou"
+  },
+  {
+   "ms": 112765,
+   "compasso": 79,
+   "passo": 14,
+   "tipo": "cartucho_no_chao",
+   "dur_ms": 0,
+   "final": "atirou"
+  },
+  {
+   "ms": 112941,
+   "compasso": 80,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 118324,
+   "compasso": 83,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 118456,
+   "compasso": 83,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 123971,
+   "compasso": 87,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 124103,
+   "compasso": 87,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 124235,
+   "compasso": 88,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 126794,
+   "compasso": 89,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 126926,
+   "compasso": 89,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 129618,
+   "compasso": 91,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 129750,
+   "compasso": 91,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 132441,
+   "compasso": 93,
+   "passo": 13,
+   "tipo": "trava",
+   "dur_ms": 132
+  },
+  {
+   "ms": 132574,
+   "compasso": 93,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 134647,
+   "compasso": 95,
+   "passo": 6,
+   "tipo": "alto_falante_tv",
+   "dur_ms": 441
+  },
+  {
+   "ms": 135088,
+   "compasso": 95,
+   "passo": 11,
+   "tipo": "canal",
+   "dur_ms": 265
+  },
+  {
+   "ms": 135353,
+   "compasso": 95,
+   "passo": 14,
+   "tipo": "trava",
+   "dur_ms": 176
+  },
+  {
+   "ms": 135529,
+   "compasso": 96,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  },
+  {
+   "ms": 146471,
+   "compasso": 103,
+   "passo": 12,
+   "tipo": "trava",
+   "dur_ms": 221
+  },
+  {
+   "ms": 146691,
+   "compasso": 103,
+   "passo": 14.5,
+   "tipo": "canal",
+   "dur_ms": 132
+  },
+  {
+   "ms": 146824,
+   "compasso": 104,
+   "passo": 0,
+   "tipo": "clarao",
+   "dur_ms": 0
+  }
+ ]
+}

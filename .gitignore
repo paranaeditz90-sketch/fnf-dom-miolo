@@ -1,0 +1,8 @@
+*.npy
+*.pkl
+*.wav
+__pycache__/
+saida/
+entrega/
+bancos/
+!musica/fonte/amostras/*.wav
