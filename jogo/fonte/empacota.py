@@ -67,6 +67,13 @@ chart.main(os.path.join(D,'data/songs',ID))
 sc=os.path.join(D,'scripts/songs',ID+'.hxc');t=open(sc).read();ur=[[s,l,d] for s,m,d,v,l in chart.faixas([(s,m,d,'urso') for s,m,d in pt.URS])];t=t.replace('/*URSO_CANTA*/[]',json.dumps(ur));assert 'URSO_CANTA*/' not in t;open(sc,'w').write(t)
 if not os.path.exists(os.path.join(D,'songs',ID,'Inst.ogg')):import audio;audio.main(os.path.join(D,'songs',ID))
 import morte_som;morte_som.main(D)
+# ---- menu de pausa: as tabelas entram no script (rosto do LM por quadro, o que falta da musica, pesos da probabilidade)
+import chance,pausa_som,glob
+copia(f'{AR}/images/pausa','shared/images/pausa');pausa_som.main(D)
+pp=os.path.join(D,'scripts/modules/miolo-pausa.hxc');t=open(pp).read();ch=json.load(open(glob.glob(os.path.join(D,'data/songs',ID,'*-chart.json'))[0]))
+rs=J(f'{AR}/data/pausa-rosto.json');tb=chance.tabela(ch);tb={k:tb[k] for k in sorted(tb,key=lambda k:k!='normal')}
+for m,v in(('/*POSES*/[]',list(rs)),('/*ROSTO*/[]',list(rs.values())),('/*NIVEIS*/[]',list(tb)),('/*RESTA*/[]',list(tb.values())),('/*PESO*/[]',chance.PESO)):assert m in t,m;t=t.replace(m,json.dumps(v,separators=(',',':'),ensure_ascii=False))
+open(pp,'w').write(t)
 # ---- menus
 def texto(l,cor,k,sombra=(16,10,20)):
     f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',11);w=max(int(f.getlength(x)) for x in l)+4;m=Image.new('L',(w,len(l)*12+3),0);d=ImageDraw.Draw(m);d.fontmode='1'

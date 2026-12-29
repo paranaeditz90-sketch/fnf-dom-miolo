@@ -1172,12 +1172,6 @@ class ReasoningSong extends Song
 
   // ---------------------------------------------------------------- quadro a quadro
 
-  override function onSongStart(event):Void
-  {
-    super.onSongStart(event);
-    if (PlayState.instance == dono) dono.isInCountdown = false;
-  }
-
   override function onUpdate(event):Void
   {
     super.onUpdate(event);

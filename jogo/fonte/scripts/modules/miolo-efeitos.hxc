@@ -50,6 +50,7 @@ class MioloEfeitosModule extends Module
   var branqueou:Int = 0;
   var nLuz:Int = -1;
   var graus:Float = 0;
+  var calma:Float = 0; // o menu de pausa (miolo-pausa) desentorta a tela enquanto esta aberto
   var grausHud:Float = 0;
   var mexe:Float = 1; // quem desliga o balanco da camera nas opcoes do jogo quase nao ve a tela virar
   var balanca:Array<Dynamic> = []; // [prateleiras, balcao]: pulam um pixel na batida, uma de cada vez
@@ -452,7 +453,7 @@ class MioloEfeitosModule extends Module
     var antes = graus;
     graus = 0;
     grausHud = 0;
-    var a = v[7] * mexe;
+    var a = v[7] * mexe * (1 - calma);
     if (a > 0)
     {
       var f = fr(s / 4);

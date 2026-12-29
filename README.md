@@ -2,9 +2,9 @@
 
 Mod de fã, tema Pibby, para o V-Slice (0.8.x), pensado para jogar no celular. Música: **Reasoning**. Semana: DOM MIOLO.
 
-**Baixar e jogar:** [`jogo/dom-miolo-v0.4.0.zip`](jogo/dom-miolo-v0.4.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
+**Baixar e jogar:** [`jogo/dom-miolo-v0.5.0.zip`](jogo/dom-miolo-v0.5.0.zip). Abra o jogo uma vez, coloque o zip (sem extrair) na pasta `mods` do jogo, force a parada do app e abra de novo. No Android a pasta aparece no app Arquivos, na lateral, em "Friday Night Funkin'".
 
-Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço no meio de um golpe, erros de propósito, tela 16:9 e layout de celular em 20:9). Ainda não testado num celular de verdade.
+Testado no V-Slice 0.8.7 compilado no Linux, no automático (os dois finais, recomeço no meio de um golpe, erros de propósito, tela 16:9 e layout de celular em 20:9). No celular quem testa é o autor.
 
 - `jogo/fonte`: o que transforma arte e música em mod: `chart.py` (as setas), `scripts` (cenas, notas, barra de vida) e `empacota.py` (monta a pasta e o zip).
 
@@ -31,6 +31,8 @@ Abertura do LM: `idle-arma` (parado com a arma), `abertura-recarrega` (compasso 
 Na batalha final entram mais dois infectados originais da padaria: Seu Sonho e Dona Broa. 
 
 **Cena de morte (tem sangue).** Antes da batalha final morre só o LM: é decapitado e a gosma levanta o corpo. Na batalha final cada um morre de um jeito: Rilley espetada, Chaz partido ao meio, Urso mastigado (se o LM não atirou nele) e o LM por último. Tocar na tela ou apertar ENTER pula e tenta de novo a qualquer momento depois do primeiro segundo. Desenhos: `arte/fonte/morte_poses.js` e `morte.py`; som e música: `jogo/fonte/morte_som.py`; roteiro e câmera: `jogo/fonte/scripts/modules/miolo-morte.hxc`.
+
+**Menu de pausa (modo varredura).** Pausar congela a cena: uma onda sai do LM, tira a cor de tudo e a câmera mergulha no rosto dele. Continuar é a mesma animação ao contrário, e a música volta no ponto em que parou. Um objetivo só, "Não deixe eles tocarem em você", e a probabilidade de sucesso muda conforme se joga (vida, acertos recentes e gerais, o que falta da música e quanto o Miolo ainda drena), com a diferença desde a última pausa. A conta vem de partidas simuladas com as regras do mod, então é uma estimativa: `jogo/fonte/chance.py`. Desenhos: `arte/fonte/pausa.py`; sons: `jogo/fonte/pausa_som.py`; câmera e toque: `jogo/fonte/scripts/modules/miolo-pausa.hxc`.
 
 **Movimento.** A cada batida a tela inteira entorta para um lado e volta devagar, a câmera é puxada para o lado da seta e os móveis pulam. Quem desliga o zoom da câmera nas opções do jogo recebe só um pouco disso, e quem desliga as luzes piscando recebe clarões bem mais fracos.
 

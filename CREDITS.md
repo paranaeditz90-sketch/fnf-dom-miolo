@@ -24,3 +24,6 @@ Usado na música e nos tiros durante o jogo. Os outros sons dos golpes (arremess
 Composição original deste mod.
 Instrumentos: MuseScore General e FluidR3 GM (MIT).
 TV e erros (Freesound, CC0): 50500 Gaiamuse, 428617 iut_Paris8, 470057 verasalt, 264935 Sassaby, 706173 frodeims.
+
+## Letras do menu de pausa
+GNU Unifont (https://unifoundry.com/unifont/), licença SIL OFL 1.1, desenhadas em imagem. Os sons do menu são sintetizados neste mod. O visual é inspirado no modo de análise de Detroit: Become Human (Quantic Dream); nenhum arquivo do jogo foi usado.
