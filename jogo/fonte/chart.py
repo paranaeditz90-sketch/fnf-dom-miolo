@@ -64,7 +64,7 @@ def main(pasta):
     json.dump(ch,open(f'{pasta}/{ID}-chart.json','w'),separators=(',',':'))
     md=dict(version='2.2.4',songName='Reasoning',artist='LM',charter='LM',offsets={},
       playData=dict(songVariations=[],difficulties=['easy','normal','hard'],characters=dict(player='lm',girlfriend='',opponent='dom-miolo',opponentVocals=['dom-miolo','segurou'],playerVocals=['lm']),
-        stage='padaria',noteStyle='lm',ratings=dict(easy=3,normal=6,hard=10),album='volume1',previewStart=39529,previewEnd=54529),
+        stage='padaria',noteStyle='lm',ratings=dict(easy=3,normal=6,hard=10),album='dom-miolo',previewStart=39529,previewEnd=54529),
       generatedBy='reasoning/chart.py',timeFormat='ms',timeChanges=[dict(t=0,b=0,bpm=170,n=4,d=4,bt=[4,4,4,4])])
     json.dump(md,open(f'{pasta}/{ID}-metadata.json','w'),indent=1,ensure_ascii=False)
     for k,v in N.items():

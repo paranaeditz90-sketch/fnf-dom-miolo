@@ -1,0 +1,14 @@
+{
+ "version": "1.0.0",
+ "name": "Dom Miolo",
+ "artists": [
+  "LM"
+ ],
+ "albumArtAsset": "freeplay/albumRoll/dom-miolo",
+ "albumTitleAsset": "freeplay/albumRoll/dom-miolo-text",
+ "albumTitleOffsets": [
+  -35,
+  -278
+ ],
+ "albumOSTName": "DOM MIOLO"
+}

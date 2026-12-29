@@ -25,5 +25,8 @@ Composição original deste mod.
 Instrumentos: MuseScore General e FluidR3 GM (MIT).
 TV e erros (Freesound, CC0): 50500 Gaiamuse, 428617 iut_Paris8, 470057 verasalt, 264935 Sassaby, 706173 frodeims.
 
+## Capa da música
+Rostos do LM, do Chaz e da Rilley: imagem feita pelo LM com IA a partir dos personagens dele, refeita aqui no tamanho real do pixel. A posição dos três é inspirada no pôster de Detroit: Become Human (Quantic Dream); nenhum arquivo do jogo foi usado.
+
 ## Letras do menu de pausa
 GNU Unifont (https://unifoundry.com/unifont/), licença SIL OFL 1.1, desenhadas em imagem. Os sons do menu são sintetizados neste mod. O visual é inspirado no modo de análise de Detroit: Become Human (Quantic Dream); nenhum arquivo do jogo foi usado.

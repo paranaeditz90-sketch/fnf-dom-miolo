@@ -13,4 +13,5 @@ python3 junta.py $T lm,chaz,rilley,urso; python3 junta.py $T miolo; python3 junt
 python3 barra.py; python3 efeitos.py; python3 brasas.py; python3 sombras.py; python3 efeitos_gosma.py; python3 golpes.py
 node morte_poses.js $T/morte; python3 morte.py $T/morte                      # cena de morte
 python3 pausa.py                                                            # menu de pausa (modo varredura)
+python3 capa.py                                                             # capa do disco no Freeplay
 python3 verifica.py

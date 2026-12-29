@@ -18,6 +18,7 @@ for q in('data','images','shared','scripts','shaders'):shutil.rmtree(os.path.joi
 def copia(a,b):shutil.copytree(a,os.path.join(D,b),dirs_exist_ok=True)
 for q in('characters','notas','padaria','silhueta','barra')+(()if SE else('efeitos',)):copia(f'{AR}/images/{q}',f'shared/images/{q}')
 copia(f'{AR}/images/icons','images/icons')
+copia(f'{AR}/images/capa','images/freeplay/albumRoll');G('data/ui/freeplay/albums/dom-miolo.json',J(f'{AR}/data/capa.json'))   # capa do disco no Freeplay
 for s in('songs','notekinds','characters')+(()if SE else('modules',)):copia(f'{AQ}/scripts/{s}',f'scripts/{s}')
 if not SE and os.listdir(f'{AQ}/shaders'):copia(f'{AQ}/shaders','shaders')
 # ---- personagens
