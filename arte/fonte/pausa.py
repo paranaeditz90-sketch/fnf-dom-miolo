@@ -28,7 +28,7 @@ def salva(o,n):Image.fromarray(o).save(os.path.join(D,n+'.png'));print(n,o.shape
 M5={'A':'01110 10001 10001 11111 10001 10001 10001','B':'11110 10001 10001 11110 10001 10001 11110','C':'01111 10000 10000 10000 10000 10000 01111','D':'11110 10001 10001 10001 10001 10001 11110',
 'E':'11111 10000 10000 11110 10000 10000 11111','I':'1 1 1 1 1 1 1','L':'10000 10000 10000 10000 10000 10000 11111','M':'10001 11011 10101 10101 10001 10001 10001','O':'01110 10001 10001 10001 10001 10001 01110',
 'P':'11110 10001 10001 11110 10000 10000 10000','R':'11110 10001 10001 11110 10010 10001 10001','S':'01111 10000 10000 01110 00001 00001 11110','U':'10001 10001 10001 10001 10001 10001 01110','V':'10001 10001 10001 10001 10001 01010 00100',
-'N':'10001 11001 10101 10011 10001 10001 10001','T':'11111 00100 00100 00100 00100 00100 00100','F':'11111 10000 10000 11110 10000 10000 10000','G':'01111 10000 10000 10011 10001 10001 01111',
+'H':'10001 10001 10001 11111 10001 10001 10001','Y':'10001 10001 01010 00100 00100 00100 00100','Z':'11111 00001 00010 00100 01000 10000 11111','N':'10001 11001 10101 10011 10001 10001 10001','T':'11111 00100 00100 00100 00100 00100 00100','F':'11111 10000 10000 11110 10000 10000 10000','G':'01111 10000 10000 10011 10001 10001 01111',
 '0':'01110 10001 10001 10001 10001 10001 01110','1':'00100 01100 00100 00100 00100 00100 01110','2':'11110 00001 00001 01110 10000 10000 11111','3':'11110 00001 00001 01110 00001 00001 11110','4':'10001 10001 10001 11111 00001 00001 00001',
 '5':'11111 10000 10000 11110 00001 00001 11110','6':'01110 10000 10000 11110 10001 10001 01110','7':'11111 00001 00001 00010 00100 00100 00100','8':'01110 10001 10001 01110 10001 10001 01110','9':'01110 10001 10001 01111 00001 00001 01110',
 '%':'11001 11001 00010 00100 01000 10011 10011','+':'00000 00100 00100 11111 00100 00100 00000','-':'00000 00000 00000 11111 00000 00000 00000','^':'00000 00100 00100 01110 01110 11111 00000','v':'00000 11111 01110 01110 00100 00100 00000',' ':'000 000 000 000 000 000 000'}
@@ -68,7 +68,13 @@ salva(o,'miudos')
 
 # ---- rotulos
 o=nova(110,17);cola(o,miuda('PROBABILIDADE',1),0,0,BRANCO);cola(o,miuda('DE SUCESSO'),0,10,BRANCO);x=np.nonzero(o[...,3].any(0))[0][-1]+1;salva(o[:,:x],'rotulo')
-o=nova(60,7);a=miuda('LM',1);cola(o,a,0,0,BRANCO);b=miuda('VIDA');cola(o,b,a.shape[1]+6,0,(190,214,240));salva(o[:,:a.shape[1]+6+b.shape[1]],'rotulo-lm')
+# um nome por linha, de quem estiver no lugar do LM; o Urso e o Miolo vao sem vida, que a barra e do lado de ca
+o=nova(80,8*5);b=miuda('VIDA');larg=[]
+for i,(n,v) in enumerate((('LM',1),('CHAZ',1),('RILLEY',1),('URSO',0),('DOM MIOLO',0))):
+    a=miuda(n,1);cola(o,a,0,i*8,BRANCO);x=a.shape[1]
+    if v:cola(o,b,x+6,i*8,(190,214,240));x+=6+b.shape[1]
+    larg.append(x)
+print('larguras dos nomes',larg);salva(o,'nomes')
 
 # ---- objetivo: caixa branca, faixas pretas finas dos dois lados e, solta na frente, a moldura de cantos
 l1,l2=frase([('NÃO DEIXE',1),(' ELES',0)]),frase([('TOCAREM',1),(' EM ',0),('VOCÊ',1)])
@@ -147,15 +153,18 @@ def frente():
     return m.o
 salva(fundo(),'malha-fundo');salva(frente(),'malha-frente')
 
-# ---- onde estao os olhos do LM em cada quadro (centro do rosto), em px do quadro 132x90
-im=np.array(Image.open(f'{MOD}/images/characters/lm.png').convert('RGBA')).astype(int);g=lambda q,k:int(q.get(k) or 0);R={}
-for q in ET.parse(f'{MOD}/images/characters/lm.xml').getroot():
-    x,y,w,h=(g(q,k) for k in('x','y','width','height'));c=im[y:y+h,x:x+w];r_,g_,b_,a_=(c[...,i] for i in range(4))
-    olho=(a_>200)&(b_>r_+12)&(r_>g_+8)&(b_>110)                                         # o lilas do olho, aberto ou fechado
-    ys,xs=np.nonzero(olho);n=q.get('name')
-    if len(xs)<5:R[n]=None;continue
-    R[n]=(float(np.median(xs))-g(q,'frameX'),float(np.median(ys))-g(q,'frameY'))
-falta=[n for n in R if R[n] is None];saida={};ant=(62.,50.)
-for n in R:ant=R[n] or ant;saida.setdefault(n[:-4],[]).extend([round(ant[0]),round(ant[1])])
-print('quadros',len(R),'sem olho',falta);print({k:v[:8] for k,v in saida.items()})
+# ---- onde esta o rosto de cada um em cada quadro (centro dos olhos), em px do quadro
+g=lambda q,k:int(q.get(k) or 0);saida={}
+for quem in('lm','chaz','rilley','urso'):
+    im=np.array(Image.open(f'{MOD}/images/characters/{quem}.png').convert('RGBA')).astype(int);R={}
+    for q in ET.parse(f'{MOD}/images/characters/{quem}.xml').getroot():
+        x,y,w,h=(g(q,k) for k in('x','y','width','height'));c=im[y:y+h,x:x+w];r_,g_,b_,a_=(c[...,i] for i in range(4))
+        if quem=='urso':olho=(a_>200)&(r_>215)&(g_>205)&(b_>185);olho[26:]=False           # o branco do olho; mais embaixo e a sacola
+        else:olho=(a_>200)&(b_>r_+12)&(r_>g_+8)&(b_>110)                                   # o lilas do olho, aberto ou fechado
+        ys,xs=np.nonzero(olho);n=q.get('name')
+        R[n]=(float(np.median(xs))-g(q,'frameX'),float(np.median(ys))-g(q,'frameY')) if len(xs)>=5 else None
+    falta=[n for n in R if R[n] is None];ant=next(v for v in R.values() if v)
+    for n in R:ant=R[n] or ant;saida.setdefault(n[:-4],[]).extend([round(ant[0]),round(ant[1])])
+    print(quem,'quadros',len(R),'sem olho',len(falta),falta[:12])
+print({k:v[:8] for k,v in saida.items()})
 json.dump(saida,open(f'{MOD}/data/pausa-rosto.json','w'),separators=(',',':'))
